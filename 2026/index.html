@@ -10,7 +10,7 @@
              출입문이 document.open 으로 허브를 같은 문서에 그리므로 1군 · 2·3군 허브와 그 안 문서(iframe)에도 그대로 적용된다.
              허브 원본(Cowork)이 인라인 스크립트 · new Function 을 써서 'unsafe-inline' · 'unsafe-eval' 은 둔다 — 대신 바깥 스크립트 · 바깥 전송을 막는다.
              허브에 새 그림 · 데이터 사이트가 생기면 여기에 더해야 보인다(브라우저 콘솔에 「Content Security Policy」 경고가 뜬다). -->
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://static.wikia.nocookie.net https://wiki.leagueoflegends.com https://i.ytimg.com https://gol.gg; font-src 'self' data:; connect-src 'self' https://amjpgeknlnvmzocpvshc.supabase.co https://ddragon.leagueoflegends.com; frame-src 'self' blob: data:; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ddragon.leagueoflegends.com https://static.wikia.nocookie.net https://wiki.leagueoflegends.com https://i.ytimg.com https://gol.gg https://cmsassets.rgpub.io; font-src 'self' data:; connect-src 'self' https://amjpgeknlnvmzocpvshc.supabase.co https://ddragon.leagueoflegends.com; frame-src 'self' blob: data:; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
         <!-- 휴대폰 앱(PWA): 홈 화면에 추가 → 아이콘 · 전체 화면 실행 -->
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -632,13 +632,13 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=1a0fdf52e7", PAYLOAD_EN = "";
-            const PARTS_KO = {"scout":"p/ko-scout-c14471359f.bin","blg":"p/ko-blg-96b07197d0.bin","g2":"p/ko-g2-b31925d2bb.bin","db":"p/ko-db-4a3dd638e3.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-d434889035.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e692e7e280.bin","old":"p/ko-old-facf13c7c0.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=36c33c923f", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-5680ac8c5f.bin","scout":"p/ko-scout-c14471359f.bin","blg":"p/ko-blg-96b07197d0.bin","g2":"p/ko-g2-b31925d2bb.bin","db":"p/ko-db-4a3dd638e3.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-d434889035.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e692e7e280.bin","old":"p/ko-old-facf13c7c0.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
             const PARTS = (LANG === "en" ? PARTS_EN : PARTS_KO) || {};
-            const FIXED_START = (LANG === "en" ? null : "db");
+            const FIXED_START = (LANG === "en" ? null : "home");
             let START_DOC = (FIXED_START && PARTS[FIXED_START]) ? FIXED_START : null;
             if (!START_DOC) { try { const v = localStorage.getItem("hle-hub-tab"); if (v && PARTS[v]) START_DOC = v; } catch (e) {} }
             if (!START_DOC) START_DOC = PARTS.scout ? "scout" : (Object.keys(PARTS)[0] || null);
