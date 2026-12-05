@@ -643,6 +643,8 @@
             if (!START_DOC) { try { const v = localStorage.getItem("hle-hub-tab"); if (v && PARTS[v]) START_DOC = v; } catch (e) {} }
             if (!START_DOC) START_DOC = PARTS.scout ? "scout" : (Object.keys(PARTS)[0] || null);
             const INTRO_OK = (LANG === "en" ? false : true);
+            // 같은 탭에서 연도 버튼(2026 ↔ 2027)으로 막 건너왔는가(아래 yrBoost 가 누를 때 남김 · 15초 안 · 한 번만)
+            const YR_GO = (() => { try { const v = +sessionStorage.getItem("hle-yr-go") || 0; sessionStorage.removeItem("hle-yr-go"); return v > 0 && v <= Date.now() && Date.now() - v < 15000; } catch (e) { return false; } })();
 
             // 예전 공용 비밀번호 방식의 「30일 기억」 키는 더 쓰지 않는다 — 남아 있으면 지운다
             try { localStorage.removeItem("hlehub_k"); localStorage.removeItem("hlehub_exp"); } catch (e) {}
@@ -789,12 +791,20 @@
                 });
             }
             // ① 로그인 직후(route): 서버 목록 + 기기 주인 정리 + 필요하면 묻기 — 이것만 기다린다(작은 요청 하나)
-            async function syPrep() {
-                SY.uid = syUid(); if (!SY.uid) return;
+            // 12/5 「연도 전환 로딩 줄이기」: 서버 목록 요청을 권한 확인(hub_status)과 동시에 보낸다 — route() 첫머리에서 시작 · 결과는 syPrep 이 받는다
+            let syRowsP = null;
+            function syRowsStart() {
+                if (syRowsP || !S || !syUid()) return;
                 const ac = new AbortController(), to = setTimeout(() => ac.abort(), 5000);
-                try { SY.rows = await rest("hub_user_state?select=k,h,updated_at", { signal: ac.signal }); }
+                syRowsP = rest("hub_user_state?select=k,h,updated_at", { signal: ac.signal }).finally(() => clearTimeout(to));
+                syRowsP.catch(() => {});
+            }
+            async function syPrep() {
+                SY.uid = syUid(); if (!SY.uid) { syRowsP = null; return; }
+                syRowsStart();
+                const p = syRowsP; syRowsP = null;
+                try { SY.rows = await p; }
                 catch (e) { SY.err = e.status === 404 ? "off" : String(e && e.message || e); return; }   // 등록 전 · 느림 · 끊김 → 이번엔 예전처럼
-                finally { clearTimeout(to); }
                 SY.on = true;
                 let m = syMeta();
                 if (m.owner && m.owner !== SY.uid) {   // 다른 계정이 쓰던 기기: 그 계정이 못 보낸 것만 묶어 두고 비운다
@@ -930,6 +940,7 @@
 
             /* ── 로그인 뒤 갈 곳: 명단 · 권한 ── */
             async function route() {
+                syRowsP = null; syRowsStart();   // 아이디별 작업 목록도 지금 같이 받기 시작(syPrep 이 기다림)
                 try { ST = await rpc("hub_status"); }
                 catch (e) {
                     if (isAuthErr(e)) { show("v-login"); return; }
@@ -1229,6 +1240,51 @@
             };
             // 허브 안에서 「비밀번호 바꾸기」 — 출입문을 다시 띄우고 route() 가 바로 비밀번호 화면을 연다
             function pwFromHub() { try { sessionStorage.setItem("hle-gate-next", "pw"); sessionStorage.removeItem("hle-gate-open"); } catch (e) {} syLeave(() => location.replace(location.pathname)); }
+            // 12/5 「연도 전환 로딩 줄이기」 — 허브를 그린 뒤 허브 머리의 연도 버튼(#hle-yrsw · Cowork 셸)에 붙인다. 허브 HTML 은 고치지 않는다.
+            //  ① 손을 올리면(마우스 · 손가락 · 키보드 포커스) 건너갈 허브의 출입문을 받아, 거기 적힌 「실제로 쓰는 주소」(payload.bin?v=… · 첫 문서 조각)를
+            //     미리 받아 둔다 — 서버가 10분 캐시를 허락하므로 건너가면 브라우저 캐시에서 바로 나온다(받는 것은 암호화된 공개 파일뿐)
+            //  ② 누르면 표시(hle-yr-go)를 남긴다 → 건너간 출입문이 허브를 그린 뒤, 첫 화면(홈)이 준비되는 대로 오프닝을 바로 걷는다(최소 머묾 생략)
+            function yrBoost() {
+                const sw = document.getElementById("hle-yrsw"); if (!sw) return;
+                const done = {};
+                const pre = async (a) => {
+                    let u;
+                    try {
+                        const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
+                        u = new URL(a.getAttribute("href"), location.href); u.hash = "";
+                        if (u.origin !== location.origin || done[u.href]) return; done[u.href] = 1;
+                        const r = await fetch(u.href); if (!r.ok) throw new Error("gate " + r.status);
+                        const t = await r.text();
+                        const m1 = t.match(/const PAYLOAD_KO = ("[^"]*")/), m2 = t.match(/const PARTS_KO = (.*?), PARTS_EN = /), m3 = t.match(/const FIXED_START = \(LANG === "en" \? .*? : (.*?)\);/);
+                        if (!m1) return;
+                        const urls = [JSON.parse(m1[1])];
+                        try {
+                            const parts = JSON.parse(m2[1]) || {}; let st = JSON.parse(m3[1]);
+                            if (!st || !parts[st]) { try { st = localStorage.getItem("hle-hub-tab"); } catch (e) {} }
+                            if (!st || !parts[st]) st = parts.scout ? "scout" : Object.keys(parts)[0];
+                            if (st && parts[st]) urls.push(parts[st]);
+                        } catch (e) {}
+                        urls.forEach((x) => { if (x) fetch(new URL(x, u.href).href).catch(() => {}); });
+                    } catch (e) { if (u) done[u.href] = 0; }
+                };
+                sw.querySelectorAll("a[href]").forEach((a) => {
+                    ["pointerenter", "focus", "touchstart"].forEach((ev) => a.addEventListener(ev, () => pre(a), { passive: true }));
+                    a.addEventListener("click", (e) => {
+                        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+                        pre(a); try { sessionStorage.setItem("hle-yr-go", String(Date.now())); } catch (_) {}
+                    }, true);
+                });
+            }
+            function yrFastIntro() {
+                const t0 = Date.now();
+                const tick = () => {
+                    const o = document.getElementById("hubIntro");
+                    if (!o || o.classList.contains("out") || Date.now() - t0 > 4000) return;   // 오프닝이 없거나 이미 걷힘 · 4초 넘으면 셸 규칙대로
+                    if (window.__hubHomeReady || window.__hubPreDone) { o.click(); return; }   // 셸 오프닝은 누르면 걷힌다(셸 규칙 그대로 씀)
+                    setTimeout(tick, 50);
+                };
+                tick();
+            }
             function badge(id) {
                 const put = () => {
                     if (!document.body || document.getElementById("hle-gate-badge")) return;
@@ -1467,6 +1523,7 @@
                     await writeChunked(full);
                     document.close();
                     badge(who);
+                    yrBoost(); if (YR_GO) yrFastIntro();
                 } catch (e) {
                     progStop();
                     try { sessionStorage.removeItem("hlehub_sk"); } catch (_) {}
