@@ -22,6 +22,9 @@
         <meta name="apple-mobile-web-app-title" content="HLE 허브" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});</script>
+        <!-- 12/6 「처음 로그인 말고는 불러오는 중 화면 없이」: 로그인 기록이 있고 이 탭이 1군 허브로 바로 갈 상황이면 첫 그림부터 「불러오는 중」 고리를 감춘다(아래 init 이 곧바로 허브 오프닝을 띄움) -->
+        <script>(function(){try{var s=JSON.parse(sessionStorage.getItem("hle-gate-session")||localStorage.getItem("hle-gate-session")||"null");var t=s&&s.tier;
+            if(s&&s.at&&(t==="team1"||((t==="admin"||t==="both")&&sessionStorage.getItem("hle-gate-open")==="team1")))document.documentElement.classList.add("hle-early");}catch(e){}})();</script>
 
         <!-- do not cache this page -->
         <meta http-equiv="cache-control" content="max-age=0" />
@@ -144,6 +147,7 @@
             }
             .field-label small { font-weight: 500; color: var(--ink-muted); margin-left: 4px; }
             .hidden { display: none !important; }
+            html.hle-early #loading { visibility: hidden; }
             /* 처음 불러오는 동안 — 로고가 숨 쉬고 고리가 돈다 */
             .spinner-container {
                 position: relative;
@@ -662,7 +666,10 @@
 
             /* ── 화면 전환 ── */
             const VIEWS = ["v-login", "v-join", "v-pw", "v-choose", "v-load", "v-sync", "v-stop"];
+            let EARLY = false;   // 12/6: 서버 확인 전에 허브 오프닝을 먼저 띄웠는가 — 다른 화면(로그인 · 고르기 · 안내)으로 가게 되면 걷는다
             function show(id) {
+                if (EARLY) { EARLY = false; hideIntro(); }
+                document.documentElement.classList.remove("hle-early");
                 $("loading").classList.add("hidden");
                 const adm = id === "v-admin";
                 $("v-admin").classList.toggle("hidden", !adm);
@@ -1189,6 +1196,7 @@
             // academy = 2·3군 허브(오프닝 이어받기를 늘 지원 · 밝은 색 · 제목 다름)
             function showIntro(academy) {
                 if (!INTRO_OK && !academy) { $("content").classList.add("hidden"); $("loading").classList.remove("hidden"); $("loading-label").textContent = "허브 여는 중…"; return; }
+                if (introT0 && EARLY && academy) { EARLY = false; hideIntro(); }   // 먼저 띄운 1군 오프닝 → 2·3군이면 바꿔 띄움
                 if (introT0) return;
                 introT0 = Date.now();
                 const o = $("hubIntro");
@@ -1502,7 +1510,7 @@
                     kid = k.kid || "";
                     key = await crypto.subtle.importKey("raw", b64ToBuf(k.k), { name: "AES-GCM" }, true, ["decrypt"]);
                 }
-                showIntro();
+                showIntro(); EARLY = false;
                 progStart(false, () => DL.open && DL.total ? ["허브 받는 중 · " + mb(DL.got) + " / " + mb(DL.total) + "MB", DL.got / DL.total] : ["허브 여는 중…", null]);
                 try {
                     if (dlProgress < 100 && !INTRO_OK) {
@@ -1773,12 +1781,15 @@
             /* ── 시작 ── */
             (function init() {
                 if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined" || typeof CompressionStream === "undefined") {
+                    document.documentElement.classList.remove("hle-early");
                     $("loading-label").textContent = "브라우저가 오래되어 열 수 없습니다. 최신 크롬 · 엣지 · 사파리로 접속해 주세요.";
                     return;
                 }
                 S = loadSession();
                 if (S) {
                     if (S.tier === "team1" || MULTI(S.tier)) prefetchTeam1();   // 지난번 권한이 1군이면 조각을 미리 받아 둔다
+                    // 12/6: 1군 허브로 바로 갈 상황(머리 스크립트가 hle-early 를 붙임)이면 「불러오는 중」 대신 허브 오프닝부터 띄운다
+                    if (document.documentElement.classList.contains("hle-early")) { if (INTRO_OK) { showIntro(); EARLY = true; } else document.documentElement.classList.remove("hle-early"); }
                     route();
                 } else { show("v-login"); $("g-id").focus(); }
             })();
