@@ -24,7 +24,12 @@
         <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});</script>
         <!-- 12/6 「처음 로그인 말고는 불러오는 중 화면 없이」: 로그인 기록이 있고 이 탭이 1군 허브로 바로 갈 상황이면 첫 그림부터 「불러오는 중」 고리를 감춘다(아래 init 이 곧바로 허브 오프닝을 띄움) -->
         <script>(function(){try{var s=JSON.parse(sessionStorage.getItem("hle-gate-session")||localStorage.getItem("hle-gate-session")||"null");var t=s&&s.tier;
-            if(s&&s.at&&(t==="team1"||((t==="admin"||t==="both")&&sessionStorage.getItem("hle-gate-open")==="team1")))document.documentElement.classList.add("hle-early");}catch(e){}})();</script>
+            if(s&&s.at&&(t==="team1"||((t==="admin"||t==="both")&&sessionStorage.getItem("hle-gate-open")==="team1"))){document.documentElement.classList.add("hle-early");
+            var g=+sessionStorage.getItem("hle-yr-go")||0;if(g&&g<=Date.now()&&Date.now()-g<15000)document.documentElement.classList.add("hle-yr");}}catch(e){}
+            /* 12/6 「연도 버튼 누를 때 오프닝 필요 없음」: 연도 버튼으로 건너온 탭은 로고 · 글자 없이 어두운 막만 두고, 걷힐 때도 갈라짐 · 모여듦 없이 짧게 사라진다(허브 쪽에도 같은 규칙을 넣음) */
+            window.__hleYrCss=function(p){var I=p+"#hub"+"Intro";return I+" .core,"+I+" .bg{display:none!important}"+I+"::after{display:none!important}"+I+".out{opacity:0;transition:opacity .2s ease}"+I+".out .pt,"+I+".out .pb{transform:none!important;transition:none!important}"
+                +["header.top",".titlerow","#tabs .tab","main","#ulogtab"].map(function(x){return p.replace(/ $/,"")+(p?".hub-enter ":"html.hub-enter ")+x;}).join(",")+"{animation:none!important}";};
+            try{var st=document.createElement("style");st.textContent=window.__hleYrCss("html.hle-yr ");document.head.appendChild(st);}catch(e){}})();</script>
 
         <!-- do not cache this page -->
         <meta http-equiv="cache-control" content="max-age=0" />
@@ -669,7 +674,7 @@
             let EARLY = false;   // 12/6: 서버 확인 전에 허브 오프닝을 먼저 띄웠는가 — 다른 화면(로그인 · 고르기 · 안내)으로 가게 되면 걷는다
             function show(id) {
                 if (EARLY) { EARLY = false; hideIntro(); }
-                document.documentElement.classList.remove("hle-early");
+                document.documentElement.classList.remove("hle-early", "hle-yr");
                 $("loading").classList.add("hidden");
                 const adm = id === "v-admin";
                 $("v-admin").classList.toggle("hidden", !adm);
@@ -1521,7 +1526,9 @@
                     const plainGz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
                     try { const raw = await crypto.subtle.exportKey("raw", key); sessionStorage.setItem("hlehub_sk", btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch (e) {}
                     const html = await new Response(new Blob([plainGz]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-                    const full = await spliceStartDoc(html, key);
+                    let full = await spliceStartDoc(html, key);
+                    // 12/6: 연도 버튼으로 건너왔으면 허브 오프닝도 어두운 막만 — 규칙은 문서 맨 앞(DOCTYPE 바로 뒤)에 넣는다(본문 CSS 설명문 안의 「head 닫는 태그」 글자에 걸리지 않게)
+                    if (YR_GO && window.__hleYrCss) { const m = /^\s*<!doctype[^>]*>/i.exec(full), at = m ? m[0].length : 0; full = full.slice(0, at) + "<style id=\"hle-yr-plain\">" + window.__hleYrCss("") + "</style>" + full.slice(at); }
                     introSignal(); try { sessionStorage.setItem("hle-gate-open", "team1"); } catch (e) {}
                     const who = idOf(S.email);
                     await syReady();   // 아이디에 보관된 작업을 이 기기에 다 쓴 뒤 허브를 그린다
