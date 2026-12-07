@@ -651,6 +651,10 @@
             let START_DOC = (FIXED_START && PARTS[FIXED_START]) ? FIXED_START : null;
             if (!START_DOC) { try { const v = localStorage.getItem("hle-hub-tab"); if (v && PARTS[v]) START_DOC = v; } catch (e) {} }
             if (!START_DOC) START_DOC = PARTS.scout ? "scout" : (Object.keys(PARTS)[0] || null);
+            // 12/7: 허브 화면 주소(#/data/vod · #/lck/T1 · #/vault/lab …)로 바로 열면 그 문서도 시작 문서처럼 미리 넣어 그린다
+            //   (셸이 홈 준비 뒤 그 화면으로 옮길 때 문서가 아직 안 와 있으면 하위 화면 지정이 첫 화면으로 돌아가므로)
+            const ROUTE_DOC = (() => { const m = (location.hash || "").match(/^#\/([a-z]+)(?:\/([A-Za-z0-9_-]+))?$/); if (!m) return null;
+                const id = m[1] === "data" ? "db" : m[1] === "vault" ? (m[2] || "scout") : m[1]; return (PARTS[id] && id !== START_DOC) ? id : null; })();
             const INTRO_OK = (LANG === "en" ? false : true);
             // 같은 탭에서 연도 버튼(2026 ↔ 2027)으로 막 건너왔는가(아래 yrBoost 가 누를 때 남김 · 15초 안 · 한 번만)
             const YR_GO = (() => { try { const v = +sessionStorage.getItem("hle-yr-go") || 0; sessionStorage.removeItem("hle-yr-go"); return v > 0 && v <= Date.now() && Date.now() - v < 15000; } catch (e) { return false; } })();
@@ -937,8 +941,10 @@
                 if (!ST || !MULTI(ST.tier)) return;
                 try {
                     if (history.state && history.state.hleGate === "hub") return;
+                    // 12/7: 허브 화면 주소(#/home · #/lck/HLE …)는 허브 쪽 기록에 그대로 남긴다 — 고르는 화면 쪽만 # 없이
+                    const rt = /^#\/[a-z]/.test(location.hash || "") ? location.hash : "";
                     history.replaceState({ hleGate: "choose" }, "", location.pathname);
-                    history.pushState({ hleGate: "hub" }, "", location.pathname);
+                    history.pushState({ hleGate: "hub" }, "", location.pathname + rt);
                 } catch (e) {}
             }
             function backToChoose() {
@@ -1117,7 +1123,7 @@
             });
 
             /* ── 1군 허브: 서버에서 열쇠 → 이 저장소의 암호화 조각을 풀어 그리기 ── */
-            let payloadPromise = null, startPartPromise = null, dlProgress = 0;
+            let payloadPromise = null, startPartPromise = null, routePartPromise = null, dlProgress = 0;
             const DL = { got: 0, total: 0, open: 0 };   // 1군 셸 + 첫 문서 받기 진행(오프닝 아래 진행 줄)
             async function fetchBytes(url) {
                 const res = await fetch(url);
@@ -1143,6 +1149,8 @@
                 payloadPromise.catch(() => {});
                 startPartPromise = START_DOC ? fetchBytes(PARTS[START_DOC]) : Promise.resolve(null);
                 startPartPromise.catch(() => {});
+                routePartPromise = ROUTE_DOC ? fetchBytes(PARTS[ROUTE_DOC]) : Promise.resolve(null);
+                routePartPromise.catch(() => {});
             }
             // 오프닝 아래 진행 줄 — 0.6초 넘게 걸릴 때만(빠르면 깜박이지 않게) · 허브를 그리기 직전에 끈다
             const mb = (n) => (n / 1048576).toFixed(1);
@@ -1178,19 +1186,23 @@
                     if (i < html.length) await yieldToBrowser();
                 }
             }
-            async function spliceStartDoc(shellHtml, key) {
-                if (!START_DOC) return shellHtml;
+            async function spliceDoc(shellHtml, key, id, bufP) {
+                if (!id || !bufP) return shellHtml;
                 try {
-                    const buf = await startPartPromise;
+                    const buf = await bufP;
                     if (!buf) return shellHtml;
                     const plainGz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
                     const body = await new Response(new Blob([plainGz]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-                    const tag = "<scr" + "ipt type=\"text/x-doc\" id=\"src-" + START_DOC + "\">";
+                    const tag = "<scr" + "ipt type=\"text/x-doc\" id=\"src-" + id + "\">";
                     const at = shellHtml.indexOf(tag);
                     if (at === -1) return shellHtml;
                     const cut = at + tag.length;
                     return shellHtml.slice(0, cut) + body + shellHtml.slice(cut);
                 } catch (e) { return shellHtml; }
+            }
+            async function spliceStartDoc(shellHtml, key) {
+                const h = await spliceDoc(shellHtml, key, START_DOC, startPartPromise);
+                return spliceDoc(h, key, ROUTE_DOC, routePartPromise);   // 12/7: 주소로 지정한 화면 문서
             }
 
             let introT0 = 0;

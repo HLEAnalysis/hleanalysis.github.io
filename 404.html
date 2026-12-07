@@ -12,7 +12,9 @@
 try {
     if (/(^|[\/_.-])en([\/_.-]|$)/i.test(location.pathname)) localStorage.setItem("hlehub_lang", "en");
 } catch (e) {}
-location.replace("/");
+// 12/7: 허브 화면 주소(/home · /data/vod · /lck/HLE · /news · /vault/lab)는 같은 화면의 # 주소로 보낸다(/lck/HLE → /#/lck/HLE)
+var m = location.pathname.match(/^\/(home|data|lck|news|vault)(?:\/([A-Za-z0-9_-]+))?\/?$/);
+location.replace(m ? "/#/" + m[1] + (m[2] ? "/" + m[2] : "") : "/");
 </script>
 </body>
 </html>
