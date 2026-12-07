@@ -641,8 +641,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=0cabb665b2", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-b22b89d20d.bin","scout":"p/ko-scout-a81578a403.bin","blg":"p/ko-blg-074b5cf3bb.bin","g2":"p/ko-g2-03e2c39ad3.bin","db":"p/ko-db-c9e7c4fc87.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-2fae32e135.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e075d76a82.bin","old":"p/ko-old-5192a92d3f.bin","news":"p/ko-news-c4f4fbacfa.bin","stove":"p/ko-stove-f90abfd292.bin","lck":"p/ko-lck-46b487b3a9.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=42e165818c", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-ec0243329a.bin","scout":"p/ko-scout-e3d6d6347f.bin","blg":"p/ko-blg-074b5cf3bb.bin","g2":"p/ko-g2-03e2c39ad3.bin","db":"p/ko-db-2e95a1ad8e.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-2fae32e135.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e075d76a82.bin","old":"p/ko-old-5192a92d3f.bin","news":"p/ko-news-883569f3bc.bin","stove":"p/ko-stove-97d2dd014b.bin","lck":"p/ko-lck-35fc31e3c3.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
