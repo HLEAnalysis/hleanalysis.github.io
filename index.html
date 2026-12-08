@@ -638,6 +638,9 @@
             const SBKEY = "sb_publishable_JjTX69jdUMZh6p2Vp96PhA_xcQjmZWp";   // 공개용 키 — 권한은 서버 규칙이 막음
             const ID_DOMAIN = "hleanalysis.github.io";   // 「zeus」 → zeus@hleanalysis.github.io (메일은 보내지 않음)
             const BUCKET = "academy-hub", CUR = "hub/academy.html.gz";
+            // 12/8: 2·3군 연도 나누기 — 주소에 ?y=2026 이 있으면 2·3군 2026 보관판(한 번 올리고 고정), 없으면 지금 허브. 판 기록(hub_versions)은 path 로 가른다
+            const Y26 = /[?&]y=2026(&|$)/.test(location.search), AOBJ = Y26 ? "hub/academy_2026.html.gz" : CUR;
+            const AVQ = "&path=eq." + encodeURIComponent(AOBJ), CURQ = "&path=eq." + encodeURIComponent(CUR);
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
@@ -943,8 +946,9 @@
                     if (history.state && history.state.hleGate === "hub") return;
                     // 12/7: 허브 화면 주소(#/home · #/lck/HLE …)는 허브 쪽 기록에 그대로 남긴다 — 고르는 화면 쪽만 # 없이
                     const rt = /^#\/[a-z]/.test(location.hash || "") ? location.hash : "";
+                    const q = Y26 ? location.search : "";   // 12/8: 2·3군 2026 보관판(?y=2026)은 새로 고침해도 보관판으로
                     history.replaceState({ hleGate: "choose" }, "", location.pathname);
-                    history.pushState({ hleGate: "hub" }, "", location.pathname + rt);
+                    history.pushState({ hleGate: "hub" }, "", location.pathname + q + rt);
                 } catch (e) {}
             }
             function backToChoose() {
@@ -990,7 +994,7 @@
                     if (adm && location.hash === "#admin") return openAdmin();
                     let last = null; try { last = sessionStorage.getItem("hle-gate-open"); } catch (e) {}
                     if (last === "team1") return openTeam1();
-                    if (last === "academy") return openAcademy();
+                    if (last === "academy" || (Y26 && last !== "team1")) return openAcademy();   // ?y=2026 = 2·3군 보관판으로 바로
                     show("v-choose"); prefetchTeam1(); if (adm) countPending(); return;
                 }
                 stop("이 계정의 권한(" + ST.tier + ")을 알 수 없습니다. 관리자에게 문의하세요.");
@@ -1000,7 +1004,7 @@
             const mdhm = (t) => { const d = new Date(t); if (isNaN(d)) return ""; const p = {}; new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d).forEach((x) => { p[x.type] = x.value; }); return p.month + "/" + p.day + " " + p.hour + ":" + p.minute; };
             function hubMeta() {
                 fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then((r) => { const lm = r.headers.get("last-modified"); $("meta-team1").textContent = lm ? "최신화 " + mdhm(lm) : ""; }).catch(() => {});
-                rest("hub_versions?select=at,note&order=at.desc&limit=1").then((v) => { $("meta-academy").textContent = v && v[0] ? "최신화 " + mdhm(v[0].at) + (v[0].note ? " · " + v[0].note : "") : ""; }).catch(() => {});
+                rest("hub_versions?select=at,note" + CURQ + "&order=at.desc&limit=1").then((v) => { $("meta-academy").textContent = v && v[0] ? "최신화 " + mdhm(v[0].at) + (v[0].note ? " · " + v[0].note : "") : ""; }).catch(() => {});
             }
 
             // 틀린 칸 표시(다시 입력하면 지움)
@@ -1481,7 +1485,7 @@
             const team1Fp = (pk, pe, a, b) => JSON.stringify([pk, pe, a, b]);
             async function hasNewer() {
                 if (OPENED.kind === "academy") {
-                    const v = await rest("hub_versions?select=sha256&order=at.desc&limit=1");
+                    const v = await rest("hub_versions?select=sha256" + AVQ + "&order=at.desc&limit=1");
                     return !!(v && v[0] && v[0].sha256 !== OPENED.sha);
                 }
                 const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
@@ -1573,11 +1577,11 @@
                 const P = { got: 0, total: 0, step: "확인 중…" };
                 progStart(true, () => P.total ? ["2·3군 허브 받는 중 · " + mb(P.got) + " / " + mb(P.total) + "MB", P.got / P.total] : [P.step, null]);
                 try {
-                    let v = await rest("hub_versions?select=sha256,bytes,raw_bytes,at,note&order=at.desc&limit=1");
+                    let v = await rest("hub_versions?select=sha256,bytes,raw_bytes,at,note" + AVQ + "&order=at.desc&limit=1");
                     if (!v || !v.length) throw new Error("아직 올라간 2·3군 허브 파일이 없습니다. 관리자에게 문의하세요.");
                     v = v[0]; $("l-note").textContent = "판 " + kst(v.at) + (v.note ? " · " + v.note : "");
                     logEvent("열람", "2·3군 · " + v.sha256.slice(0, 16));
-                    const r = await api("/storage/v1/object/authenticated/" + BUCKET + "/" + CUR);
+                    const r = await api("/storage/v1/object/authenticated/" + BUCKET + "/" + AOBJ);
                     if (r.status === 400 || r.status === 403 || r.status === 404) throw new Error("허브 파일을 받을 권한이 없거나 파일이 없습니다. (" + r.status + ")");
                     if (!r.ok) throw new Error("허브 파일을 받지 못했습니다. (" + r.status + ")");
                     const total = +r.headers.get("content-length") || v.bytes || 0, parts = [], rd = r.body.getReader(); let got = 0;
@@ -1720,7 +1724,7 @@
 
             async function loadVersions() {
                 try {
-                    const V = await rest("hub_versions?select=at,sha256,bytes,raw_bytes,uploaded_by,note&order=at.desc&limit=20");
+                    const V = await rest("hub_versions?select=at,sha256,bytes,raw_bytes,uploaded_by,note" + CURQ + "&order=at.desc&limit=20");   // 지금 허브 판만(2026 보관판 줄은 「지금 열리는 판」이 아님)
                     const mb = (n) => n ? (n / 1048576).toFixed(1) + "MB" : "—";
                     $("ver-tb").innerHTML = (V || []).map((v, i) => '<div class="vcard' + (i === 0 ? " cur" : "") + '"><div class="vt"><b>' + esc(v.note || "(메모 없음)") + "</b>" + (i === 0 ? ' <span class="pill on">지금 열리는 판</span>' : "") + "</div>"
                         + '<div class="vm"><span title="' + esc(kst(v.at)) + '">' + esc(kst(v.at)) + " · " + esc(rel(v.at)) + "</span><span>" + esc(idOf(v.uploaded_by)) + '</span><span>압축 ' + mb(v.bytes) + " / 원본 " + mb(v.raw_bytes) + '</span><span class="mono" title="' + esc(v.sha256) + '">지문 ' + esc(v.sha256.slice(0, 16)) + "</span></div></div>").join("") || '<div class="anote">아직 올린 판이 없습니다</div>';
