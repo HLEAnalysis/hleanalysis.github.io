@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" style="background:#0a0a0b">
     <head>
         <meta charset="utf-8" />
+        <meta name="color-scheme" content="dark" />
         <title>HLE 통합 분석 허브</title>
         <meta name="referrer" content="no-referrer" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1181,6 +1182,12 @@
                     });
                 } catch (e) { return () => new Promise((r) => setTimeout(r, 0)); }
             })();
+            // 12/11 2·3군 Cowork 55차 요청 「처음 접속 때 하얀 화면」: document.open 은 문서를 통째로 비우므로(그 전에 html 에 칠한 색도 사라짐)
+            //   허브 문서 맨 앞(DOCTYPE 바로 뒤)에 어두운 바탕 규칙을 넣어 첫 조각부터 어둡게 그리고, 다 그린 뒤 뺀다(허브 자기 색이 그대로 남게)
+            const DARK_ID = "hle-gate-dark";
+            function withDark(html) { const m = /^\s*<!doctype[^>]*>/i.exec(html), at = m ? m[0].length : 0;
+                return html.slice(0, at) + "<style id=\"" + DARK_ID + "\">html,body{background:#0d0d0d;color-scheme:dark}</style>" + html.slice(at); }
+            function dropDark() { setTimeout(() => { try { const s = document.getElementById(DARK_ID); if (s) s.remove(); } catch (e) {} }, 1500); }
             async function writeChunked(html) {
                 const FIRST = 131072, REST = 2097152;
                 let i = 0, size = FIRST;
@@ -1551,8 +1558,8 @@
                     OPENED = { kind: "team1" };
                     progStop();
                     document.open();
-                    await writeChunked(full);
-                    document.close();
+                    await writeChunked(withDark(full));
+                    document.close(); dropDark();
                     badge(who);
                     yrBoost(); if (YR_GO) yrFastIntro();
                 } catch (e) {
@@ -1600,8 +1607,8 @@
                     OPENED = { kind: "academy", sha: v.sha256 };
                     progStop();
                     document.open();
-                    await writeChunked(html);   // 나눠 쓰며 쉬어 오프닝이 멈추지 않게
-                    document.close();
+                    await writeChunked(withDark(html));   // 나눠 쓰며 쉬어 오프닝이 멈추지 않게
+                    document.close(); dropDark();
                     badge(idOf(who));
                 } catch (e) {
                     progStop(); hideIntro();
@@ -1796,6 +1803,9 @@
             ["keydown", "keyup", "focusout"].forEach((k) => document.addEventListener(k, capsHint));
 
             if (STANDALONE) $("remember").checked = true;   // 앱에서는 로그인 유지가 기본(직접 끌 수 있음)
+            // 12/11 사용자 「로그인 상태 유지가 안 됨」: 스위치를 이 기기에서 마지막에 고른 대로 보여 준다(한 번 켜면 다음 로그인 화면에도 켜진 채)
+            try { const kp = localStorage.getItem("hle-gate-keep"); if (kp === "1") $("remember").checked = true; else if (kp === "0" && !STANDALONE) $("remember").checked = false; } catch (e) {}
+            $("remember").addEventListener("change", () => { try { localStorage.setItem("hle-gate-keep", $("remember").checked ? "1" : "0"); } catch (e) {} });
             // 로그인을 치기 시작하면 1군 조각(셸 + 첫 문서 · 암호화된 공개 파일)을 미리 받아 둔다 — 로그인 뒤 받는 시간을 없앰(휴대폰에서 몇 초)
             //   (아이디 칸은 처음 열 때 저절로 포커스되므로 포커스가 아니라 입력으로 · 비밀번호 칸은 누르는 순간)
             $("g-id").addEventListener("input", prefetchTeam1, { once: true });
