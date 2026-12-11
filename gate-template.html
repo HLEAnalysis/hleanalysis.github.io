@@ -1184,7 +1184,16 @@
             const DARK_ID = "hle-gate-dark";
             function withDark(html) { const m = /^\s*<!doctype[^>]*>/i.exec(html), at = m ? m[0].length : 0;
                 return html.slice(0, at) + "<style id=\"" + DARK_ID + "\">html,body{background:#0d0d0d;color-scheme:dark}</style>" + html.slice(at); }
-            function dropDark() { setTimeout(() => { try { const s = document.getElementById(DARK_ID); if (s) s.remove(); } catch (e) {} }, 1500); }
+            // 12/11 잔렉: 1.5초에 빼면 허브 오프닝이 갈라져 열리는 중(hub-enter)에 문서 전체 스타일을 다시 계산 → 오프닝이 다 빠지고 브라우저가 한가할 때 뺀다(최대 12초)
+            function dropDark() {
+                const t0 = Date.now(), idle = window.requestIdleCallback || ((f) => setTimeout(f, 50));
+                const tick = () => {
+                    const busy = document.getElementById("hubIntro") || document.documentElement.classList.contains("hub-enter");
+                    if (busy && Date.now() - t0 < 12000) { setTimeout(tick, 400); return; }
+                    idle(() => { try { const s = document.getElementById(DARK_ID); if (s) s.remove(); } catch (e) {} }, { timeout: 2000 });
+                };
+                setTimeout(tick, 1500);
+            }
             async function writeChunked(html) {
                 const FIRST = 131072, REST = 2097152;
                 let i = 0, size = FIRST;
@@ -1240,7 +1249,7 @@
             const GF = "font-family:Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;";
             const GATE_CSS = "#hle-gate-badge{position:fixed;left:10px;bottom:10px;z-index:2147483646;" + GF + "font-size:12.5px;line-height:1.4;color:#e9e6de;word-break:keep-all;-webkit-font-smoothing:antialiased}"
                 + "#hle-gate-badge *{box-sizing:border-box}"
-                + "#hle-gate-badge .k{display:flex;align-items:center;gap:7px;max-width:calc(100vw - 20px);padding:4px 10px 4px 4px;border-radius:999px;cursor:pointer;font:inherit;color:inherit;background:rgba(18,18,19,.74);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .15s,background .15s}"
+                + "#hle-gate-badge .k{display:flex;align-items:center;gap:7px;max-width:calc(100vw - 20px);padding:4px 10px 4px 4px;border-radius:999px;cursor:pointer;font:inherit;color:inherit;background:rgba(18,18,19,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .15s,background .15s}"
                 + "#hle-gate-badge .k:hover,#hle-gate-badge.open .k{border-color:rgba(243,115,33,.6);background:rgba(24,22,20,.86)}"
                 + "#hle-gate-badge .av{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11.5px;color:#fff;background:linear-gradient(135deg,#ff9a4d,#c4500d)}"
                 + "#hle-gate-badge .k .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}"
@@ -1265,7 +1274,7 @@
                 + "#hle-gate-new button{font:inherit;cursor:pointer;border-radius:10px;min-height:36px;flex:none}#hle-gate-new .r{background:linear-gradient(180deg,#ff8a3d,#ee6413);color:#fff;border:0;padding:0 15px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}#hle-gate-new .q{background:none;color:#8d8a83;border:0;padding:0 8px;font-size:16px}#hle-gate-new .q:hover{color:#fff}"
                 // 12/11 사용자 「처음 입장할 때 이름 · 역할 맞춤 인사 — 화면 7시쪽 상자」(예: 1군 감독 이재하님. 반갑습니다.)
                 + "#hle-gate-hi{position:fixed;left:10px;bottom:56px;z-index:2147483645;" + GF + "color:#e9e6de;word-break:keep-all;-webkit-font-smoothing:antialiased;width:max-content;max-width:min(420px,calc(100vw - 20px));"
-                + "padding:16px 44px 16px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(28,22,18,.92),rgba(14,14,15,.9));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);"
+                + "padding:16px 44px 16px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(28,22,18,.96),rgba(14,14,15,.95));"
                 + "border:1px solid rgba(243,115,33,.38);box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;"
                 + "opacity:0;transform:translateY(14px);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}"
                 + "#hle-gate-hi.on{opacity:1;transform:none}#hle-gate-hi.off{opacity:0;transform:translateY(8px);transition-duration:.4s}"
@@ -1351,12 +1360,13 @@
                 let gone = false, tm = 0;
                 const close = () => { if (gone) return; gone = true; clearTimeout(tm); box.classList.add("off"); box.classList.remove("on"); setTimeout(() => box.remove(), 450); };
                 x.addEventListener("click", close);
-                // 허브 오프닝(#hubIntro)이 걷힌 뒤 곧바로 띄우고 5초 뒤 사라진다(사용자 「짧게 · 5초 뒤 없어지게」) — 최소 0.8초 · 최대 7초 기다림
+                // 허브 오프닝(#hubIntro)이 다 걷힌 뒤 띄우고 5초 뒤 사라진다(사용자 「짧게 · 5초 뒤 없어지게」) — 최소 0.8초 · 최대 9초 기다림
+                // 12/11 잔렉: 예전엔 오프닝이 갈라지기 시작할 때(.out) 띄워 허브 화면 조립 · 막 열리는 움직임과 겹쳤다 → 오프닝이 빠진 뒤(허브가 지움 · .out 뒤 1.45초)로
                 const t0 = Date.now();
                 const wait = () => {
-                    const it = document.getElementById("hubIntro"), busy = it && !it.classList.contains("out") && getComputedStyle(it).display !== "none";
-                    if ((busy || Date.now() - t0 < 800) && Date.now() - t0 < 7000) { setTimeout(wait, 200); return; }
-                    setTimeout(() => { if (!document.body) return; document.body.appendChild(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("on"))); tm = setTimeout(close, 5000); }, 150);
+                    const it = document.getElementById("hubIntro"), busy = it && getComputedStyle(it).display !== "none";
+                    if ((busy || Date.now() - t0 < 800) && Date.now() - t0 < 9000) { setTimeout(wait, 200); return; }
+                    setTimeout(() => { if (!document.body) return; document.body.appendChild(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("on"))); tm = setTimeout(close, 5000); }, 250);
                 };
                 wait();
             }
@@ -1615,6 +1625,20 @@
             const sha256hex = async (buf) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buf))).map((b) => b.toString(16).padStart(2, "0")).join("");
             const gunzip = async (u8) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
             const gzip = async (u8) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+            // 12/11 잔렉: 25MB 풀기 · 지문 · 글자 바꾸기를 화면 밖 일꾼(Worker)에서 — 그동안 오프닝이 멈추지 않게. 받은 바이트는 복사해 보내 실패하면 이 화면에서 다시 한다
+            const UNPACK_SRC = "onmessage=async(e)=>{try{let u=new Uint8Array(e.data);if(u[0]===31&&u[1]===139)u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());"
+                + "const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',u))).map(b=>b.toString(16).padStart(2,'0')).join('');postMessage({sha:h,html:new TextDecoder('utf-8').decode(u)});}catch(err){postMessage({err:String(err&&err.message||err)});}};";
+            function unpackOff(u8) {
+                return new Promise((res, rej) => {
+                    let w, url;
+                    try { url = URL.createObjectURL(new Blob([UNPACK_SRC], { type: "text/javascript" })); w = new Worker(url); } catch (e) { if (url) URL.revokeObjectURL(url); rej(e); return; }
+                    const end = () => { try { w.terminate(); } catch (e) {} URL.revokeObjectURL(url); clearTimeout(to); };
+                    const to = setTimeout(() => { end(); rej(new Error("timeout")); }, 60000);
+                    w.onmessage = (e) => { end(); const d = e.data || {}; if (d.err || typeof d.html !== "string") rej(new Error(d.err || "empty")); else res(d); };
+                    w.onerror = (e) => { end(); rej(new Error("worker")); };
+                    const copy = u8.slice().buffer; w.postMessage(copy, [copy]);
+                });
+            }
             async function openAcademy() {
                 pushHub();
                 // 1군과 같이: 오프닝을 바로 띄우고 받기 · 풀기는 그 뒤에서 → 허브가 오프닝을 이어받아 한 번에 열린다
@@ -1636,9 +1660,16 @@
                     for (;;) { const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; P.got = got; if (total) $("l-bar").style.width = Math.min(100, got / total * 100).toFixed(0) + "%"; }
                     P.total = 0; P.step = "허브 여는 중…";
                     let u8 = new Uint8Array(got), o = 0; parts.forEach((p) => { u8.set(p, o); o += p.length; });
-                    let raw = (u8[0] === 0x1f && u8[1] === 0x8b) ? await gunzip(u8) : u8;
-                    if (await sha256hex(raw) !== v.sha256) throw new Error("받은 파일이 판 기록과 다릅니다(지문 불일치). 방금 새 판이 올라갔을 수 있습니다. 다시 시도하세요.");
-                    const html = new TextDecoder("utf-8").decode(raw); raw = null; u8 = null;
+                    const BADSHA = "받은 파일이 판 기록과 다릅니다(지문 불일치). 방금 새 판이 올라갔을 수 있습니다. 다시 시도하세요.";
+                    let html = null;
+                    try { const w = await unpackOff(u8); if (w.sha !== v.sha256) throw new Error(BADSHA); html = w.html; }
+                    catch (we) { if (we && we.message === BADSHA) throw we; html = null; }   // 일꾼을 못 쓰는 브라우저 → 예전처럼 이 화면에서
+                    if (html == null) {
+                        let raw = (u8[0] === 0x1f && u8[1] === 0x8b) ? await gunzip(u8) : u8;
+                        if (await sha256hex(raw) !== v.sha256) throw new Error(BADSHA);
+                        html = new TextDecoder("utf-8").decode(raw); raw = null;
+                    }
+                    u8 = null;
                     const who = S.email;
                     // 2·3군 허브 안 스카우팅 메모 · 테스트 기록 · 솔랭 추세가 쓰는 통로(194차 · 이 탭의 로그인으로만)
                     introSignal(); try { sessionStorage.setItem("hle-gate-open", "academy"); } catch (e) {}
