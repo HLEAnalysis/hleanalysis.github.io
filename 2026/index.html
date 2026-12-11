@@ -1266,7 +1266,21 @@
                 + "#hle-gate-new .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ffb27a;background:rgba(243,115,33,.15);border:1px solid rgba(243,115,33,.35)}"
                 + "#hle-gate-new .tx b{display:block;font-size:14px}#hle-gate-new .tx span{display:block;font-size:12px;color:#a9a59c}"
                 + "#hle-gate-new button{font:inherit;cursor:pointer;border-radius:10px;min-height:36px;flex:none}#hle-gate-new .r{background:linear-gradient(180deg,#ff8a3d,#ee6413);color:#fff;border:0;padding:0 15px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}#hle-gate-new .q{background:none;color:#8d8a83;border:0;padding:0 8px;font-size:16px}#hle-gate-new .q:hover{color:#fff}"
-                + "@media (prefers-reduced-motion:reduce){#hle-gate-new{animation:none}#hle-gate-badge .m{transition:none}}";
+                // 12/11 사용자 「처음 입장할 때 이름 · 역할 맞춤 인사 — 화면 7시쪽 상자」(예: 1군 감독 이재하님. 반갑습니다.)
+                + "#hle-gate-hi{position:fixed;left:10px;bottom:56px;z-index:2147483645;" + GF + "color:#e9e6de;word-break:keep-all;-webkit-font-smoothing:antialiased;width:max-content;max-width:min(420px,calc(100vw - 20px));"
+                + "padding:16px 44px 16px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(28,22,18,.92),rgba(14,14,15,.9));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);"
+                + "border:1px solid rgba(243,115,33,.38);box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;"
+                + "opacity:0;transform:translateY(14px);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}"
+                + "#hle-gate-hi.on{opacity:1;transform:none}#hle-gate-hi.off{opacity:0;transform:translateY(8px);transition-duration:.4s}"
+                + "#hle-gate-hi::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#ff9a4d,#c4500d)}"
+                + "#hle-gate-hi .ey{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8d8a83;margin-bottom:7px}"
+                + "#hle-gate-hi .ln{display:block;font-size:19px;line-height:1.45;font-weight:500;color:#e9e6de}"
+                + "#hle-gate-hi .rl{color:#ffb27a;font-weight:700}#hle-gate-hi .nm{color:#fff;font-weight:800}"
+                + "#hle-gate-hi .gr{display:block;font-size:19px;line-height:1.45;font-weight:800;color:#fff}"
+                + "#hle-gate-hi .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:#8d8a83;font:inherit;font-size:16px;cursor:pointer}#hle-gate-hi .x:hover{color:#fff;background:rgba(255,255,255,.07)}"
+                + "#hle-gate-hi .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(243,115,33,.55);transform-origin:left;transform:scaleX(1)}#hle-gate-hi.on .bar{transform:scaleX(0);transition:transform 5s linear}"
+                + "@media (max-width:760px){#hle-gate-hi{left:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);padding:14px 40px 14px 18px}#hle-gate-hi .ln,#hle-gate-hi .gr{font-size:17px}}"
+                + "@media (prefers-reduced-motion:reduce){#hle-gate-new{animation:none}#hle-gate-badge .m{transition:none}#hle-gate-hi{transition:opacity .2s;transform:none}#hle-gate-hi.on .bar{transition:none}}";
             const GI = {
                 hub: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
                 key: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
@@ -1321,6 +1335,33 @@
                 };
                 tick();
             }
+            // 처음 입장 인사 — 이 탭에서 이 계정으로 처음 허브를 열 때 한 번(허브 고르기 · 연도 전환 · 새로 고침에는 다시 안 뜸)
+            //   이름 칸(관리 → 명단 「이름 · 역할」)이 「1군 감독 이재하」 꼴이면 앞 = 역할(주황) · 마지막 낱말 = 이름(굵게)
+            function hello(nm) {
+                const me = (S && S.email) || "";
+                try { if (sessionStorage.getItem("hle-gate-hi") === me) return; sessionStorage.setItem("hle-gate-hi", me); } catch (e) {}
+                const full = String(nm || "").replace(/\s+/g, " ").trim(); if (!full) return;
+                const sp = full.lastIndexOf(" "), role = sp > 0 ? full.slice(0, sp) : "", name = sp > 0 ? full.slice(sp + 1) : full;
+                const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+                const box = el("div"); box.id = "hle-gate-hi"; box.setAttribute("role", "status");
+                const d = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" }).format(new Date());
+                box.appendChild(el("span", "ey", "HLE 통합 분석 허브 · " + d));
+                const ln = el("span", "ln"); if (role) { ln.appendChild(el("span", "rl", role)); ln.appendChild(document.createTextNode(" ")); }
+                ln.appendChild(el("span", "nm", name)); ln.appendChild(document.createTextNode("님.")); box.appendChild(ln);
+                box.appendChild(el("span", "gr", "반갑습니다."));
+                const x = el("button", "x", "×"); x.setAttribute("aria-label", "인사 닫기"); box.appendChild(x); box.appendChild(el("i", "bar"));
+                let gone = false, tm = 0;
+                const close = () => { if (gone) return; gone = true; clearTimeout(tm); box.classList.add("off"); box.classList.remove("on"); setTimeout(() => box.remove(), 450); };
+                x.addEventListener("click", close);
+                // 허브 오프닝(#hubIntro)이 걷힌 뒤 곧바로 띄우고 5초 뒤 사라진다(사용자 「짧게 · 5초 뒤 없어지게」) — 최소 0.8초 · 최대 7초 기다림
+                const t0 = Date.now();
+                const wait = () => {
+                    const it = document.getElementById("hubIntro"), busy = it && !it.classList.contains("out") && getComputedStyle(it).display !== "none";
+                    if ((busy || Date.now() - t0 < 800) && Date.now() - t0 < 7000) { setTimeout(wait, 200); return; }
+                    setTimeout(() => { if (!document.body) return; document.body.appendChild(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("on"))); tm = setTimeout(close, 5000); }, 150);
+                };
+                wait();
+            }
             function badge(id) {
                 const put = () => {
                     if (!document.body || document.getElementById("hle-gate-badge")) return;
@@ -1340,6 +1381,7 @@
                     item("", "key", "비밀번호 바꾸기", pwFromHub);
                     item("x", "out", "로그아웃", logout);
                     b.appendChild(m); b.appendChild(k); document.body.appendChild(b);
+                    hello(nm);
                     // 펼친 메뉴는 바깥(허브 문서 iframe 포함)을 누르거나 Esc 로 닫는다
                     document.addEventListener("click", (e) => { if (!b.contains(e.target)) toggle(false); }, true);
                     document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
