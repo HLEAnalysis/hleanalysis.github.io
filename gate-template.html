@@ -1717,7 +1717,9 @@
                     const who = S.email;
                     // 2·3군 허브 안 스카우팅 메모 · 테스트 기록 · 솔랭 추세가 쓰는 통로(194차 · 이 탭의 로그인으로만)
                     introSignal(); try { sessionStorage.setItem("hle-gate-open", "academy"); } catch (e) {}
-                    window.HLE2GATE = { email: who, rest: (path, opt) => rest(path, opt), rpc: (name, args) => rpc(name, args) };
+                    // 12/11 2·3군 「팀 기록」: isAdmin = 남의 기록 고침 · 삭제 단추 · canScrim = 스크림 기록을 보이고 쓸지(서버 hub_can_scrim 과 같은 판단 — 실제로 막는 것은 서버 규칙)
+                    window.HLE2GATE = { email: who, rest: (path, opt) => rest(path, opt), rpc: (name, args) => rpc(name, args),
+                        isAdmin: !!(ST && ST.tier === "admin"), canScrim: !!(ST && ST.scrim) };
                     await syReady();
                     OPENED = { kind: "academy", sha: v.sha256 };
                     progStop();
@@ -1747,7 +1749,7 @@
             async function loadMembers() {
                 msg("m-mem", "");
                 try {
-                    const ALL = await rest("hub_members?select=email,name,note,active,must_change,tier,status,requested_at,created_at&order=tier,email");
+                    const ALL = await rest("hub_members?select=email,name,note,active,must_change,tier,scrim,status,requested_at,created_at&order=tier,email");
                     const L = await rest("hub_access_log?select=email,at&action=eq." + encodeURIComponent("열람") + "&order=at.desc&limit=1000");
                     const last = {}; (L || []).forEach((x) => { if (!last[x.email]) last[x.email] = x.at; });
                     const P = ALL.filter((m) => m.status === "pending").sort((a, b) => String(a.requested_at).localeCompare(String(b.requested_at)));
@@ -1767,8 +1769,11 @@
                     $("mem-tb").innerHTML = M.map((m) => {
                         const me = m.email === S.email;
                         const sel = '<select data-a="tier"' + (me ? " disabled" : "") + ">" + Object.keys(TIER).map((t) => '<option value="' + t + '"' + (m.tier === t ? " selected" : "") + ">" + TIER[t] + "</option>").join("") + "</select>";
+                        // 12/11 사용자 「2·3군 스크림 기록은 2·3군 코치(와 관리자)만」 — 2·3군을 볼 수 있는 계정에만 켜고 끄는 단추(서버 hub_members.scrim)
+                        const scr = (m.tier === "academy" || m.tier === "both")
+                            ? '<div style="margin-top:5px"><button class="abtn sm' + (m.scrim ? "" : " ghost") + '" data-a="scrim" title="2·3군 스크림 기록을 보고 쓸 수 있게(2·3군 코치)">' + (m.scrim ? "스크림 기록 ✓" : "스크림 기록 켜기") + "</button></div>" : "";
                         return '<tr data-e="' + esc(m.email) + '"><td title="' + esc(m.email) + '">' + esc(idOf(m.email)) + (me ? ' <span class="pill warn">나</span>' : "") + '</td><td class="wrap">' + esc(m.name || "") + ' <button class="abtn sm ghost" data-a="nm" data-nm="' + esc(m.name || "") + '" title="이름 · 역할 고치기">고치기</button></td>'
-                            + "<td>" + sel + "</td>"
+                            + "<td>" + sel + scr + "</td>"
                             + "<td>" + (m.active ? '<span class="pill on">사용</span>' : m.status === "rejected" ? '<span class="pill off">거절</span>' : '<span class="pill off">중지</span>') + "</td>"
                             + "<td>" + (m.must_change ? '<span class="pill warn">변경 대기</span>' : '<span class="pill on">본인 설정</span>') + "</td>"
                             + "<td>" + kst(last[m.email]) + '</td><td class="wrap">' + esc(m.note || "") + "</td>"
@@ -1811,6 +1816,7 @@
                     if (v === cur) return;
                     patchMember(em, { name: v }, "이름 → " + v, b); return;
                 }
+                if (a === "scrim") { const row = (await rest(q + "&select=scrim"))[0]; if (row) patchMember(em, { scrim: !row.scrim }, row.scrim ? "스크림 기록 끔" : "스크림 기록 켬", b); return; }
                 if (a === "act") { const row = (await rest(q + "&select=active"))[0]; if (row) patchMember(em, { active: !row.active }, row.active ? "사용 끔" : "사용 켬", b); return; }
                 if (a === "pw") { patchMember(em, { must_change: true }, "비밀번호 재설정 요구", b); return; }
                 if (a === "del") {
