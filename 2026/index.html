@@ -1335,11 +1335,12 @@
                 };
                 tick();
             }
-            // 처음 입장 인사 — 이 탭에서 이 계정으로 처음 허브를 열 때 한 번(허브 고르기 · 연도 전환 · 새로 고침에는 다시 안 뜸)
+            // 처음 입장 인사 — 이 탭에서 이 계정으로 각 허브(1군 · 2·3군)를 처음 열 때 한 번(연도 전환 · 새로 고침에는 다시 안 뜸)
+            //   12/11 사용자 「2·3군에서 인사 상자가 안 뜸」: 같은 탭에서 1군을 먼저 열면 2·3군에서 빠지던 것 → 허브마다 따로 센다
             //   이름 칸(관리 → 명단 「이름 · 역할」)이 「1군 감독 이재하」 꼴이면 앞 = 역할(주황) · 마지막 낱말 = 이름(굵게)
             function hello(nm) {
-                const me = (S && S.email) || "";
-                try { if (sessionStorage.getItem("hle-gate-hi") === me) return; sessionStorage.setItem("hle-gate-hi", me); } catch (e) {}
+                const me = ((S && S.email) || "") + "|" + ((OPENED && OPENED.kind) || "");
+                try { const seen = (sessionStorage.getItem("hle-gate-hi") || "").split(" "); if (seen.indexOf(me) >= 0) return; seen.push(me); sessionStorage.setItem("hle-gate-hi", seen.filter(Boolean).slice(-6).join(" ")); } catch (e) {}
                 const full = String(nm || "").replace(/\s+/g, " ").trim(); if (!full) return;
                 const sp = full.lastIndexOf(" "), role = sp > 0 ? full.slice(0, sp) : "", name = sp > 0 ? full.slice(sp + 1) : full;
                 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
