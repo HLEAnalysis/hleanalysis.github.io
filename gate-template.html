@@ -632,6 +632,8 @@
                2·3군 허브: Supabase 비공개 저장소(academy-hub)에서 받는다(2·3군 · 관리자만 · 서버 규칙 RLS).
                이 파일의 주소 · 키(publishable)는 공개용 값이다. 비밀번호 · 서비스 키 · 허브 열쇠는 들어 있지 않다. */
             if (window.top !== window.self) { document.documentElement.innerHTML = ""; throw new Error("framed"); }   // 다른 사이트 안에 끼워 넣기 막음
+            // 12/11 사용자 제안 ⑤: 이 출입문 글(스크립트)의 지문 — 서버의 최신 출입문과 비교해 예전 판(브라우저가 최대 10분 들고 있음)이면 새로 연다(gateFresh)
+            const GATE_IDX = Array.prototype.indexOf.call(document.scripts, document.currentScript), GATE_SRC = document.currentScript ? document.currentScript.textContent : "";
             const SB = "https://amjpgeknlnvmzocpvshc.supabase.co";
             const SBKEY = "sb_publishable_JjTX69jdUMZh6p2Vp96PhA_xcQjmZWp";   // 공개용 키 — 권한은 서버 규칙이 막음
             const ID_DOMAIN = "hleanalysis.github.io";   // 「zeus」 → zeus@hleanalysis.github.io (메일은 보내지 않음)
@@ -728,7 +730,20 @@
                 return { ok: r.ok, status: r.status, j };
             }
             // 이 탭에 남은 1군 열쇠 · 마지막 허브 — 세션이 끝나거나 다른 계정이 들어오면 지운다(공용 PC 대비)
-            function clearHubCache() { try { sessionStorage.removeItem("hlehub_sk"); sessionStorage.removeItem("hle-gate-open"); } catch (e) {} }
+            function clearHubCache() { try { sessionStorage.removeItem("hlehub_sk"); sessionStorage.removeItem("hle-gate-open"); } catch (e) {} acClear(); }
+            // 12/11 사용자 제안 ③: 2·3군 판이 그대로면 다시 받지 않는다 — 「로그인 유지」 기기에서만 저장(받은 압축 파일 그대로 · 지문으로 확인) · 로그아웃 · 계정 바뀜 · 세션 만료 때 지움
+            const AC_NAME = "hle-academy-v1", acKey = (sha) => "/__hle-cache/" + AOBJ + "/" + sha;
+            const acKeep = () => { try { return !!localStorage.getItem("hle-gate-session"); } catch (e) { return false; } };
+            async function acGet(sha) { try { if (!window.caches || !acKeep()) return null; const r = await (await caches.open(AC_NAME)).match(acKey(sha)); return r ? new Uint8Array(await r.arrayBuffer()) : null; } catch (e) { return null; } }
+            async function acPut(sha, u8) {
+                try {
+                    if (!window.caches || !acKeep()) return;
+                    const c = await caches.open(AC_NAME), pre = "/__hle-cache/" + AOBJ + "/";
+                    for (const k of await c.keys()) if (new URL(k.url).pathname.indexOf(pre) === 0) await c.delete(k);   // 같은 허브의 예전 판은 지움(하나만 둠)
+                    await c.put(acKey(sha), new Response(u8, { headers: { "Content-Type": "application/octet-stream" } }));
+                } catch (e) {}
+            }
+            function acClear() { try { if (window.caches) caches.delete(AC_NAME).catch(() => {}); } catch (e) {} }
             // 갱신은 한 번에 하나만(같은 refresh token 을 동시에 쓰면 세션이 취소될 수 있음) · 일시 오류로는 로그아웃시키지 않는다
             let refreshing = null;
             function refresh() {
@@ -1540,7 +1555,26 @@
             // 1군 = 출입문(index.html)에 적힌 조각 목록이 지금 연 것과 다른가 · 2·3군 = 서버 최신 판 지문이 연 것과 다른가
             let OPENED = null;   // { kind: "team1" } | { kind: "academy", sha }
             const team1Fp = (pk, pe, a, b) => JSON.stringify([pk, pe, a, b]);
+            // 12/11 사용자 제안 ⑤: 출입문 자체가 예전 판인가 — 서버에서 새로 받아(브라우저 저장본도 이걸로 바뀜) 이 스크립트 글과 비교
+            async function gateStale() {
+                if (GATE_IDX < 0 || !GATE_SRC) return false;
+                const t = await (await fetch(location.pathname + location.search, { cache: "reload" })).text();
+                const sc = new DOMParser().parseFromString(t, "text/html").scripts[GATE_IDX];
+                return !!sc && sc.textContent !== GATE_SRC;
+            }
+            // 처음 열 때 한 번: 예전 출입문이면 바로 새로 연다 — 허브를 열기 시작했거나 입력 중이면 두고(다음에 열 때 새 판) · 1분에 한 번까지
+            async function gateFresh() {
+                try {
+                    if (!(await gateStale())) return;
+                    const ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value;
+                    let last = 0; try { last = +sessionStorage.getItem("hle-gate-fresh") || 0; } catch (e) {}
+                    if (OPENED || introT0 || typing || Date.now() - last < 60000) return;
+                    try { sessionStorage.setItem("hle-gate-fresh", String(Date.now())); } catch (e) {}
+                    location.reload();
+                } catch (e) {}
+            }
             async function hasNewer() {
+                if (await gateStale().catch(() => false)) return true;   // 출입문만 바뀐 배포도 「새 판」 알림
                 if (OPENED.kind === "academy") {
                     const v = await rest("hub_versions?select=sha256" + AVQ + "&order=at.desc&limit=1");
                     return !!(v && v[0] && v[0].sha256 !== OPENED.sha);
@@ -1652,22 +1686,32 @@
                     if (!v || !v.length) throw new Error("아직 올라간 2·3군 허브 파일이 없습니다. 관리자에게 문의하세요.");
                     v = v[0]; $("l-note").textContent = "판 " + kst(v.at) + (v.note ? " · " + v.note : "");
                     logEvent("열람", "2·3군 · " + v.sha256.slice(0, 16));
-                    const r = await api("/storage/v1/object/authenticated/" + BUCKET + "/" + AOBJ);
-                    if (r.status === 400 || r.status === 403 || r.status === 404) throw new Error("허브 파일을 받을 권한이 없거나 파일이 없습니다. (" + r.status + ")");
-                    if (!r.ok) throw new Error("허브 파일을 받지 못했습니다. (" + r.status + ")");
-                    const total = +r.headers.get("content-length") || v.bytes || 0, parts = [], rd = r.body.getReader(); let got = 0;
-                    P.total = total;
-                    for (;;) { const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; P.got = got; if (total) $("l-bar").style.width = Math.min(100, got / total * 100).toFixed(0) + "%"; }
-                    P.total = 0; P.step = "허브 여는 중…";
-                    let u8 = new Uint8Array(got), o = 0; parts.forEach((p) => { u8.set(p, o); o += p.length; });
                     const BADSHA = "받은 파일이 판 기록과 다릅니다(지문 불일치). 방금 새 판이 올라갔을 수 있습니다. 다시 시도하세요.";
-                    let html = null;
-                    try { const w = await unpackOff(u8); if (w.sha !== v.sha256) throw new Error(BADSHA); html = w.html; }
-                    catch (we) { if (we && we.message === BADSHA) throw we; html = null; }   // 일꾼을 못 쓰는 브라우저 → 예전처럼 이 화면에서
-                    if (html == null) {
+                    const download = async () => {
+                        const r = await api("/storage/v1/object/authenticated/" + BUCKET + "/" + AOBJ);
+                        if (r.status === 400 || r.status === 403 || r.status === 404) throw new Error("허브 파일을 받을 권한이 없거나 파일이 없습니다. (" + r.status + ")");
+                        if (!r.ok) throw new Error("허브 파일을 받지 못했습니다. (" + r.status + ")");
+                        const total = +r.headers.get("content-length") || v.bytes || 0, parts = [], rd = r.body.getReader(); let got = 0;
+                        P.total = total;
+                        for (;;) { const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; P.got = got; if (total) $("l-bar").style.width = Math.min(100, got / total * 100).toFixed(0) + "%"; }
+                        P.total = 0; P.step = "허브 여는 중…";
+                        const out = new Uint8Array(got); let o = 0; parts.forEach((p) => { out.set(p, o); o += p.length; });
+                        return out;
+                    };
+                    const unpack = async (u8) => {   // 맞으면 글, 지문이 다르면 null
+                        try { const w = await unpackOff(u8); return w.sha === v.sha256 ? w.html : null; }
+                        catch (we) {}   // 일꾼을 못 쓰는 브라우저 → 예전처럼 이 화면에서
                         let raw = (u8[0] === 0x1f && u8[1] === 0x8b) ? await gunzip(u8) : u8;
-                        if (await sha256hex(raw) !== v.sha256) throw new Error(BADSHA);
-                        html = new TextDecoder("utf-8").decode(raw); raw = null;
+                        return (await sha256hex(raw)) === v.sha256 ? new TextDecoder("utf-8").decode(raw) : null;
+                    };
+                    // 이 기기에 같은 판이 있으면 받지 않고 연다(지문이 안 맞으면 버리고 새로 받음)
+                    let u8 = await acGet(v.sha256), html = null;
+                    if (u8) { P.step = "허브 여는 중…"; html = await unpack(u8); if (html == null) acClear(); }
+                    if (html == null) {
+                        u8 = await download();
+                        html = await unpack(u8);
+                        if (html == null) throw new Error(BADSHA);
+                        acPut(v.sha256, u8);
                     }
                     u8 = null;
                     const who = S.email;
@@ -1882,9 +1926,10 @@
             };
             ["keydown", "keyup", "focusout"].forEach((k) => document.addEventListener(k, capsHint));
 
-            if (STANDALONE) $("remember").checked = true;   // 앱에서는 로그인 유지가 기본(직접 끌 수 있음)
-            // 12/11 사용자 「로그인 상태 유지가 안 됨」: 스위치를 이 기기에서 마지막에 고른 대로 보여 준다(한 번 켜면 다음 로그인 화면에도 켜진 채)
-            try { const kp = localStorage.getItem("hle-gate-keep"); if (kp === "1") $("remember").checked = true; else if (kp === "0" && !STANDALONE) $("remember").checked = false; } catch (e) {}
+            // 12/11 사용자 제안 ⑥: PC 도 로그인 유지가 기본(앱은 원래 기본) — 이 기기에서 직접 끈 적이 있으면 끈 채로 보여 준다(공용 PC 는 끄고 쓰기)
+            $("remember").checked = true;
+            try { if (localStorage.getItem("hle-gate-keep") === "0" && !STANDALONE) $("remember").checked = false; } catch (e) {}
+            gateFresh();
             $("remember").addEventListener("change", () => { try { localStorage.setItem("hle-gate-keep", $("remember").checked ? "1" : "0"); } catch (e) {} });
             // 로그인을 치기 시작하면 1군 조각(셸 + 첫 문서 · 암호화된 공개 파일)을 미리 받아 둔다 — 로그인 뒤 받는 시간을 없앰(휴대폰에서 몇 초)
             //   (아이디 칸은 처음 열 때 저절로 포커스되므로 포커스가 아니라 입력으로 · 비밀번호 칸은 누르는 순간)
