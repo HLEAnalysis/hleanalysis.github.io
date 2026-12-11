@@ -1652,7 +1652,7 @@
                     $("mem-tb").innerHTML = M.map((m) => {
                         const me = m.email === S.email;
                         const sel = '<select data-a="tier"' + (me ? " disabled" : "") + ">" + Object.keys(TIER).map((t) => '<option value="' + t + '"' + (m.tier === t ? " selected" : "") + ">" + TIER[t] + "</option>").join("") + "</select>";
-                        return '<tr data-e="' + esc(m.email) + '"><td title="' + esc(m.email) + '">' + esc(idOf(m.email)) + (me ? ' <span class="pill warn">나</span>' : "") + '</td><td class="wrap">' + esc(m.name || "") + "</td>"
+                        return '<tr data-e="' + esc(m.email) + '"><td title="' + esc(m.email) + '">' + esc(idOf(m.email)) + (me ? ' <span class="pill warn">나</span>' : "") + '</td><td class="wrap">' + esc(m.name || "") + ' <button class="abtn sm ghost" data-a="nm" data-nm="' + esc(m.name || "") + '" title="이름 · 역할 고치기">고치기</button></td>'
                             + "<td>" + sel + "</td>"
                             + "<td>" + (m.active ? '<span class="pill on">사용</span>' : m.status === "rejected" ? '<span class="pill off">거절</span>' : '<span class="pill off">중지</span>') + "</td>"
                             + "<td>" + (m.must_change ? '<span class="pill warn">변경 대기</span>' : '<span class="pill on">본인 설정</span>') + "</td>"
@@ -1687,6 +1687,15 @@
             $("mem-tb").addEventListener("click", async (ev) => {
                 const b = ev.target.closest("button[data-a]"); if (!b) return;
                 const em = b.closest("tr").dataset.e, a = b.dataset.a, q = "hub_members?email=eq." + encodeURIComponent(em);
+                // 12/11 사용자 「이름 · 역할 칸을 관리자가 고칠 수 있게」 — 서버 규칙(hub_members_admin_upd)이 관리자만 허락
+                if (a === "nm") {
+                    const cur = b.dataset.nm || "";
+                    let v = prompt(idOf(em) + " 의 이름 · 역할 (예: 홍길동 · 코치)", cur); if (v === null) return;
+                    v = v.replace(/\s+/g, " ").trim();
+                    if (v.length < 2 || v.length > 60) { msg("m-mem", "이름 · 역할은 2~60자로 적어 주세요."); return; }
+                    if (v === cur) return;
+                    patchMember(em, { name: v }, "이름 → " + v, b); return;
+                }
                 if (a === "act") { const row = (await rest(q + "&select=active"))[0]; if (row) patchMember(em, { active: !row.active }, row.active ? "사용 끔" : "사용 켬", b); return; }
                 if (a === "pw") { patchMember(em, { must_change: true }, "비밀번호 재설정 요구", b); return; }
                 if (a === "del") {
