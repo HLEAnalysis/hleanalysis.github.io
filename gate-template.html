@@ -228,8 +228,7 @@
             @keyframes hiFadeOut{to{opacity:0}}
             @keyframes hiFade{from{opacity:0}to{opacity:1}}
             #hubIntro.hidden{display:none}
-            /* 2·3군 허브는 밝은 화면 — 오프닝도 그 허브의 밝은 색으로 띄워 이어받을 때 색이 튀지 않게 */
-            #hubIntro.lite .pt,#hubIntro.lite .pb{background:#f9f9f7}#hubIntro.lite::after{background:radial-gradient(ellipse at 50% 46%,#fff1e6 0%,#f9f3ee 38%,rgba(249,249,247,0) 70%)}#hubIntro.lite .tt{color:#0b0b0b}#hubIntro.lite .tt span{color:#d85a10}
+            /* 12/11: 2·3군 허브가 56차부터 어두운 화면(#0d0d0d) — 예전 밝은 오프닝(.lite #f9f9f7)이 「2·3군 누르면 바로 하얀 화면」의 원인이라 뺌. 1군과 같은 어두운 오프닝 */
             @media (prefers-reduced-motion:reduce){#hubIntro .lg,#hubIntro .tt,#hubIntro .ln,#hubIntro .sb{opacity:1!important;animation:none!important}}
             /* ── 2027 통합 출입문 (계정 로그인 · 권한별 허브) ── */
             .view:not(.hidden) { animation: gViewIn 0.38s var(--ease) both; }
@@ -391,8 +390,6 @@
             #gate-prog b { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, #c4500d, #f37321, #ff9a4d); transition: width 0.2s; }
             #gate-prog.busy b { width: 34% !important; animation: gBusy 1.2s ease-in-out infinite; }
             @keyframes gBusy { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
-            #gate-prog.lite { color: #6f6b64; }
-            #gate-prog.lite i { background: rgba(0, 0, 0, 0.1); }
             /* 관리 화면 — 로그인 카드보다 넓게, 확대 없이 */
             .admin { position: relative; z-index: 1; width: min(1160px, 100%); margin: 0 auto; padding: 18px 16px 48px; font-size: 13.5px; }
             .ahead { position: sticky; top: 10px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px;
