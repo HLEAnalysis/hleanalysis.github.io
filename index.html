@@ -644,7 +644,7 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=806649cc25", PAYLOAD_EN = "";
+            const PAYLOAD_KO = "payload.bin?v=eea12178f1", PAYLOAD_EN = "";
             const PARTS_KO = {"home":"p/ko-home-f710abe672.bin","scout":"p/ko-scout-ee60f66755.bin","blg":"p/ko-blg-074b5cf3bb.bin","g2":"p/ko-g2-03e2c39ad3.bin","db":"p/ko-db-320da143e1.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-2fae32e135.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e075d76a82.bin","old":"p/ko-old-5192a92d3f.bin","news":"p/ko-news-c546a0b780.bin","stove":"p/ko-stove-42d644c9e2.bin","lck":"p/ko-lck-73a8e07ffc.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
