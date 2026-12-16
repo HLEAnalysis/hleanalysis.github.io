@@ -406,8 +406,10 @@ async function buildLang(srcPath, shellOut, lang, otherLang, label, title, base 
         + "  · 문서 " + parts.length + "개 합계 " + (partBytes / 1048576).toFixed(1) + "MB");
     // 130차~: 셸 오프닝이 로그인 화면 오프닝을 이어받는지(hle-intro-t0 신호를 읽는지)
     const introOk = shell.includes("hle-intro-t0");
-    console.log("  로딩 오프닝: " + (introOk ? "로그인 화면이 오프닝으로 덮음" : "스피너(예전 방식)"));
-    return { url: shellOut + "?v=" + hash, manifest, fixedStart, introOk };
+    // 12/16(397차~): 허브 셸이 오프닝을 기기당 하루 한 번만 띄움(localStorage hubIntroDay) — 그 셸이면 출입문도 같은 키로 오프닝을 건너뜀
+    const introDay = introOk && shell.includes("hubIntroDay");
+    console.log("  로딩 오프닝: " + (introOk ? "로그인 화면이 오프닝으로 덮음" + (introDay ? " · 하루 한 번" : "") : "스피너(예전 방식)"));
+    return { url: shellOut + "?v=" + hash, manifest, fixedStart, introOk, introDay };
 }
 
 // ── 빌드 ──
@@ -448,7 +450,9 @@ const gatePage = (ko, en) => template
     .replace("__START_KO__", JSON.stringify(ko.fixedStart))
     .replace("__START_EN__", JSON.stringify(en ? en.fixedStart : null))
     .replace("__INTRO_KO__", JSON.stringify(!!ko.introOk))
-    .replace("__INTRO_EN__", JSON.stringify(!!(en && en.introOk)));
+    .replace("__INTRO_EN__", JSON.stringify(!!(en && en.introOk)))
+    .replace("__INTRO_DAY_KO__", JSON.stringify(!!ko.introDay))
+    .replace("__INTRO_DAY_EN__", JSON.stringify(!!(en && en.introDay)));
 
 const out = gatePage(ko, en);
 writeFileSync(P("index.html"), out);

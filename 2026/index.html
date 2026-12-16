@@ -658,7 +658,10 @@
             //   (셸이 홈 준비 뒤 그 화면으로 옮길 때 문서가 아직 안 와 있으면 하위 화면 지정이 첫 화면으로 돌아가므로)
             const ROUTE_DOC = (() => { const m = (location.hash || "").match(/^#\/([a-z]+)(?:\/([A-Za-z0-9_-]+))?$/); if (!m) return null;
                 const id = m[1] === "data" ? "db" : m[1] === "vault" ? (m[2] || "scout") : m[1]; return (PARTS[id] && id !== START_DOC) ? id : null; })();
-            const INTRO_OK = (LANG === "en" ? false : true);
+            // 12/16: 허브 셸(397차~)이 오프닝을 기기당 하루 한 번만 띄운다(localStorage hubIntroDay = 한국 날짜) — 오늘 이미 본 기기면
+            //   출입문도 1군 오프닝 대신 「허브 여는 중…」으로 간다(허브는 그 키를 보고 오프닝 없이 바로 나타남). 키를 쓰는 것은 허브 셸만.
+            const INTRO_SEEN = (LANG === "en" ? false : false) && (() => { try { return localStorage.getItem("hubIntroDay") === new Date(Date.now() + 324e5).toISOString().slice(0, 10); } catch (e) { return false; } })();
+            const INTRO_OK = (LANG === "en" ? false : true) && !INTRO_SEEN;
             // 같은 탭에서 연도 버튼(2026 ↔ 2027)으로 막 건너왔는가(아래 yrBoost 가 누를 때 남김 · 15초 안 · 한 번만)
             const YR_GO = (() => { try { const v = +sessionStorage.getItem("hle-yr-go") || 0; sessionStorage.removeItem("hle-yr-go"); return v > 0 && v <= Date.now() && Date.now() - v < 15000; } catch (e) { return false; } })();
 
