@@ -439,7 +439,16 @@ for (const [base, keep] of keepFiles) {
 }
 if (pruned) console.log("사용하지 않는 조각 " + pruned + "개 삭제");
 
-const template = readFileSync(GATE ? "gate-template.html" : "login-template.html", "utf8");
+let template = readFileSync(GATE ? "gate-template.html" : "login-template.html", "utf8");
+// 12/18: 1군 스크림 기록은 gate-scrim.js 로 따로 둔다(Cowork 가 고침) — 출입문 자리표에 그대로 끼워 넣는다
+if (GATE) {
+    const MARK = "/*__GATE_SCRIM__*/";
+    if (template.split(MARK).length !== 2) throw new Error("gate-template.html 에 " + MARK + " 자리표가 정확히 하나 있어야 합니다");
+    const scrim = readFileSync("gate-scrim.js", "utf8").replace(/\s+$/, "");
+    if (/<\/script/i.test(scrim)) throw new Error("gate-scrim.js 안에 </script 글자가 있으면 출입문이 깨집니다");
+    if (/__[A-Z0-9_]+__/.test(scrim)) throw new Error("gate-scrim.js 안에 빌드 자리표(__이름__) 꼴 글자를 쓰지 마세요");
+    template = template.replace(MARK, () => scrim);
+}
 const gatePage = (ko, en) => template
     .replace("__SALT_B64__", salt.toString("base64"))
     .replace("__ITER__", String(ITER))

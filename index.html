@@ -1388,6 +1388,9 @@
                 };
                 wait();
             }
+            // 1군 스크림 기록 — encrypt.mjs 가 출입문(gate-template.html)의 스크림 자리표에 이 파일을 그대로 끼워 넣는다(12/18 분리).
+// 고치는 담당: 화면·동작 = Cowork · 빌드·배포·서버 = Code. 약속과 금지 사항은 HLE허브_툴킷/회신_Code_스크림_이관.md.
+// 이 파일은 출입문 스크립트 한가운데 들어가므로 import/export 없이 출입문의 ST · S · rest · api · logEvent · esc · GI · OPENED 를 그대로 쓴다.
             /* ── 1군 스크림 기록(12/17~ · 12/11 사용자 결정) ──
                출입문이 1군 허브 위에 띄우는 겹창(#hle-scrim). 허브는 단추(#hubscr)만 두고 window.HLEGATE.scrim.open() 을 부른다.
                기록은 서버(scrim1_games · 스크린샷 비공개 보관함 scrim1-shots)에만 둔다 — 허브 파일 · localStorage 에 넣지 않는다.
@@ -1452,7 +1455,7 @@
                 + ".ov .big{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.ov .big img{max-width:96%;max-height:94%;border-radius:8px}"
                 + ".ov .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;padding:9px 16px;border-radius:999px;background:#262624;border:1px solid rgba(243,115,33,.5);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}"
                 + ".ov .empty{padding:50px 10px;text-align:center;color:#9a968c}.ov .empty b{display:block;color:#ece9e1;font-size:15px;margin-bottom:6px}"
-                + ".ov .err{color:#ff9b9b;font-weight:700}"
+                + ".ov .err{color:#ff9b9b;font-weight:700}.ov .ok{color:#7fd88a;font-weight:700}"
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
                 + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov input,.ov select,.ov textarea{font-size:16px}}";
 
@@ -1648,6 +1651,7 @@
                     + '<div class="teams">' + team("우리 (HLE)", r.our_picks || [], r.our_bans, r.side) + team(esc(r.opp), r.opp_picks || [], r.opp_bans, other) + "</div>";
                 if ((r.tags || []).length || r.note) h += '<div class="card" style="margin-bottom:14px">' + ((r.tags || []).length ? '<div style="margin-bottom:8px">' + r.tags.map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" : "") + (r.note ? '<div style="white-space:pre-wrap">' + esc(r.note) + "</div>" : "") + "</div>";
                 if ((r.shots || []).length) h += '<div class="card"><h4>스크린샷 ' + r.shots.length + '장</h4><div class="shots">' + r.shots.map((p, i) => '<div class="shot" data-i="' + i + '"><div class="mut" style="padding:40px 0;text-align:center">불러오는 중…</div></div>').join("") + "</div></div>";
+                if (r.detail && (r.detail.teams || []).length) h += '<div class="card" style="margin-top:14px"><h4>점수판 기록' + (r.detail.duration ? ' <span class="mut">' + esc(r.detail.duration) + "</span>" : "") + "</h4>" + scrDetTable(r.detail, r.detail.our_team, r.opp) + "</div>";
                 h += '<div class="mut" style="margin-top:12px;font-size:12px">기록 ' + esc(idOf(r.entered_by)) + " · " + esc(new Date(r.updated_at).toLocaleString("ko-KR")) + "</div>";
                 bd.innerHTML = h;
                 bd.querySelector("[data-a=back]").onclick = () => { SCR.view = null; scrList(bd); scrFixImgs(bd); };
@@ -1675,7 +1679,7 @@
                 const five = (a) => Array.from({ length: 5 }, (_, i) => (a || [])[i] || "");
                 return { id: r ? r.id : null, played_on: r ? r.played_on : scrToday(), opp: r ? r.opp : "", set_no: r ? r.set_no || "" : 1, patch: r ? r.patch || "" : scrPatchGuess(), side: r ? r.side || "" : "", result: r ? r.result : "", dur_min: r ? r.dur_min || "" : "",
                     our_picks: five(r && r.our_picks), opp_picks: five(r && r.opp_picks), our_bans: five(r && r.our_bans), opp_bans: five(r && r.opp_bans),
-                    tags: r ? (r.tags || []).join(", ") : "", note: r ? r.note || "" : "", shots: r ? (r.shots || []).slice() : [], drop: [], add: [] };
+                    tags: r ? (r.tags || []).join(", ") : "", note: r ? r.note || "" : "", shots: r ? (r.shots || []).slice() : [], drop: [], add: [], detail: r && r.detail ? JSON.parse(JSON.stringify(r.detail)) : null };
             }
             function scrPatchGuess() {
                 const last = (SCR.rows || []).find((r) => r.patch); if (last) return last.patch;
@@ -1699,7 +1703,7 @@
                     + '<div style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#9a968c">결과' + seg("result", [["W", "승"], ["L", "패"]]) + "</div></div>"
                     + '<div class="teams"><div class="card"><h4>우리 픽</h4>' + slots("our_picks") + '<h4 style="margin-top:12px">우리 밴</h4>' + slots("our_bans", 1) + "</div>"
                     + '<div class="card"><h4>상대 픽</h4>' + slots("opp_picks") + '<h4 style="margin-top:12px">상대 밴</h4>' + slots("opp_bans", 1) + "</div></div>"
-                    + '<div class="card" style="margin-bottom:14px"><h4>스크린샷 (경기 결과 화면)</h4><div class="drop" tabindex="0" data-a="drop">여기에 끌어 놓거나 <b>Ctrl+V</b> 로 붙여 넣기 · <button type="button" class="btn" data-a="file" style="padding:4px 10px">파일 고르기</button><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden data-a="fi"></div><div class="shots" data-a="shots"></div></div>'
+                    + '<div class="card" style="margin-bottom:14px"><h4>스크린샷 (경기 결과 화면)</h4><div class="drop" tabindex="0" data-a="drop">여기에 끌어 놓거나 <b>Ctrl+V</b> 로 붙여 넣기 · <button type="button" class="btn" data-a="file" style="padding:4px 10px">파일 고르기</button><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden data-a="fi"></div><div class="shots" data-a="shots"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="read">점수판 읽기</button><span class="mut" data-a="readmsg" role="status">경기 결과 「점수판」 화면을 넣으면 승패 · 시간 · 픽 · 밴 · KDA 를 읽어 칸을 채웁니다. 저장 전에 꼭 확인하세요.</span></div><div data-a="readbox"></div></div>'
                     + '<div class="fg" style="grid-template-columns:1fr"><label class="f">태그 (쉼표로 나눔)<input data-k="tags" value="' + esc(F.tags) + '" placeholder="예: 초반 교전, 바텀 다이브, 시험 조합"></label>'
                     + (tagsAll.length ? '<div class="row" style="gap:4px">' + tagsAll.map((t) => '<button type="button" class="tag" data-tag="' + esc(t) + '">+ ' + esc(t) + "</button>").join("") + "</div>" : "")
                     + '<label class="f">메모<textarea data-k="note" maxlength="4000" placeholder="잘된 점 · 고칠 점 · 상대 특징">' + esc(F.note) + "</textarea></label></div>"
@@ -1720,6 +1724,8 @@
                 const rs = bd.querySelector("[data-a=reset]"); if (rs) rs.addEventListener("click", () => { if (confirm("입력한 내용을 비울까요?")) { SCR.form = null; scrWrite(bd); scrFixImgs(bd); } });
                 const cc = bd.querySelector("[data-a=cancel]"); if (cc) cc.addEventListener("click", () => { const id = F.id; SCR.form = null; SCR.view = id; scrTab("list", true); });
                 scrShots(bd);
+                bd.querySelector("[data-a=read]").addEventListener("click", () => scrRead(bd));
+                scrReadBox(bd);
             }
             function scrShots(bd) {
                 const F = SCR.form, box = bd.querySelector("[data-a=shots]"); if (!box) return;
@@ -1750,6 +1756,7 @@
                     const url = URL.createObjectURL(f); SCR.urls.push(url); F.add.push({ file: f, url });
                 }
                 const bd = scrR().querySelector(".bd"); scrShots(bd);
+                if (imgs.length && !F.detail && !F.our_picks.some(Boolean) && !F.opp_picks.some(Boolean)) scrRead(bd);
             }
             function scrPaste(e) {
                 if (SCR.tab !== "write" || !SCR.form) return;
@@ -1757,6 +1764,73 @@
                 if (!items.length) return;
                 e.preventDefault(); e.stopPropagation();
                 scrAddFiles(items.map((i) => i.getAsFile()).filter(Boolean));
+            }
+            // ── 점수판 스크린샷 읽기(12/18) — 서버 함수 scrim-read 가 읽고, 여기서는 칸만 채운다(저장은 사람이 확인한 뒤)
+            const SCR_OBJ = { tower: "포탑", inhibitor: "억제기", baron: "바론", dragon: "드래곤", herald: "전령", grub: "유충", atakhan: "아타칸", other: "기타" };
+            const scrB64 = (file) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).replace(/^data:[^,]*,/, "")); fr.onerror = () => rej(fr.error); fr.readAsDataURL(file); });
+            function scrOurGuess(d) {
+                // 지난 기록에서 우리 팀이던 선수 이름과 많이 겹치는 쪽 = 우리 · 없으면 스크린샷 찍은 사람(금색 이름) 팀 · 그것도 없으면 1번
+                const ours = new Set((SCR.rows || []).flatMap((r) => { const x = r.detail; const t = x && (x.teams || []).find((t) => t.no === x.our_team); return t ? t.players.map((p) => String(p.name || "").toLowerCase()) : []; }).filter(Boolean));
+                const hit = (no) => { const t = (d.teams || []).find((t) => t.no === no); return t ? t.players.filter((p) => ours.has(String(p.name || "").toLowerCase())).length : 0; };
+                const a = hit(1), b = hit(2);
+                return a > b ? 1 : b > a ? 2 : (d.owner_team === 1 || d.owner_team === 2) ? d.owner_team : 1;
+            }
+            function scrApplyDet(F) {
+                const d = F.detail; if (!d) return;
+                const ourNo = d.our_team, ours = (d.teams || []).find((t) => t.no === ourNo) || { players: [], bans: [] }, opp = (d.teams || []).find((t) => t.no !== ourNo) || { players: [], bans: [] };
+                const five = (a) => Array.from({ length: 5 }, (_, i) => (a || [])[i] || "");
+                F.side = ourNo === 1 ? "blue" : "red";
+                if (d.header === "win" || d.header === "loss") { const owner = d.owner_team === 1 || d.owner_team === 2 ? d.owner_team : ourNo; const ownerWin = d.header === "win"; F.result = (owner === ourNo) === ownerWin ? "W" : "L"; }
+                const m = /^(\d{1,2}):(\d\d)$/.exec(d.duration || ""); if (m) { const v = Math.round(+m[1] + +m[2] / 60); if (v >= 5 && v <= 90) F.dur_min = v; }
+                if (/^\d{4}-\d\d-\d\d$/.test(d.date || "")) F.played_on = d.date;
+                F.our_picks = five(ours.players.map((p) => p.champion)); F.opp_picks = five(opp.players.map((p) => p.champion));
+                F.our_bans = five(ours.bans); F.opp_bans = five(opp.bans);
+            }
+            async function scrRead(bd) {
+                const F = SCR.form; if (!F) return;
+                const msg = bd.querySelector("[data-a=readmsg]"), btn = bd.querySelector("[data-a=read]");
+                const a = F.add[F.add.length - 1];
+                if (!a) { msg.className = "err"; msg.textContent = "먼저 점수판 스크린샷을 넣어 주세요(새로 넣은 그림만 읽습니다)."; return; }
+                if (SCR.reading) return; SCR.reading = true;
+                btn.disabled = true; msg.className = "mut"; msg.textContent = "점수판 읽는 중… (10~30초)";
+                try {
+                    const r = await api("/functions/v1/scrim-read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: await scrB64(a.file), media_type: a.file.type }) });
+                    let j = null; try { j = await r.json(); } catch (e) {}
+                    if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || "읽기 실패(" + r.status + ")");
+                    const d = j.data;
+                    if (!d.is_scoreboard || !(d.teams || []).length) throw new Error("경기 결과 「점수판」 화면이 아닌 것 같습니다");
+                    if (SCR.form !== F) return;   // 읽는 사이 다른 기록으로 바뀜
+                    F.detail = { v: 1, src: "shot", our_team: 1, owner_team: d.owner_team, header: d.header, duration: d.duration, date: d.date, mode: d.mode, teams: d.teams };
+                    F.detail.our_team = scrOurGuess(F.detail);
+                    scrApplyDet(F);
+                    logEvent("스크림 점수판 읽기", (d.date || "") + " " + (d.duration || ""));
+                    const cur = scrR().querySelector(".bd"); scrWrite(cur); scrFixImgs(cur);
+                    const m2 = cur.querySelector("[data-a=readmsg]"); if (m2) { m2.className = "ok"; m2.textContent = "읽은 값으로 채웠습니다 — 우리 팀 · 픽 · 밴 · 결과를 확인하고 상대 이름을 넣은 뒤 저장하세요. (오늘 " + j.used + "/" + j.daily + "장)"; }
+                } catch (e) {
+                    const cur = scrR().querySelector(".bd"), m2 = cur && cur.querySelector("[data-a=readmsg]");
+                    if (m2) { m2.className = "err"; m2.textContent = "읽지 못했습니다: " + (e.message || e) + " — 칸은 직접 채울 수 있습니다."; }
+                } finally {
+                    SCR.reading = false; const b2 = scrR().querySelector("[data-a=read]"); if (b2) b2.disabled = false;
+                }
+            }
+            function scrDetTable(d, ourNo, oppName) {
+                const row = (p) => '<tr><td><span class="ics" style="vertical-align:middle;margin-right:6px">' + (p.champion ? scrImg(p.champion) : "") + "</span>" + esc(p.champion ? scrNm(p.champion) : "?") + "</td><td>" + esc(p.name || "") + '</td><td class="n">' + [p.kills, p.deaths, p.assists].map((x) => (x >= 0 ? x : "?")).join(" / ") + '</td><td class="n">' + (p.cs >= 0 ? p.cs : "?") + '</td><td class="n">' + (p.gold >= 0 ? p.gold.toLocaleString("ko-KR") : "?") + "</td></tr>";
+                return (d.teams || []).slice().sort((a, b) => (a.no === ourNo ? -1 : b.no === ourNo ? 1 : 0)).map((t) => {
+                    const ob = (t.objectives || []).filter((o) => o.count >= 0).map((o) => esc(SCR_OBJ[o.kind] || o.kind) + " " + o.count).join(" · ");
+                    return '<div style="margin-top:10px"><div class="row" style="gap:8px;margin-bottom:4px"><b>' + (t.no === ourNo ? "우리" : esc(oppName || "상대")) + '</b><span class="side ' + (t.no === 1 ? "blue" : "red") + '">' + t.no + "번 팀 · " + (t.no === 1 ? "블루" : "레드") + "</span>"
+                        + '<span class="mut">' + [t.kills, t.deaths, t.assists].map((x) => (x >= 0 ? x : "?")).join(" / ") + (t.gold >= 0 ? " · 골드 " + t.gold.toLocaleString("ko-KR") : "") + (ob ? " · " + ob : "") + "</span></div>"
+                        + '<div style="overflow-x:auto"><table><thead><tr><th>챔피언</th><th>선수</th><th class="n">K / D / A</th><th class="n">CS</th><th class="n">골드</th></tr></thead><tbody>' + (t.players || []).map(row).join("") + "</tbody></table></div></div>";
+                }).join("");
+            }
+            function scrReadBox(bd) {
+                const F = SCR.form, box = bd.querySelector("[data-a=readbox]"); if (!box) return;
+                const d = F.detail; if (!d) { box.innerHTML = ""; return; }
+                box.innerHTML = '<div class="row" style="margin-top:12px;gap:10px"><span class="mut" style="font-weight:700">읽은 점수판 · 우리 팀</span><div class="seg" role="group" style="min-width:260px">'
+                    + [1, 2].map((no) => '<button type="button" class="' + (no === 1 ? "blue" : "red") + '" data-our="' + no + '" aria-pressed="' + (d.our_team === no) + '">' + no + "번 팀 (" + (no === 1 ? "블루" : "레드") + ")</button>").join("")
+                    + '</div><button type="button" class="btn" data-a="det-off" title="읽은 선수 기록을 저장하지 않음 (칸은 그대로)">읽은 기록 빼기</button></div>' + scrDetTable(d, d.our_team, F.opp);
+                box.querySelectorAll("[data-our]").forEach((b) => b.addEventListener("click", () => { const no = +b.dataset.our; if (d.our_team === no) return; d.our_team = no; scrApplyDet(F); scrWrite(bd); scrFixImgs(bd); }));
+                box.querySelector("[data-a=det-off]").addEventListener("click", () => { F.detail = null; scrReadBox(bd); });
+                scrFixImgs(box);
             }
             // 한글을 낱자로 풀기(겹모음 · 겹받침도 풀어서 「고」→「과」, 「탈」→「타리」처럼 치는 도중에도 맞게)
             const SCR_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", SCR_JUNG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅗㅏ", "ㅗㅐ", "ㅗㅣ", "ㅛ", "ㅜ", "ㅜㅓ", "ㅜㅔ", "ㅜㅣ", "ㅠ", "ㅡ", "ㅡㅣ", "ㅣ"];
@@ -1825,7 +1899,7 @@
                     const tidy = (a) => a.map((c) => c || null).reduceRight((acc, c) => (acc.length || c ? [c || "", ...acc] : acc), []);
                     const body = { played_on: F.played_on, opp: F.opp.trim(), set_no: F.set_no ? +F.set_no : null, patch: F.patch.trim() || null, side: F.side || null, result: F.result, dur_min: F.dur_min ? +F.dur_min : null,
                         our_picks: tidy(F.our_picks), opp_picks: tidy(F.opp_picks), our_bans: tidy(F.our_bans), opp_bans: tidy(F.opp_bans),
-                        tags: F.tags.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), note: F.note.trim() || null, shots: F.shots.concat(up) };
+                        tags: F.tags.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), note: F.note.trim() || null, shots: F.shots.concat(up), detail: F.detail || null };
                     msg.textContent = "저장하는 중…";
                     const res = F.id
                         ? await rest("scrim1_games?id=eq." + F.id, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(body) })
