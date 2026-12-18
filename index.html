@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=5738356be8", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-25cc610cca.bin","scout":"p/ko-scout-ee60f66755.bin","blg":"p/ko-blg-074b5cf3bb.bin","g2":"p/ko-g2-03e2c39ad3.bin","db":"p/ko-db-1275ac84d6.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-2fae32e135.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e075d76a82.bin","old":"p/ko-old-5192a92d3f.bin","news":"p/ko-news-c4c2705a24.bin","stove":"p/ko-stove-88ed8f3a57.bin","lck":"p/ko-lck-f089f84666.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=4e7b18adc6", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-5089f56278.bin","scout":"p/ko-scout-ee60f66755.bin","blg":"p/ko-blg-074b5cf3bb.bin","g2":"p/ko-g2-03e2c39ad3.bin","db":"p/ko-db-33a037bc8d.bin","planner":"p/ko-planner-a3ce1739f7.bin","lab":"p/ko-lab-2fae32e135.bin","wscout":"p/ko-wscout-3d0e1fa679.bin","wz":"p/ko-wz-e075d76a82.bin","old":"p/ko-old-5192a92d3f.bin","news":"p/ko-news-c4c2705a24.bin","stove":"p/ko-stove-f03a9305ed.bin","lck":"p/ko-lck-88607fbffa.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
@@ -1758,6 +1758,12 @@
                 e.preventDefault(); e.stopPropagation();
                 scrAddFiles(items.map((i) => i.getAsFile()).filter(Boolean));
             }
+            // 한글을 낱자로 풀기(겹모음 · 겹받침도 풀어서 「고」→「과」, 「탈」→「타리」처럼 치는 도중에도 맞게)
+            const SCR_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", SCR_JUNG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅗㅏ", "ㅗㅐ", "ㅗㅣ", "ㅛ", "ㅜ", "ㅜㅓ", "ㅜㅔ", "ㅜㅣ", "ㅠ", "ㅡ", "ㅡㅣ", "ㅣ"];
+            const SCR_JONG = ["", "ㄱ", "ㄲ", "ㄱㅅ", "ㄴ", "ㄴㅈ", "ㄴㅎ", "ㄷ", "ㄹ", "ㄹㄱ", "ㄹㅁ", "ㄹㅂ", "ㄹㅅ", "ㄹㅌ", "ㄹㅍ", "ㄹㅎ", "ㅁ", "ㅂ", "ㅂㅅ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+            const SCR_LONE = { "ㄳ": "ㄱㅅ", "ㄵ": "ㄴㅈ", "ㄶ": "ㄴㅎ", "ㄺ": "ㄹㄱ", "ㄻ": "ㄹㅁ", "ㄼ": "ㄹㅂ", "ㄽ": "ㄹㅅ", "ㄾ": "ㄹㅌ", "ㄿ": "ㄹㅍ", "ㅀ": "ㄹㅎ", "ㅄ": "ㅂㅅ", "ㅘ": "ㅗㅏ", "ㅙ": "ㅗㅐ", "ㅚ": "ㅗㅣ", "ㅝ": "ㅜㅓ", "ㅞ": "ㅜㅔ", "ㅟ": "ㅜㅣ", "ㅢ": "ㅡㅣ" };
+            const scrJamo = (s) => { let o = ""; for (const ch of s) { const c = ch.charCodeAt(0) - 0xac00; if (c >= 0 && c < 11172) o += SCR_CHO[Math.floor(c / 588)] + SCR_JUNG[Math.floor((c % 588) / 28)] + SCR_JONG[c % 28]; else o += SCR_LONE[ch] || ch; } return o; };
+            const scrCho = (s) => { let o = ""; for (const ch of s) { const c = ch.charCodeAt(0) - 0xac00; o += (c >= 0 && c < 11172) ? SCR_CHO[Math.floor(c / 588)] : ch; } return o; };
             function scrPickOpen(btn) {
                 scrPickClose();
                 const ov = scrR(), pn = ov.querySelector(".pn"), F = SCR.form, k = btn.dataset.k, i = +btn.dataset.i;
@@ -1773,8 +1779,12 @@
                 const inp = pk.querySelector("input"), gr = pk.querySelector(".gr");
                 const draw = () => {
                     const q = inp.value.trim().toLowerCase().replace(/\s/g, "");
-                    const nmOf = (c) => c.nm.replace(/\s/g, "").toLowerCase(), rank = (c) => (nmOf(c) === q || c.id.toLowerCase() === q) ? 0 : (nmOf(c).startsWith(q) || c.id.toLowerCase().startsWith(q)) ? 1 : 2;
-                    const list = SCR.champs.filter((c) => !q || nmOf(c).includes(q) || c.id.toLowerCase().includes(q)).sort((a, b) => q ? rank(a) - rank(b) : 0);
+                    // 12/18: 한글 자판에서 x 를 누르면 「ㅌ」 — 글자가 완성되기 전(ㅌ · 탐ㅋ)과 초성(ㅌㅋ)으로도 찾는다
+                    const qj = scrJamo(q), qc = /^[ㄱ-ㅎ]+$/.test(q) ? q : "";
+                    const nmOf = (c) => c.nm.replace(/\s/g, "").toLowerCase();
+                    const hit = (c, how) => { const n = nmOf(c), id = c.id.toLowerCase(), j = scrJamo(n), ch = scrCho(n); return how === "eq" ? (n === q || id === q) : how === "sw" ? (n.startsWith(q) || id.startsWith(q) || (qj && j.startsWith(qj)) || (qc && ch.startsWith(qc))) : (n.includes(q) || id.includes(q) || (qj && j.includes(qj)) || (qc && ch.includes(qc))); };
+                    const rank = (c) => hit(c, "eq") ? 0 : hit(c, "sw") ? 1 : 2;
+                    const list = SCR.champs.filter((c) => !q || hit(c, "in")).sort((a, b) => q ? rank(a) - rank(b) : 0);
                     gr.innerHTML = list.map((c, j) => '<button type="button" role="option" data-c="' + esc(c.id) + '"' + (used.has(c.id) ? " disabled" : "") + (j === 0 ? ' class="hi"' : "") + ">" + scrImg(c.id) + esc(c.nm) + "</button>").join("") || '<div class="mut" style="grid-column:1/-1;padding:20px;text-align:center">없음</div>';
                     scrFixImgs(gr);
                 };
