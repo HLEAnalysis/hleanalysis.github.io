@@ -14,7 +14,7 @@
             const scrCanWrite = () => !!(ST && (ST.tier === "admin" || ST.scrim1));
             const scrMine = (r) => !!(ST && (ST.tier === "admin" || (scrCanWrite() && r.entered_by === S.email)));
             const scrToday = () => new Date(Date.now() + 324e5).toISOString().slice(0, 10);
-            const SCR_CSS = ":host{all:initial}.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13.5px;line-height:1.5;color:#ece9e1;word-break:keep-all;-webkit-font-smoothing:antialiased}"
+            const SCR_CSS = ":host{all:initial}:host([hidden]){display:none!important}.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13.5px;line-height:1.5;color:#ece9e1;word-break:keep-all;-webkit-font-smoothing:antialiased}"
                 + ".ov *{box-sizing:border-box}.ov b{font-weight:800}"
                 + ".ov .sb{position:absolute;inset:0;background:rgba(6,6,7,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}"
                 + ".ov .pn{position:relative;display:flex;flex-direction:column;width:min(1120px,calc(100vw - 32px));height:min(860px,calc(100vh - 32px));background:#141414;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}"
