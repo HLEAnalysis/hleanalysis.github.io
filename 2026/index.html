@@ -1617,7 +1617,10 @@
             function scrList(bd) {
                 const q = SCR.filt.q.trim().toLowerCase();
                 let rows = SCR.rows;
-                if (q) rows = rows.filter((r) => [r.opp, r.patch, r.note, ...(r.tags || []), ...[].concat(r.our_picks, r.opp_picks).filter(Boolean).flatMap((c) => [c, scrNm(c)])].some((v) => v && String(v).toLowerCase().includes(q)));
+                // 12/18(Cowork): 전체 기록 찾기도 낱자 · 초성으로 — 글자가 완성되기 전(탐ㅋ)에도 찾고, 초성(ㅌㅋ)은 상대 · 태그 · 챔피언 이름에서만 찾는다(메모는 글자 · 낱자만)
+                const qn = q.replace(/\s/g, ""), qj = qn ? scrJamo(qn) : "", qc = /^[ㄱ-ㅎ]+$/.test(qn) ? qn : "";
+                const hitV = (v, cho) => { if (!v) return false; const s = String(v).toLowerCase(); if (s.includes(q)) return true; const n = s.replace(/\s/g, ""); return !!qn && (n.includes(qn) || scrJamo(n).includes(qj) || (!!cho && !!qc && scrCho(n).includes(qc))); };
+                if (q) rows = rows.filter((r) => [r.patch, r.note].some((v) => hitV(v, false)) || [r.opp, ...(r.tags || []), ...[].concat(r.our_picks, r.opp_picks).filter(Boolean).flatMap((c) => [c, scrNm(c)])].some((v) => hitV(v, true)));
                 let h = '<div class="row" style="margin-bottom:12px"><input type="search" data-a="q" placeholder="상대 · 챔피언 · 태그 · 메모로 찾기" value="' + esc(SCR.filt.q) + '" style="max-width:360px"><span class="mut">' + rows.length + "세트</span>"
                     + (scrCanWrite() ? '<button class="btn pri" data-a="new" style="margin-left:auto">＋ 기록하기</button>' : "") + "</div>";
                 if (!SCR.rows.length) h += '<div class="empty"><b>아직 기록이 없습니다.</b></div>';
@@ -2044,12 +2047,15 @@
                         }
                     }
                     // ③ 보이는 크기는 그대로, 누르는 자리만 넓힌다(::after 를 이미 쓰는 단추는 건드리지 않음)
-                    if ((el.tagName === "BUTTON" || el.getAttribute("role") === "tab" || (el.tagName === "A" && el.hasAttribute("href"))) && !el.classList.contains("hle-fit-tap")) {
-                        const h = el.offsetHeight;
-                        if (h > 0 && h < 30 && win.getComputedStyle(el, "::after").content === "none") add.push([el, "hle-fit-tap"]);
+                    //    absolute · fixed · sticky 단추는 relative 로 바꾸면 자리가 틀어지므로 건너뛴다(12/21 · 배너 「다시 보기」)
+                    if ((el.tagName === "BUTTON" || el.getAttribute("role") === "tab" || (el.tagName === "A" && el.hasAttribute("href"))) && !el.classList.contains("hle-fit-tap") && !el.__hleNoTap) {
+                        const h = el.offsetHeight, ps = h > 0 && h < 30 ? win.getComputedStyle(el).position : "";
+                        if ((ps === "static" || ps === "relative") && win.getComputedStyle(el, "::after").content === "none") add.push([el, "hle-fit-tap"]);
                     }
                 }
                 for (const [el, c] of add) el.classList.add(c);   // 고치기
+                // ③ 붙인 뒤에도 relative 가 안 먹으면(허브의 all:unset 이 더 셈) ::after 가 조상 상자 전체를 덮는다 → 떼고 다시 붙이지 않는다(12/21)
+                for (const [el, c] of add) if (c === "hle-fit-tap" && win.getComputedStyle(el).position !== "relative") { el.__hleNoTap = 1; el.classList.remove(c); }
                 // 고친 뒤에도 조금(40px 이하) 넘치면 — 자리 때문에 삐져나온 가장자리 — 좌우 흔들림만 막는다(clip 은 sticky 를 깨지 않는다)
                 const over = doc.documentElement.scrollWidth - W;
                 doc.documentElement.classList.toggle("hle-fit-clip", over > 0 && over <= 40 || doc.documentElement.classList.contains("hle-fit-clip"));
