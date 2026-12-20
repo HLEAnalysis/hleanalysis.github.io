@@ -227,7 +227,10 @@
             function scrList(bd) {
                 const q = SCR.filt.q.trim().toLowerCase();
                 let rows = SCR.rows;
-                if (q) rows = rows.filter((r) => [r.opp, r.patch, r.note, ...(r.tags || []), ...[].concat(r.our_picks, r.opp_picks).filter(Boolean).flatMap((c) => [c, scrNm(c)])].some((v) => v && String(v).toLowerCase().includes(q)));
+                // 12/18(Cowork): 전체 기록 찾기도 낱자 · 초성으로 — 글자가 완성되기 전(탐ㅋ)에도 찾고, 초성(ㅌㅋ)은 상대 · 태그 · 챔피언 이름에서만 찾는다(메모는 글자 · 낱자만)
+                const qn = q.replace(/\s/g, ""), qj = qn ? scrJamo(qn) : "", qc = /^[ㄱ-ㅎ]+$/.test(qn) ? qn : "";
+                const hitV = (v, cho) => { if (!v) return false; const s = String(v).toLowerCase(); if (s.includes(q)) return true; const n = s.replace(/\s/g, ""); return !!qn && (n.includes(qn) || scrJamo(n).includes(qj) || (!!cho && !!qc && scrCho(n).includes(qc))); };
+                if (q) rows = rows.filter((r) => [r.patch, r.note].some((v) => hitV(v, false)) || [r.opp, ...(r.tags || []), ...[].concat(r.our_picks, r.opp_picks).filter(Boolean).flatMap((c) => [c, scrNm(c)])].some((v) => hitV(v, true)));
                 let h = '<div class="row" style="margin-bottom:12px"><input type="search" data-a="q" placeholder="상대 · 챔피언 · 태그 · 메모로 찾기" value="' + esc(SCR.filt.q) + '" style="max-width:360px"><span class="mut">' + rows.length + "세트</span>"
                     + (scrCanWrite() ? '<button class="btn pri" data-a="new" style="margin-left:auto">＋ 기록하기</button>' : "") + "</div>";
                 if (!SCR.rows.length) h += '<div class="empty"><b>아직 기록이 없습니다.</b></div>';
