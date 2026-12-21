@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=e5607844be", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-a28e46a164.bin","scout":"p/ko-scout-c488e55966.bin","blg":"p/ko-blg-994d33c657.bin","g2":"p/ko-g2-22d535f379.bin","db":"p/ko-db-dc4bbe903a.bin","planner":"p/ko-planner-3b1140a5ee.bin","lab":"p/ko-lab-f8b0b33b66.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-eaf3a0f46b.bin","old":"p/ko-old-5b9cda9c1c.bin","news":"p/ko-news-26f37d7551.bin","stove":"p/ko-stove-39b805b397.bin","lck":"p/ko-lck-56fca4a60b.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=ea576dd611", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-d6bfd51407.bin","scout":"p/ko-scout-c488e55966.bin","blg":"p/ko-blg-994d33c657.bin","g2":"p/ko-g2-22d535f379.bin","db":"p/ko-db-bde63f759f.bin","planner":"p/ko-planner-3b1140a5ee.bin","lab":"p/ko-lab-f8b0b33b66.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-eaf3a0f46b.bin","old":"p/ko-old-5b9cda9c1c.bin","news":"p/ko-news-8dd2703927.bin","stove":"p/ko-stove-1841f789fc.bin","lck":"p/ko-lck-7add9f6df0.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
@@ -1706,7 +1706,7 @@
                     + '<div style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#9a968c">결과' + seg("result", [["W", "승"], ["L", "패"]]) + "</div></div>"
                     + '<div class="teams"><div class="card"><h4>우리 픽</h4>' + slots("our_picks") + '<h4 style="margin-top:12px">우리 밴</h4>' + slots("our_bans", 1) + "</div>"
                     + '<div class="card"><h4>상대 픽</h4>' + slots("opp_picks") + '<h4 style="margin-top:12px">상대 밴</h4>' + slots("opp_bans", 1) + "</div></div>"
-                    + '<div class="card" style="margin-bottom:14px"><h4>스크린샷 (경기 결과 화면)</h4><div class="drop" tabindex="0" data-a="drop">여기에 끌어 놓거나 <b>Ctrl+V</b> 로 붙여 넣기 · <button type="button" class="btn" data-a="file" style="padding:4px 10px">파일 고르기</button><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden data-a="fi"></div><div class="shots" data-a="shots"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="read">점수판 읽기</button><span class="mut" data-a="readmsg" role="status">경기 결과 「점수판」 화면을 넣으면 승패 · 시간 · 픽 · 밴 · KDA 를 읽어 칸을 채웁니다. 저장 전에 꼭 확인하세요.</span></div><div data-a="readbox"></div></div>'
+                    + '<div class="card" style="margin-bottom:14px"><h4>스크린샷 (경기 결과 화면)</h4><div class="drop" tabindex="0" data-a="drop">여기에 끌어 놓거나 <b>Ctrl+V</b> 로 붙여 넣기 · <button type="button" class="btn" data-a="file" style="padding:4px 10px">파일 고르기</button><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden data-a="fi"></div><div class="shots" data-a="shots"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="read">스크린샷 읽기</button><span class="mut" data-a="readmsg" role="status">경기 결과 「점수판」 · 「통계」 화면을 넣으면 시간 · 픽 · 밴 · KDA · 피해량을 이 화면에서 바로 읽어 칸을 채웁니다. 저장 전에 꼭 확인하세요.</span></div><div data-a="readbox"></div></div>'
                     + '<div class="fg" style="grid-template-columns:1fr"><label class="f">태그 (쉼표로 나눔)<input data-k="tags" value="' + esc(F.tags) + '" placeholder="예: 초반 교전, 바텀 다이브, 시험 조합"></label>'
                     + (tagsAll.length ? '<div class="row" style="gap:4px">' + tagsAll.map((t) => '<button type="button" class="tag" data-tag="' + esc(t) + '">+ ' + esc(t) + "</button>").join("") + "</div>" : "")
                     + '<label class="f">메모<textarea data-k="note" maxlength="4000" placeholder="잘된 점 · 고칠 점 · 상대 특징">' + esc(F.note) + "</textarea></label></div>"
@@ -1759,7 +1759,7 @@
                     const url = URL.createObjectURL(f); SCR.urls.push(url); F.add.push({ file: f, url });
                 }
                 const bd = scrR().querySelector(".bd"); scrShots(bd);
-                if (imgs.length && !F.detail && !F.our_picks.some(Boolean) && !F.opp_picks.some(Boolean)) scrRead(bd);
+                if (imgs.length && (F.detail || F.statsHold || (!F.our_picks.some(Boolean) && !F.opp_picks.some(Boolean)))) scrRead(bd);   // 12/20: 읽은 기록이 이미 있으면(점수판 → 통계 차례로 넣는 중) 이어서 읽음 · 손으로 픽을 채워 둔 기록은 단추를 눌러야 읽음
             }
             function scrPaste(e) {
                 if (SCR.tab !== "write" || !SCR.form) return;
@@ -1789,26 +1789,210 @@
                 F.our_picks = five(ours.players.map((p) => p.champion)); F.opp_picks = five(opp.players.map((p) => p.champion));
                 F.our_bans = five(ours.bans); F.opp_bans = five(opp.bans);
             }
+            // ── 12/20(Cowork): 점수판 · 통계 스크린샷을 화면에서 바로 읽기 — 서버(scrim-read) · 바깥 요청 없이, 사이트의 챔피언 아이콘(/img/cs)과 숫자 글꼴 틀로 읽는다 ──
+            //   SCRL.SR.read(그림, 숫자 틀) → {type:'score'|'stat'|null, …} · SCRL.SR.toDetail(r) → 기록하기가 쓰는 모양(선수 이름은 읽지 않음 · 빈칸)
+            //   읽은 값은 칸에만 채운다 — 저장은 사람이 확인하고 누른다. 그림은 이 화면 밖으로 나가지 않는다.
+            const SCRL = {};
+            (function (root) {
+              'use strict';
+              const PS = 20, GW = 10, GH = 12;
+              function mxArr(img) { const n = img.w * img.h, o = new Uint8Array(n), d = img.d; for (let i = 0, j = 0; i < n; i++, j += 4) { const r = d[j], g = d[j + 1], b = d[j + 2]; o[i] = r > g ? (r > b ? r : b) : (g > b ? g : b); } return o; }
+              // 그림의 네모(x0,y0,size)를 PS×PS 로 줄여 벡터로(상자 평균) — kind 'c' = 원 안쪽 RGB · 's' = 네모 회색(빗금 둘레 뺌)
+              const MASK = { c: [], s: [] };
+              for (let y = 0; y < PS; y++) for (let x = 0; x < PS; x++) { if ((y - PS / 2 + .5) ** 2 + (x - PS / 2 + .5) ** 2 < (PS * 0.40) ** 2) MASK.c.push(y * PS + x); if (Math.abs(y - (PS - 1 - x)) > 3 && x > 0 && y > 0 && x < PS - 1 && y < PS - 1) MASK.s.push(y * PS + x); }
+              function patch(img, x0, y0, size, kind) {
+                const w = img.w, h = img.h, d = img.d, st = size / PS, acc = new Float32Array(PS * PS * 3);
+                for (let j = 0; j < PS; j++) { const ya = Math.max(0, Math.floor(y0 + j * st)), yb = Math.min(h, Math.max(ya + 1, Math.ceil(y0 + (j + 1) * st)));
+                  for (let i = 0; i < PS; i++) { const xa = Math.max(0, Math.floor(x0 + i * st)), xb = Math.min(w, Math.max(xa + 1, Math.ceil(x0 + (i + 1) * st))); let r = 0, g = 0, b = 0, n = 0;
+                    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { const k = (y * w + x) * 4; r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; }
+                    const o = (j * PS + i) * 3; if (n) { acc[o] = r / n; acc[o + 1] = g / n; acc[o + 2] = b / n; } } }
+                const m = MASK[kind]; let v;
+                if (kind === 'c') { v = new Float32Array(m.length * 3); for (let k = 0; k < m.length; k++) { v[k * 3] = acc[m[k] * 3]; v[k * 3 + 1] = acc[m[k] * 3 + 1]; v[k * 3 + 2] = acc[m[k] * 3 + 2]; } }
+                else { v = new Float32Array(m.length); for (let k = 0; k < m.length; k++) v[k] = 0.299 * acc[m[k] * 3] + 0.587 * acc[m[k] * 3 + 1] + 0.114 * acc[m[k] * 3 + 2]; }
+                let s = 0; for (let k = 0; k < v.length; k++) s += v[k]; s /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= s; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v;
+              }
+              let T = null;   // {ids, c:[[v×3 확대]], s:[[v×3]]}
+              function icons(list) { T = { ids: [], c: [], s: [] }; for (const it of list) { T.ids.push(it.id); const W = it.img.w, zc = [], zs = []; for (const z of [0, 0.06, 0.10]) { const c = W * z; zc.push(patch(it.img, c, c, W - 2 * c, 'c')); zs.push(patch(it.img, c, c, W - 2 * c, 's')); } T.c.push(zc); T.s.push(zs); } }
+              function dot(a, b) { let s = 0; for (let k = 0; k < a.length; k++) s += a[k] * b[k]; return s; }
+              function best(v, kind, zooms) { let bi = -1, bs = -2, s2 = -2; const TT = T[kind]; for (let i = 0; i < TT.length; i++) { let m = -2; for (const z of zooms) { const s = dot(v, TT[i][z]); if (s > m) m = s; } if (m > bs) { s2 = bs; bs = m; bi = i; } else if (m > s2) s2 = m; } return { id: T.ids[bi], sc: bs, second: s2 }; }
+              // (cx,cy) 둘레에서 가장 잘 맞는 챔피언 — R = 네모 반쪽 크기 후보들
+              function matchNear(img, cx, cy, Rs, kind, rad, step, zooms) { let B = null; for (const R of Rs) for (let dy = -rad; dy <= rad; dy += step) for (let dx = -rad; dx <= rad; dx += step) { const r = best(patch(img, cx + dx - R, cy + dy - R, 2 * R, kind), kind, zooms || [0, 1, 2]); if (!B || r.sc > B.sc) B = { id: r.id, sc: r.sc, second: r.second, x: cx + dx, y: cy + dy, R }; } return B; }
+
+              // ── 글자(숫자) ──
+              function glyphs(M, w, x0, x1, y0, y1, thr) {   // 세로 줄에 글자 점이 있는 구간 = 글자 하나
+                const out = []; let run = -1; x0 = Math.max(0, x0 | 0); x1 = Math.min(w - 1, x1 | 0); y0 = Math.max(0, y0 | 0); y1 = y1 | 0;
+                for (let x = x0; x <= x1 + 1; x++) { let any = false; if (x <= x1) for (let y = y0; y <= y1; y++) if (M[y * w + x] >= thr) { any = true; break; }
+                  if (any && run < 0) run = x; if (!any && run >= 0) { let ya = y1, yb = y0; for (let xx = run; xx < x; xx++) for (let y = y0; y <= y1; y++) if (M[y * w + xx] >= thr) { if (y < ya) ya = y; if (y > yb) yb = y; } out.push({ x0: run, x1: x - 1, y0: ya, y1: yb }); run = -1; } }
+                return out;
+              }
+              // 글자 나누기: 작은 티 버림 · 구역 가장자리에 걸린 것 버림 · 붙은 굵은 숫자는 폭으로 나눔(세로 합이 가장 옅은 줄에서)
+              function segment(M, w, x0, x1, y0, y1, thr) {
+                let gs = glyphs(M, w, x0, x1, y0, y1, thr).filter((g) => (g.x1 - g.x0 + 1) * (g.y1 - g.y0 + 1) >= 3 && g.x0 > (x0 | 0) && g.x1 < (x1 | 0)); if (!gs.length) return gs;
+                const H = lineOf(gs).H, out = [];
+                for (const g of gs) { const gw = g.x1 - g.x0 + 1, gh = g.y1 - g.y0 + 1; if (gh < 0.75 * H || gw <= 0.95 * H) { out.push(g); continue; }
+                  const k = Math.max(2, Math.round(gw / (0.68 * H))), col = []; for (let x = g.x0; x <= g.x1; x++) { let c = 0; for (let y = g.y0; y <= g.y1; y++) c += M[y * w + x]; col.push(c); }
+                  let a = g.x0; for (let i = 1; i <= k; i++) { let b; if (i === k) b = g.x1; else { const t = Math.round(i * gw / k); let bi = t, bv = 1e12; for (let d = -2; d <= 2; d++) { const q = t + d; if (q > 0 && q < gw - 1 && col[q] < bv) { bv = col[q]; bi = q; } } b = g.x0 + bi - 1; }
+                    let ya = g.y1, yb = g.y0; for (let x = a; x <= b; x++) for (let y = g.y0; y <= g.y1; y++) if (M[y * w + x] >= thr) { if (y < ya) ya = y; if (y > yb) yb = y; } if (yb >= ya) out.push({ x0: a, x1: b, y0: ya, y1: yb }); a = b + 2; } }
+                return out;
+              }
+              function feat(M, w, g) {   // 높이 GH 에 맞추고 가로는 비율대로(가운데) — 밝기 그대로
+                const gw = g.x1 - g.x0 + 1, gh = g.y1 - g.y0 + 1, sc = GH / gh, tw = Math.max(1, Math.min(GW, Math.round(gw * sc))), off = (GW - tw) >> 1, v = new Float32Array(GW * GH);
+                for (let j = 0; j < GH; j++) { const ya = g.y0 + Math.floor(j * gh / GH), yb = Math.max(ya + 1, g.y0 + Math.ceil((j + 1) * gh / GH));
+                  for (let i = 0; i < tw; i++) { const xa = g.x0 + Math.floor(i * gw / tw), xb = Math.max(xa + 1, g.x0 + Math.ceil((i + 1) * gw / tw)); let s = 0, n = 0; for (let y = ya; y < yb && y <= g.y1; y++) for (let x = xa; x < xb && x <= g.x1; x++) { s += M[y * w + x]; n++; } v[j * GW + off + i] = n ? s / n : 0; } }
+                let s = 0; for (let k = 0; k < v.length; k++) s += v[k]; s /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= s; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v;
+              }
+              function lineOf(gs) { let ya = 1e9, yb = -1, H = 0; for (const g of gs) { const h = g.y1 - g.y0 + 1; if (h > H) H = h; } for (const g of gs) if (g.y1 - g.y0 + 1 >= 0.75 * H) { if (g.y0 < ya) ya = g.y0; if (g.y1 > yb) yb = g.y1; } return { ya, yb, H }; }
+              function small(M, w, g, L, thr) {   // 작은 글자는 모양으로: 쉼표 · 쌍점
+                const h = g.y1 - g.y0 + 1;
+                if (h >= 4 && h < 0.9 * L.H && g.x1 - g.x0 + 1 <= 0.45 * L.H) { let gap = 0; for (let y = g.y0; y <= g.y1; y++) { let any = false; for (let x = g.x0; x <= g.x1; x++) if (M[y * w + x] >= thr) { any = true; break; } if (!any) gap++; } if (gap >= 1) return ':'; }
+                if (h < 0.5 * L.H) return g.y1 >= L.yb - 1 ? ',' : (g.y0 > L.ya + 0.25 * L.H ? '.' : "'");
+                return null;
+              }
+              function classify(M, w, g, D) { const v = feat(M, w, g), ar = (g.x1 - g.x0 + 1) / (g.y1 - g.y0 + 1); let bc = '?', bs = -2; for (const e of D) { const s = dot(v, e.v) - 0.6 * Math.abs(ar - e.ar); if (s > bs) { bs = s; bc = e.c; } } return { c: bs >= 0.55 ? bc : '?', sc: bs }; }
+              // 구역 안의 글자를 읽어 낱말들로(틈이 넓으면 다른 낱말) → [{s, x0, x1, cx, min}]
+              function words(M, w, x0, x1, y0, y1, D, thr) {
+                thr = thr || 110; const gs = segment(M, w, x0, x1, y0, y1, thr); if (!gs.length) return [];
+                const L = lineOf(gs), out = []; let cur = null;
+                for (const g of gs) { const sm = small(M, w, g, L, thr); let c, sc = 1; if (sm) c = sm; else { const r = classify(M, w, g, D); c = r.c; sc = r.sc; }
+                  if (cur && g.x0 - cur.x1 - 1 > Math.max(4, 0.8 * L.H)) { out.push(cur); cur = null; }
+                  if (!cur) cur = { s: '', x0: g.x0, x1: g.x1, min: 9, g: [] }; cur.s += c; cur.x1 = g.x1; if (sc < cur.min) cur.min = sc; cur.g.push(g); }
+                if (cur) out.push(cur); for (const t of out) t.cx = (t.x0 + t.x1) / 2; out.L = L; return out;
+              }
+              let TITLE = [];   // [{c:'win'|'loss', v}] — 제목 글자 틀(24×12)
+              function titles(list) { TITLE = list.map((t) => ({ c: t.c, v: Float32Array.from(t.v) })); }
+              function titleVec(M, w, x0, y0, x1, y1) { const TW = 24, TH = 12, v = new Float32Array(TW * TH), bw = x1 - x0 + 1, bh = y1 - y0 + 1; for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const xa = x0 + Math.floor(i * bw / TW), xb = Math.max(xa + 1, x0 + Math.ceil((i + 1) * bw / TW)), ya = y0 + Math.floor(j * bh / TH), yb = Math.max(ya + 1, y0 + Math.ceil((j + 1) * bh / TH)); let sm = 0, n = 0; for (let y = ya; y < yb && y <= y1; y++) for (let x = xa; x < xb && x <= x1; x++) { sm += M[y * w + x] >= 150 ? 1 : 0; n++; } v[j * TW + i] = n ? sm / n : 0; } let m = 0; for (let k = 0; k < v.length; k++) m += v[k]; m /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= m; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v; }
+              const num = (s) => { s = String(s).replace(/[,.']/g, ''); return /^\d+$/.test(s) ? +s : null; };
+
+              // ── 점수판 ──
+              function rowsScore(img) {   // 색이 짙은 점(아이콘 줄)이 많은 가로줄 묶음 = 선수 줄
+                const w = img.w, h = img.h, d = img.d, P = new Int32Array(h);
+                for (let y = 0; y < h; y++) { let c = 0; for (let x = 0, k = y * w * 4; x < w; x++, k += 4) { const r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn >= 55 && mx >= 90) c++; } P[y] = c; }
+                const runs = []; let a = -1; const th = Math.max(40, w * 0.07); for (let y = 0; y <= h; y++) { const on = y < h && P[y] >= th; if (on && a < 0) a = y; if (!on && a >= 0) { if (y - a >= 14 && y - a <= 70) runs.push([a, y - 1]); a = -1; } }
+                return { runs, P };
+              }
+              function readScore(img, D) {
+                const M = mxArr(img), w = img.w, rr = rowsScore(img).runs; if (rr.length < 10) return null;
+                // 같은 간격으로 놓인 5줄 + 5줄 고르기
+                const cs = rr.map((r) => (r[0] + r[1]) / 2); let pick = null;
+                for (let i = 0; i + 4 < cs.length && !pick; i++) { const S = (cs[i + 4] - cs[i]) / 4; if (S < 18) continue; let ok = true; for (let k = 1; k < 5; k++) if (Math.abs(cs[i + k] - cs[i] - k * S) > 0.15 * S) ok = false; if (!ok) continue;
+                  for (let j = i + 5; j + 4 < cs.length; j++) { const S2 = (cs[j + 4] - cs[j]) / 4; if (Math.abs(S2 - S) > 0.08 * S) continue; let ok2 = true; for (let k = 1; k < 5; k++) if (Math.abs(cs[j + k] - cs[j] - k * S2) > 0.15 * S) ok2 = false; if (ok2) { pick = { S: (S + S2) / 2, y: [0, 1, 2, 3, 4].map((k) => cs[i] + k * S).concat([0, 1, 2, 3, 4].map((k) => cs[j] + k * S2)) }; break; } } }
+                if (!pick) return null; const S = pick.S, ys = pick.y, Rs = [0.37 * S, 0.40 * S, 0.43 * S];
+                // 첫 줄에서 초상화 x 찾기(거칠게 → 다듬기)
+                let B = null; for (let x = Math.round(0.4 * S); x < 0.4 * w; x += 2) for (const dy of [-2, 0, 2]) for (const R of [0.40 * S]) { const r = best(patch(img, x - R, ys[0] + dy - R, 2 * R, 'c'), 'c', [1]); if (!B || r.sc > B.sc) B = { x, sc: r.sc }; }
+                if (!B || B.sc < 0.6) return null; const px0 = B.x;
+                const out = { type: 'score', S, px: 0, ys, teams: [{ no: 1, players: [], bans: [] }, { no: 2, players: [], bans: [] }], warn: [] }; let px = px0;
+                for (let i = 0; i < 10; i++) { const m = matchNear(img, px, ys[i], Rs, 'c', 3, 1); if (i === 0) { px = m.x; out.px = px; } ys[i] = m.y;
+                  const yb = [m.y - 0.36 * S, m.y + 0.36 * S];
+                  const lv = words(M, w, px - 1.3 * S, px - 0.58 * S, yb[0], yb[1], D).map((t) => t.s).join('');
+                  const tx = words(M, w, px + 11.2 * S, px + 19.9 * S, yb[0], yb[1], D).map((t) => t.s).join(' ');
+                  const mm = tx.replace(/\s*\/\s*/g, '/').match(/(\d+)\/(\d+)\/(\d+)\s+([\d,]+)\s+([\d,]+)/);
+                  const p = { champion: m.id, sc: +m.sc.toFixed(3), level: num(lv), raw: tx }; if (mm) { p.kills = +mm[1]; p.deaths = +mm[2]; p.assists = +mm[3]; p.cs = num(mm[4]); p.gold = num(mm[5]); } else out.warn.push('줄 ' + (i + 1) + ' 숫자 못 읽음');
+                  { let gd = 0, tt = 0; const d = img.d; for (let y = Math.round(yb[0]); y <= yb[1]; y++) for (let x = Math.round(px + 11.2 * S); x < px + 19.9 * S && x < w; x++) { const k = (y * w + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2]; if (r >= 170 || g >= 170 || b >= 170) { tt++; if (b < 0.55 * r && g > 0.5 * r) gd++; } } p.gold_txt = tt ? +(gd / tt).toFixed(2) : 0; }
+                  if (m.sc < 0.8) out.warn.push('줄 ' + (i + 1) + ' 챔피언 흐림'); out.teams[i < 5 ? 0 : 1].players.push(p); }
+                for (let t = 0; t < 2; t++) { const y1 = ys[t * 5], T0 = out.teams[t];
+                  const hd = words(M, w, px + 0.5 * S, px + 11 * S, y1 - 1.09 * S - 0.34 * S, y1 - 1.09 * S + 0.34 * S, D).map((x) => x.s).join(' ').replace(/\s*\/\s*/g, '/'); T0.rawHead = hd;
+                  const k = hd.match(/(\d+)\/(\d+)\/(\d+)/); if (k) { T0.kills = +k[1]; T0.deaths = +k[2]; T0.assists = +k[3]; } const g = hd.match(/(\d{1,3},\d{3})/); if (g) T0.gold = num(g[1]);
+                  const ob = words(M, w, px + 21 * S, w - 1, y1 + 3.06 * S - 0.3 * S, y1 + 3.06 * S + 0.3 * S, D).map((x) => num(x.s)).filter((x) => x !== null); T0.objectives = ob;
+                  for (const [dx, dy] of [[21.6, 0.09], [23.46, 0.09], [25.26, 0.09], [21.6, 1.06], [23.46, 1.06]]) { const b = matchNear(img, px + dx * S, y1 + dy * S, [0.31 * S, 0.34 * S, 0.37 * S, 0.40 * S], 's', Math.round(0.18 * S), 1); if (b.sc >= 0.75) T0.bans.push(b.id); else T0.bans.push(null); }
+                  // 맞춰 보기: 선수 합 = 팀 합
+                  const sum = (f) => T0.players.reduce((a, p) => a + (p[f] || 0), 0); if (T0.kills != null && sum('kills') !== T0.kills) out.warn.push((t + 1) + '번 팀 킬 합이 다름'); if (T0.gold != null && Math.abs(sum('gold') - T0.gold) > 5) out.warn.push((t + 1) + '번 팀 골드 합이 다름'); }
+                // 머리: 경기 시간 · 날짜
+                const top = Math.round(ys[0] - 1.09 * S - 1.2 * S); let hdTxt = '';
+                for (const [a, b] of linesIn(M, w, top, Math.round(0.07 * w), Math.round(0.72 * w), 80)) hdTxt += ' ' + words(M, w, Math.round(0.07 * w), Math.round(0.72 * w), a, b, D, 80).map((x) => x.s).join(' ');
+                out.rawHeadLine = hdTxt;
+                { const ow = []; out.teams.forEach((T0) => T0.players.forEach((p) => { if (p.gold_txt >= 0.6) ow.push(T0.no); })); out.owner_team = ow.length === 1 ? ow[0] : null; }
+                // 제목(승리 / 패배): 머리의 큰 글자 줄을 틀과 견줌 — 틀이 없는 글자(패배 예시가 아직 없음)는 null
+                out.header = null; { let a = -1, best = null; for (let y = 0; y <= top; y++) { let any = false; if (y < top) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { any = true; break; } if (any && a < 0) a = y; if (!any && a >= 0) { if (y - a >= 0.5 * S && y - a <= 1.1 * S && !best) best = [a, y - 1]; a = -1; } }
+                  if (best && TITLE.length) { let x0 = 1e9, x1 = -1; for (let y = best[0]; y <= best[1]; y++) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+                    const v = titleVec(M, w, x0, best[0], x1, best[1]); out.titleVec = Array.from(v, (q) => +q.toFixed(3)); let bs = -2, bc = null; for (const t of TITLE) { const sc = dot(v, t.v); if (sc > bs) { bs = sc; bc = t.c; } } out.titleScore = +bs.toFixed(3); if (bs >= 0.8) out.header = bc; }
+                  else if (best) { let x0 = 1e9, x1 = -1; for (let y = best[0]; y <= best[1]; y++) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; } out.titleVec = Array.from(titleVec(M, w, x0, best[0], x1, best[1]), (q) => +q.toFixed(3)); } }
+                const du = hdTxt.match(/(?:^|\s)(\d{1,2})[:.](\d\d)(?=\s|$)/), da = hdTxt.match(/(20\d\d)\/(\d\d)\/(\d\d)/); if (du) out.duration = du[1] + ':' + du[2]; if (da) out.date = da[1] + '-' + da[2] + '-' + da[3];
+                return out;
+              }
+
+              // ── 통계 ──
+              const STAT_KEYS = ['kda', 'spree', 'multi', 'cc', 'dmg_champ', 'dmg_champ_phys', 'dmg_champ_magic', 'dmg_champ_true', 'dmg_all', 'dmg_all_phys', 'dmg_all_magic', 'dmg_all_true'];
+              function linesIn(M, w, h, x0, x1, thr) { const out = []; let a = -1, emp = 0; for (let y = 0; y <= h; y++) { let any = false; if (y < h) for (let x = x0; x <= x1; x++) if (M[y * w + x] >= thr) { any = true; break; } if (any) { if (a < 0) a = y; emp = 0; } else if (a >= 0) { emp++; if (emp >= 2 || y === h) { const b = y - emp; if (b - a + 1 >= 5 && b - a + 1 <= 22) out.push([a, b]); a = -1; emp = 0; } } } return out; }
+              function readStat(img, D) {
+                const M = mxArr(img), w = img.w, h = img.h, x0 = Math.round(0.22 * w), rows = [];
+                for (const [a, b] of linesIn(M, w, h, x0, w - 1, 90)) { const ws = words(M, w, x0, w - 1, a, b, D, 90); if (ws.length === 10) rows.push({ y: (a + b) / 2, ws }); }
+                if (rows.length < 6) return null;
+                const cx = []; for (let c = 0; c < 10; c++) { const v = rows.map((r) => r.ws[c].cx).sort((p, q) => p - q); cx.push(v[v.length >> 1]); } const sp = (cx[9] - cx[0]) / 9;
+                const out = { type: 'stat', champs: [], rows: {}, warn: [] };
+                // 챔피언 줄: 열 자리마다 색 짙은 점이 몰린 가로 띠(초상화 줄)를 찾고 → 첫 칸에서 자리 · 크기를 맞춘 뒤 나머지는 그 둘레
+                const d = img.d, C = new Int32Array(h), hw = Math.round(0.19 * sp), yTop = Math.round(rows[0].y - 0.2 * sp);
+                for (let y = 0; y < yTop; y++) { let n = 0; for (let c = 0; c < 10; c++) for (let x = Math.round(cx[c]) - hw; x <= Math.round(cx[c]) + hw; x++) { const k = (y * w + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn >= 45 && mx >= 80) n++; } C[y] = n; }
+                let yc = -1, bestSum = 0; const win = Math.round(0.38 * sp); for (let y = 0; y + win < yTop; y++) { let sm = 0; for (let k = 0; k < win; k++) sm += C[y + k]; if (sm > bestSum) { bestSum = sm; yc = y + win / 2; } }
+                const Rs = [0.175 * sp, 0.19 * sp, 0.205 * sp]; const m0 = matchNear(img, Math.round(cx[0]), Math.round(yc), Rs, 'c', 5, 1), B = { y: m0.y };
+                for (let c = 0; c < 10; c++) { const m = matchNear(img, Math.round(cx[c]), B.y, [m0.R], 'c', 3, 1); out.champs.push(m.id); if (m.sc < 0.8) out.warn.push((c + 1) + '번째 칸 챔피언 흐림(' + m.sc.toFixed(2) + ')'); }
+                // 줄 나누기: 숫자 줄 · 선취점 줄(작은 동그라미)
+                const numRows = [], dotOf = (t) => { let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (const g of t.g) { x0 = Math.min(x0, g.x0); x1 = Math.max(x1, g.x1); y0 = Math.min(y0, g.y0); y1 = Math.max(y1, g.y1); } const bw = x1 - x0 + 1, bh = y1 - y0 + 1; if (Math.abs(bw - bh) > 2 || bw < 4 || bw > 0.2 * sp) return null; let same = 0, tot = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { tot++; if ((M[y * w + x] >= 80) === (M[y * w + (x1 - (x - x0))] >= 80)) same++; } const cxx = (x0 + x1) >> 1, cyy = (y0 + y1) >> 1; return same / tot >= 0.88 ? { mid: (M[cyy * w + cxx] + M[cyy * w + cxx + 1] + M[(cyy + 1) * w + cxx] + M[(cyy + 1) * w + cxx + 1]) / 4 } : null; };
+                for (const r of rows) { const ds = r.ws.map(dotOf); if (ds.filter(Boolean).length >= 8) { let k = -1, mv = 0; ds.forEach((q, i) => { if (q && q.mid > mv) { mv = q.mid; k = i; } }); const lo = ds.filter(Boolean).map((q) => q.mid).sort((p, q) => p - q)[4]; if (k >= 0 && mv >= 150 && mv > lo + 60) out.rows.first_blood = k; continue; } numRows.push(r); }
+                const ki = numRows.findIndex((r) => r.ws.filter((t) => /^\d+\/\d+\/\d+$/.test(t.s)).length >= 8); if (ki < 0) { out.warn.push('KDA 줄을 못 찾음 — 통계 화면 맨 위에서 캡처했는지 확인'); return out; }
+                const use = numRows.slice(ki, ki + STAT_KEYS.length); if (use.length < STAT_KEYS.length) out.warn.push('줄이 모자람(' + use.length + '/' + STAT_KEYS.length + ') — 화면이 잘렸는지 확인');
+                use.forEach((r, i) => { const k = STAT_KEYS[i]; out.rows[k] = r.ws.map((t) => k === 'kda' ? (/^\d+\/\d+\/\d+$/.test(t.s) ? t.s : null) : num(t.s)); if (out.rows[k].some((v) => v === null)) out.warn.push(k + ' 줄에 못 읽은 칸'); });
+                for (const g of ['dmg_champ', 'dmg_all']) if (out.rows[g + '_true']) for (let c = 0; c < 10; c++) { const a = out.rows[g][c], s = out.rows[g + '_phys'][c] + out.rows[g + '_magic'][c] + out.rows[g + '_true'][c]; if (a != null && Math.abs(a - s) > 3) out.warn.push(g + ' ' + (c + 1) + '번째 칸: 합이 안 맞음(' + a + ' ≠ ' + s + ')'); }
+                return out;
+              }
+              const OBJ_KINDS = ['tower', 'inhibitor', 'baron', 'dragon', 'herald', 'grub'];
+              function toDetail(r) {   // 점수판 읽은 값 → 기록하기 화면이 쓰는 모양(서버가 돌려주던 것과 같은 칸 · 선수 이름은 읽지 않아 빈칸)
+                if (!r || r.type !== 'score') return null; const nn = (x) => (typeof x === 'number' && x >= 0 ? x : -1);
+                return { is_scoreboard: true, owner_team: r.owner_team || null, header: r.header || null, duration: r.duration || null, date: r.date || null, mode: null, warn: r.warn || [],
+                  teams: r.teams.map((T0) => ({ no: T0.no, kills: nn(T0.kills), deaths: nn(T0.deaths), assists: nn(T0.assists), gold: nn(T0.gold), bans: (T0.bans || []).filter(Boolean),
+                    objectives: (T0.objectives || []).length === OBJ_KINDS.length ? T0.objectives.map((c, i) => ({ kind: OBJ_KINDS[i], count: c })) : [],
+                    players: T0.players.map((p) => ({ name: '', champion: p.champion, level: nn(p.level), kills: nn(p.kills), deaths: nn(p.deaths), assists: nn(p.assists), cs: nn(p.cs), gold: nn(p.gold) })) })) };
+              }
+              function read(img, D) { let r = null; try { r = readScore(img, D); } catch (e) { r = null; } if (r) return r; try { r = readStat(img, D); } catch (e) { r = null; } return r || { type: null }; }
+              root.SR = { icons, titles, toDetail, read, readScore, readStat, _: { mxArr, glyphs, segment, feat, lineOf, words, linesIn, rowsScore, patch, best, matchNear, small, GW, GH, STAT_KEYS } };
+            })(SCRL);
+            const SCRL_DIG = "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", SCRL_CLS = "2/13/2215/95868/6709907415309374673161/5/92586176/70088631754940433870352", SCRL_AR = "556,417,333,667,417,667,667,444,556,417,778,667,778,778,667,333,667,556,778,667,667,667,667,667,444,556,667,667,667,556,667,778,667,556,778,364,615,455,429,583,500,667,727,583,727,615,417,583,692,467,667,750,667,667,750,692,667,417,667,667,692,750,615,750,538,667,583,750,643,714,643,571,692", SCRL_TTL = "paWlpaU2fxKlpaWlpaXuEhISEhLcpTZ/paWlpclPfzalpaWlpaU2f39/f38SpTZ/paW+7ltmZn8S1aWlpaXV7u7uHn8SpTZ/yR5Pf1vu7jZ/ZjbupaWlpaWlBn8SpTZ/yR4e7smlpaXuHh7JpaUGNjY2Zn8SpTZ/NjY2NjY2NjY2NjY2paU2f+7u7u7JpTZ/EjY2Nlt/f382NjY2paU2f6WlpaWlpTZ/pb4GNlt/f382Hr6lpaU2fzY2NjY2NmZ/pQZ/W+7u7u42Zh6lpaUGNjY2NjY2NmZ/pR5/NqWlpaXuTzalpaWlpaWlpaWlpTZ/pdVPfzY2NjZ/Zu6lpaWlpaWlpaWlpTZ/paXJEkl/f38S7qWlpaWlpaWlpaWlpe4S", SCRL_TCLS = "win";
+            function scrLocalUnpack(b64, n) { const bin = atob(b64), per = bin.length / n, out = []; for (let k = 0; k < n; k++) { const v = new Float32Array(per); let q = 0; for (let i = 0; i < per; i++) { let c = bin.charCodeAt(k * per + i); if (c > 127) c -= 256; v[i] = c; q += c * c; } q = Math.sqrt(q) || 1; for (let i = 0; i < per; i++) v[i] /= q; out.push(v); } return out; }
+            function scrLocalInit() {
+                if (SCRL.ready) return SCRL.ready;
+                SCRL.ready = (async () => {
+                    await scrChamps(); if (!SCR.champs.length) throw new Error("챔피언 목록을 불러오지 못했습니다");
+                    const load = (c) => new Promise((res) => { const im = new Image(); im.onload = () => { try { const cv = document.createElement("canvas"); cv.width = 96; cv.height = 96; const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, 96, 96); res({ id: c.id, img: { w: 96, h: 96, d: g.getImageData(0, 0, 96, 96).data } }); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = "/img/cs/" + encodeURIComponent(c.id) + ".webp"; });
+                    const list = (await Promise.all(SCR.champs.map(load))).filter(Boolean);
+                    if (list.length < 150) throw new Error("챔피언 그림을 불러오지 못했습니다(" + list.length + ")");
+                    SCRL.SR.icons(list);
+                    const ar = SCRL_AR.split(","), vs = scrLocalUnpack(SCRL_DIG, SCRL_CLS.length); SCRL.D = vs.map((v, k) => ({ c: SCRL_CLS[k], ar: +ar[k] / 1000, v }));
+                    const tc = SCRL_TCLS.split(","); SCRL.SR.titles(scrLocalUnpack(SCRL_TTL, tc.length).map((v, k) => ({ c: tc[k], v })));
+                })().catch((e) => { SCRL.ready = null; throw e; });
+                return SCRL.ready;
+            }
+            async function scrFileData(file) { const bm = await createImageBitmap(file); const cv = document.createElement("canvas"); cv.width = bm.width; cv.height = bm.height; const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(bm, 0, 0); const d = g.getImageData(0, 0, bm.width, bm.height).data; if (bm.close) bm.close(); return { w: cv.width, h: cv.height, d }; }
+            async function scrLocalRead(file) { await scrLocalInit(); return SCRL.SR.read(await scrFileData(file), SCRL.D); }
             async function scrRead(bd) {
                 const F = SCR.form; if (!F) return;
                 const msg = bd.querySelector("[data-a=readmsg]"), btn = bd.querySelector("[data-a=read]");
-                const a = F.add[F.add.length - 1];
-                if (!a) { msg.className = "err"; msg.textContent = "먼저 점수판 스크린샷을 넣어 주세요(새로 넣은 그림만 읽습니다)."; return; }
+                const todo = F.add.filter((a) => !a.read);
+                if (!todo.length) { msg.className = "err"; msg.textContent = "먼저 점수판 · 통계 스크린샷을 넣어 주세요(새로 넣은 그림만 읽습니다)."; return; }
                 if (SCR.reading) return; SCR.reading = true;
-                btn.disabled = true; msg.className = "mut"; msg.textContent = "점수판 읽는 중… (10~30초)";
+                btn.disabled = true; msg.className = "mut"; msg.textContent = "스크린샷 읽는 중… (몇 초)";
                 try {
-                    const r = await api("/functions/v1/scrim-read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: await scrB64(a.file), media_type: a.file.type }) });
-                    let j = null; try { j = await r.json(); } catch (e) {}
-                    if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || "읽기 실패(" + r.status + ")");
-                    const d = j.data;
-                    if (!d.is_scoreboard || !(d.teams || []).length) throw new Error("경기 결과 「점수판」 화면이 아닌 것 같습니다");
-                    if (SCR.form !== F) return;   // 읽는 사이 다른 기록으로 바뀜
-                    F.detail = { v: 1, src: "shot", our_team: 1, owner_team: d.owner_team, header: d.header, duration: d.duration, date: d.date, mode: d.mode, teams: d.teams };
-                    F.detail.our_team = scrOurGuess(F.detail);
-                    scrApplyDet(F);
-                    logEvent("스크림 점수판 읽기", (d.date || "") + " " + (d.duration || ""));
+                    const got = [], warn = [];
+                    for (const a of todo) {
+                        const r = await scrLocalRead(a.file);
+                        if (SCR.form !== F) return;   // 읽는 사이 다른 기록으로 바뀜
+                        a.read = r.type || "none";
+                        if (r.type === "score") {
+                            const d = SCRL.SR.toDetail(r), st = (F.detail && F.detail.stats) || F.statsHold || null;
+                            F.detail = { v: 1, src: "shot", our_team: 1, owner_team: d.owner_team, header: d.header, duration: d.duration, date: d.date, mode: d.mode, teams: d.teams };
+                            if (st) { F.detail.stats = st; F.statsHold = null; }
+                            F.detail.our_team = scrOurGuess(F.detail);
+                            scrApplyDet(F); got.push("점수판"); warn.push(...d.warn);
+                        } else if (r.type === "stat") {
+                            const st = { champs: r.champs, rows: r.rows };
+                            if (F.detail) F.detail.stats = st; else F.statsHold = st;   // 점수판보다 먼저 넣은 통계는 점수판을 읽을 때 함께 붙임
+                            got.push("통계"); warn.push(...r.warn);
+                        }
+                    }
+                    if (!got.length) throw new Error("경기 결과 「점수판」 · 「통계」 화면이 아닌 것 같습니다");
+                    logEvent("스크림 스크린샷 읽기", got.join(" · ") + (F.detail ? " " + (F.detail.date || "") + " " + (F.detail.duration || "") : ""));
                     const cur = scrR().querySelector(".bd"); scrWrite(cur); scrFixImgs(cur);
-                    const m2 = cur.querySelector("[data-a=readmsg]"); if (m2) { m2.className = "ok"; m2.textContent = "읽은 값으로 채웠습니다 — 우리 팀 · 픽 · 밴 · 결과를 확인하고 상대 이름을 넣은 뒤 저장하세요. (오늘 " + j.used + "/" + j.daily + "장)"; }
+                    const m2 = cur.querySelector("[data-a=readmsg]");
+                    if (m2) { m2.className = warn.length ? "err" : "ok"; m2.textContent = got.join(" · ") + " 화면을 읽어 채웠습니다 — 우리 팀 · 픽 · 밴 · 결과를 확인하고 상대 이름을 넣은 뒤 저장하세요."
+                        + (F.detail && !F.detail.header ? " (승패는 읽지 못했습니다 — 직접 골라 주세요.)" : "") + (!F.detail && F.statsHold ? " (통계는 점수판을 읽으면 함께 저장됩니다.)" : "") + (warn.length ? " 확인 필요: " + warn.slice(0, 4).join(" · ") : ""); }
                 } catch (e) {
                     const cur = scrR().querySelector(".bd"), m2 = cur && cur.querySelector("[data-a=readmsg]");
                     if (m2) { m2.className = "err"; m2.textContent = "읽지 못했습니다: " + (e.message || e) + " — 칸은 직접 채울 수 있습니다."; }
@@ -1830,7 +2014,8 @@
                 const d = F.detail; if (!d) { box.innerHTML = ""; return; }
                 box.innerHTML = '<div class="row" style="margin-top:12px;gap:10px"><span class="mut" style="font-weight:700">읽은 점수판 · 우리 팀</span><div class="seg" role="group" style="min-width:260px">'
                     + [1, 2].map((no) => '<button type="button" class="' + (no === 1 ? "blue" : "red") + '" data-our="' + no + '" aria-pressed="' + (d.our_team === no) + '">' + no + "번 팀 (" + (no === 1 ? "블루" : "레드") + ")</button>").join("")
-                    + '</div><button type="button" class="btn" data-a="det-off" title="읽은 선수 기록을 저장하지 않음 (칸은 그대로)">읽은 기록 빼기</button></div>' + scrDetTable(d, d.our_team, F.opp);
+                    + '</div><button type="button" class="btn" data-a="det-off" title="읽은 선수 기록을 저장하지 않음 (칸은 그대로)">읽은 기록 빼기</button></div>' + scrDetTable(d, d.our_team, F.opp)
+                    + (d.stats ? '<div class="mut" style="margin-top:8px">통계 화면도 읽었습니다 — 챔피언에게 가한 피해량 ' + (d.stats.champs || []).map((c, i) => esc(scrNm(c)) + " " + (((d.stats.rows || {}).dmg_champ || [])[i] >= 0 ? ((d.stats.rows || {}).dmg_champ || [])[i].toLocaleString("ko-KR") : "?")).join(" · ") + "</div>" : "");
                 box.querySelectorAll("[data-our]").forEach((b) => b.addEventListener("click", () => { const no = +b.dataset.our; if (d.our_team === no) return; d.our_team = no; scrApplyDet(F); scrWrite(bd); scrFixImgs(bd); }));
                 box.querySelector("[data-a=det-off]").addEventListener("click", () => { F.detail = null; scrReadBox(bd); });
                 scrFixImgs(box);
