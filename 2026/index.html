@@ -1995,9 +1995,9 @@
                 } catch (e) {}
                 return (SCR.items = { by, ko });
             }
-            const SCR_IT0 = { "Eye of the Herald": "전령의 눈" };
+            const SCR_IT0 = { "Eye of the Herald": "전령의 눈" }, SCR_ITI = { "Eye of the Herald": 1, 3513: 1, 1104: 1 };   // 아이템 목록에 없는 전령의 눈 = 사용자가 준 그림(12/28)
             const scrItQ = (v) => typeof v === "number" && /퀘스트 보상/.test((SCR.items && SCR.items.ko[v]) || "");   // 라인 임무 보상 칸은 아이템 줄에서 뺀다
-            const scrItImg = (v) => typeof v === "number" ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/item/" + v + '.png" data-it="1" alt="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" title="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" loading="lazy">' : '<span class="itx" title="' + esc(SCR_IT0[v] || v) + '">' + esc(SCR_IT0[v] || v) + "</span>";
+            const scrItImg = (v) => SCR_ITI[v] ? '<img src="/img/misc/item_3513.png" data-it="1" alt="전령의 눈" title="전령의 눈" loading="lazy">' : typeof v === "number" ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/item/" + v + '.png" data-it="1" alt="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" title="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" loading="lazy">' : '<span class="itx" title="' + esc(SCR_IT0[v] || v) + '">' + esc(SCR_IT0[v] || v) + "</span>";
             /* 읽은 경기 → 표 한 줄 */
             function scrGridOur(g) {
                 const h = ["blue", "red"].filter((s) => g.teams[s] && /hanwha/i.test(g.teams[s].name));
@@ -2129,11 +2129,11 @@
                 return { d, r, o, off, oth, us, them, A, B, D, who, nm, ic, pc, tag, ob, fights, fb0, L: d.log || {} };
             }
             /* 첫 킬: Riot 기록과 타임라인의 첫 킬이 다르면 시각 없이 이름만 */
-            const scrFb = (C) => { const { d } = C; if (!d.rt || d.rt.fb < 0) return ""; const i = d.rt.fb; return C.tag(d.players[i].s) + " · " + C.pc(i) + (d.rt.fa.length ? ' <span class="mut">도움 ' + d.rt.fa.map(C.nm).join(" · ") + "</span>" : "") + ' <span class="mut">(시각은 파일에 없음)</span>'; };
+            const scrFb = (C) => { const { d } = C; if (!d.rt || d.rt.fb < 0) return ""; const i = d.rt.fb; return C.tag(d.players[i].s) + " · " + C.pc(i) + (d.rt.fa.length ? ' <span class="mut">어시스트 ' + d.rt.fa.map(C.nm).join(" · ") + "</span>" : "") + ' <span class="mut">(시각은 파일에 없음)</span>'; };
             /* 요약: 팀 기록 · 핵심 순간 */
             function scrV2(C) {
                 const { d, o, A, B, D, tag, ob } = C, bar = (k, a, b, f) => { const m = Math.max(a || 0, b || 0, 1); return '<div class="tb"><b class="' + (a > b ? "hi" : "") + '">' + (f || scrNum)(a || 0) + '</b><i class="a"><u style="width:' + 100 * (a || 0) / m + '%"></u></i><span>' + k + '</span><i><u style="width:' + 100 * (b || 0) / m + '%"></u></i><b class="' + (b > a ? "hi" : "") + '">' + (f || scrNum)(b || 0) + "</b></div>"; };
-                let h = '<div class="v2"><div><div class="tbh"><b class="us">HLE</b><b>' + esc(C.them) + "</b></div>" + bar("킬", A.k, B.k) + bar("도움", A.a, B.a) + bar("골드", A.gold, B.gold, scrK) + bar("CS", A.cs, B.cs) + bar("경험치", A.xp, B.xp, scrK) + bar("포탑", A.tower, B.tower) + bar("포탑 방패", A.plate, B.plate) + bar("억제기", A.inh, B.inh) + bar("용", A.dragon, B.dragon) + bar("공허 유충", A.grub, B.grub) + bar("전령", A.herald, B.herald) + bar("바론", A.baron, B.baron) + bar("바위게", A.scut, B.scut) + bar("시야 점수", A.vs, B.vs) + (d.rt ? bar("와드", ...[C.off, C.oth].map((f) => scrRt(d, "wardsPlaced").slice(f, f + 5).reduce((a, b) => a + b, 0))) : "") + bar("제거", A.wd, B.wd) + (d.rt ? bar("챔피언 피해", A.cd, B.cd, scrK) : bar("전체 피해", A.dmg, B.dmg, scrK)) + bar("받은 피해", A.tk, B.tk, scrK);
+                let h = '<div class="v2"><div><div class="tbh"><b class="us">HLE</b><b>' + esc(C.them) + "</b></div>" + bar("킬", A.k, B.k) + bar("어시스트", A.a, B.a) + bar("골드", A.gold, B.gold, scrK) + bar("CS", A.cs, B.cs) + bar("경험치", A.xp, B.xp, scrK) + bar("포탑", A.tower, B.tower) + bar("포탑 방패", A.plate, B.plate) + bar("억제기", A.inh, B.inh) + bar("용", A.dragon, B.dragon) + bar("공허 유충", A.grub, B.grub) + bar("전령", A.herald, B.herald) + bar("바론", A.baron, B.baron) + bar("바위게", A.scut, B.scut) + bar("시야 점수", A.vs, B.vs) + (d.rt ? bar("와드", ...[C.off, C.oth].map((f) => scrRt(d, "wardsPlaced").slice(f, f + 5).reduce((a, b) => a + b, 0))) : "") + bar("제거", A.wd, B.wd) + (d.rt ? bar("챔피언 피해", A.cd, B.cd, scrK) : bar("전체 피해", A.dmg, B.dmg, scrK)) + bar("받은 피해", A.tk, B.tk, scrK);
                 const pp = [["HLE", A.pp], [C.them, B.pp]].filter((x) => (x[1] || []).length); if (pp.length) h += '<div class="mut" style="margin-top:8px;font-size:12px">바론 버프 동안 번 골드 차 — ' + pp.map(([n, v]) => esc(n) + " " + v.map((x) => scrSg(x)).join(" · ")).join(" / ") + "</div>";
                 const km = [], add = (t, k, x) => km.push([t, k, x]), k0 = d.kills[0]; if (C.fb0) add(k0[0], "첫 킬", tag(k0[1]) + " — " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
                 [["tower", "첫 포탑"], ["dragon", "첫 용"], ["grub", "첫 공허 유충"], ["herald", "전령"]].forEach(([k, n]) => { const x = d.obj.find((y) => y[2] === k); if (x) add(x[0], n, tag(x[1]) + (k === "tower" || k === "dragon" ? " · " + ob(x) : "")); });
@@ -2182,7 +2182,7 @@
             const SCR_TL = [["m", "주요"], ["all", "전체"], ["k", "킬"], ["o", "오브젝트"], ["t", "포탑 · 억제기"], ["p", "방패 · 바위게"], ["i", "아이템"], ["u", "궁극기"], ["e", "그 밖"]];
             function scrV6(C) {
                 const { d, L, pc, tag, ob } = C, E = [], add = (t, c, s, k, x) => E.push([t, c, s, k, x]);
-                d.kills.forEach((k, i) => add(k[0], "k", k[1], i || !C.fb0 ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">도움 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
+                d.kills.forEach((k, i) => add(k[0], "k", k[1], i || !C.fb0 ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">어시스트 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
                 d.obj.forEach((x) => add(x[0], x[2] === "tower" || x[2] === "inhibitor" ? "t" : "o", x[1], x[2] === "grub" ? "유충" : SCR_OK[x[2]], "<b>" + ob(x) + "</b>" + (x[3] >= 0 ? " " + pc(x[3]) : "")));
                 const sd = (i) => (i < 5 ? "b" : "r"); (L.pl || []).forEach((x) => add(x[0], "p", x[1], "방패", x[3] + " 포탑 방패" + (x[2] >= 0 ? " " + pc(x[2]) : ""))); (L.sc || []).forEach((x) => add(x[0], "p", x[1], "바위게", x[3] + " 바위게" + (x[2] >= 0 ? " " + pc(x[2]) : "")));
                 (L.ab || []).forEach((x) => add(x[0], "u", sd(x[1]), "궁극기", pc(x[1]))); (L.mk || []).forEach((x) => add(x[0], "k", sd(x[1]), "연속", pc(x[1]) + " " + ({ 2: "더블 킬", 3: "트리플 킬", 4: "쿼드라 킬", 5: "펜타 킬" }[x[2]] || x[2] + "연속")));
