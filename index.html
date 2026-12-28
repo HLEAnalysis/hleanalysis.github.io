@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=aeeb0249b4", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-77467a5fda.bin","scout":"p/ko-scout-7dcb582fc8.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-f644882697.bin","planner":"p/ko-planner-3b1140a5ee.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-e5a4ceed6a.bin","stove":"p/ko-stove-c243c6b9a4.bin","lck":"p/ko-lck-5acf5e62ce.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=b5c26f82a9", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-e2e0e87246.bin","scout":"p/ko-scout-7dcb582fc8.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-03df500d3d.bin","planner":"p/ko-planner-f3723c874b.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-e5a4ceed6a.bin","stove":"p/ko-stove-c243c6b9a4.bin","lck":"p/ko-lck-5acf5e62ce.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
@@ -1477,10 +1477,25 @@
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
                 + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .mapw,.ov .rul{grid-template-columns:minmax(0,1fr)}.ov .db{grid-template-columns:104px minmax(0,1fr) 92px;gap:7px}.ov .ruo{grid-template-columns:104px auto minmax(0,1fr);gap:7px}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
 
+            /* 밴픽 시뮬레이터(허브 자료실) 저장 통로 — 표 plan1_docs 하나만, 정해진 네 동작만. 내용은 이 파일이 읽거나 남기지 않는다.
+               save(doc, rev): rev 0 = 새로 · 그 밖 = 그 판일 때만 고침 → 고친 줄, 그새 바뀌었거나 이미 있으면 null */
+            function planBridge(rest, me) {
+                const T = "plan1_docs", ok = (id) => /^[A-Za-z0-9-]{1,40}$/.test(String(id)), J = { "Content-Type": "application/json" };
+                const pick = (d) => ({ parent: d.parent || null, ord: +d.ord || 0, data: d.data, deleted: !!d.deleted });
+                return Object.freeze({ me: me || "",
+                    list: async (since) => { const out = [], q = since ? "&updated_at=gte." + encodeURIComponent(since) : ""; for (let o = 0; o < 20000; o += 500) { const r = (await rest(T + "?select=*&order=updated_at.asc,id.asc&limit=500&offset=" + o + q)) || []; out.push(...r); if (r.length < 500) break; } return out; },
+                    get: async (id) => { if (!ok(id)) return null; const r = await rest(T + "?select=*&id=eq." + id); return (r && r[0]) || null; },
+                    save: async (d, rev) => {
+                        if (!d || !ok(d.id)) throw new Error("이름표가 맞지 않습니다");
+                        const r = rev > 0 ? await rest(T + "?id=eq." + d.id + "&rev=eq." + (+rev), { method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, J), body: JSON.stringify(pick(d)) })
+                            : await rest(T + "?on_conflict=id", { method: "POST", headers: Object.assign({ Prefer: "resolution=ignore-duplicates,return=representation" }, J), body: JSON.stringify(Object.assign({ id: d.id, kind: d.kind }, pick(d))) });
+                        return (r && r[0]) || null;
+                    } });
+            }
             function scrimInit() {
                 if (!(ST && (ST.tier === "team1" || ST.tier === "both" || ST.tier === "admin"))) return;
                 if (/^\/2026(\/|$)/.test(location.pathname)) return;   // 2026 보관판에는 통로를 두지 않는다
-                window.HLEGATE = { scrim: { open: (o) => { scrOpen(o); }, canWrite: () => scrCanWrite() } };
+                window.HLEGATE = { scrim: { open: (o) => { scrOpen(o); }, canWrite: () => scrCanWrite() }, plan: planBridge(rest, S.email || "") };
                 const fire = () => { try { window.dispatchEvent(new CustomEvent("hle-scrim-ready")); } catch (e) {} };
                 fire(); window.addEventListener("load", fire, { once: true });
             }

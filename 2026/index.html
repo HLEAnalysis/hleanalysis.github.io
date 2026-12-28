@@ -1477,10 +1477,25 @@
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
                 + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .mapw,.ov .rul{grid-template-columns:minmax(0,1fr)}.ov .db{grid-template-columns:104px minmax(0,1fr) 92px;gap:7px}.ov .ruo{grid-template-columns:104px auto minmax(0,1fr);gap:7px}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
 
+            /* 밴픽 시뮬레이터(허브 자료실) 저장 통로 — 표 plan1_docs 하나만, 정해진 네 동작만. 내용은 이 파일이 읽거나 남기지 않는다.
+               save(doc, rev): rev 0 = 새로 · 그 밖 = 그 판일 때만 고침 → 고친 줄, 그새 바뀌었거나 이미 있으면 null */
+            function planBridge(rest, me) {
+                const T = "plan1_docs", ok = (id) => /^[A-Za-z0-9-]{1,40}$/.test(String(id)), J = { "Content-Type": "application/json" };
+                const pick = (d) => ({ parent: d.parent || null, ord: +d.ord || 0, data: d.data, deleted: !!d.deleted });
+                return Object.freeze({ me: me || "",
+                    list: async (since) => { const out = [], q = since ? "&updated_at=gte." + encodeURIComponent(since) : ""; for (let o = 0; o < 20000; o += 500) { const r = (await rest(T + "?select=*&order=updated_at.asc,id.asc&limit=500&offset=" + o + q)) || []; out.push(...r); if (r.length < 500) break; } return out; },
+                    get: async (id) => { if (!ok(id)) return null; const r = await rest(T + "?select=*&id=eq." + id); return (r && r[0]) || null; },
+                    save: async (d, rev) => {
+                        if (!d || !ok(d.id)) throw new Error("이름표가 맞지 않습니다");
+                        const r = rev > 0 ? await rest(T + "?id=eq." + d.id + "&rev=eq." + (+rev), { method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, J), body: JSON.stringify(pick(d)) })
+                            : await rest(T + "?on_conflict=id", { method: "POST", headers: Object.assign({ Prefer: "resolution=ignore-duplicates,return=representation" }, J), body: JSON.stringify(Object.assign({ id: d.id, kind: d.kind }, pick(d))) });
+                        return (r && r[0]) || null;
+                    } });
+            }
             function scrimInit() {
                 if (!(ST && (ST.tier === "team1" || ST.tier === "both" || ST.tier === "admin"))) return;
                 if (/^\/2026(\/|$)/.test(location.pathname)) return;   // 2026 보관판에는 통로를 두지 않는다
-                window.HLEGATE = { scrim: { open: (o) => { scrOpen(o); }, canWrite: () => scrCanWrite() } };
+                window.HLEGATE = { scrim: { open: (o) => { scrOpen(o); }, canWrite: () => scrCanWrite() }, plan: planBridge(rest, S.email || "") };
                 const fire = () => { try { window.dispatchEvent(new CustomEvent("hle-scrim-ready")); } catch (e) {} };
                 fire(); window.addEventListener("load", fire, { once: true });
             }
