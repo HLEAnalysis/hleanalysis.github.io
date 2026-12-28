@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=ee4d0d657b", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-d2ee5b0ac2.bin","scout":"p/ko-scout-c206249b04.bin","blg":"p/ko-blg-994d33c657.bin","g2":"p/ko-g2-22d535f379.bin","db":"p/ko-db-e6bcc23785.bin","planner":"p/ko-planner-3b1140a5ee.bin","lab":"p/ko-lab-f8b0b33b66.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-eaf3a0f46b.bin","old":"p/ko-old-f9fb680b3f.bin","news":"p/ko-news-435624b273.bin","stove":"p/ko-stove-e52517af2a.bin","lck":"p/ko-lck-4fd3f2db81.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=ab4ef43652", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-755ca9967f.bin","scout":"p/ko-scout-7dcb582fc8.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-d1f534c7ec.bin","planner":"p/ko-planner-3b1140a5ee.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-e5a4ceed6a.bin","news":"p/ko-news-ab8c79f405.bin","stove":"p/ko-stove-c243c6b9a4.bin","lck":"p/ko-lck-31e84d4614.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
@@ -1471,8 +1471,8 @@
                 + ".ov .km>div{display:grid;grid-template-columns:44px 92px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}"
                 + ".ov .dr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;max-width:820px}.ov .dp{grid-column:1/-1;color:#9a968c;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.07);padding:6px 0 3px}.ov .dc{display:flex;align-items:center;gap:8px;padding:5px 9px;margin:4px 0;border-radius:10px;background:#141413;border:1px solid rgba(255,255,255,.08);min-width:0}.ov .dc small{min-width:16px;color:#9a968c;font-size:12px;text-align:center}.ov .dc img{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none}.ov .dc span{min-width:0}.ov .dc b{display:block;color:#fff;overflow-wrap:anywhere}.ov .dc em{display:block;font-style:normal;font-size:12px;color:#9a968c;overflow-wrap:anywhere}.ov .dc.bn img{width:26px;height:26px;filter:grayscale(1);opacity:.65}.ov .dc.bn b{color:#bdb9ae;font-weight:600}.ov .dc.pp.us{border-color:rgba(243,115,33,.6)}"
                 + ".ov .tll{margin-top:10px}.ov .tl{display:grid;grid-template-columns:44px 58px 60px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px;border-left:3px solid #59616c;border-bottom:1px solid rgba(255,255,255,.04)}.ov .tl.us{border-left-color:#f37321}.ov .tl .ty{font-size:12px;font-weight:700;color:#bdb9ae}.ov .tl .who{font-weight:700;color:#bdb9ae;overflow-wrap:anywhere}.ov .tl.us .who{color:#f5a06b}.ov .tl .tx{overflow-wrap:anywhere}.ov .fg2{margin:8px 0 4px;padding:6px 10px;border-radius:9px;background:rgba(243,115,33,.09)}.ov .its .sold{opacity:.4;display:inline-flex}"
-                + ".ov .bl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .bs{display:flex;flex-wrap:wrap;gap:6px 10px}.ov .b1 small{display:block;color:#9a968c;font-size:11.5px}.ov .b1 .its{flex-wrap:wrap}"
-                + ".ov .mapw{display:grid;grid-template-columns:minmax(0,440px) minmax(200px,1fr);gap:18px}.ov .map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d0d0d}.ov .map>img{width:100%;height:100%;display:block;opacity:.75}.ov .kd,.ov .pd{position:absolute;transform:translate(-50%,-50%)}.ov .kd{padding:0 5px;border-radius:8px;font-size:11.5px;font-weight:800;color:#160c05;background:#f58a45;box-shadow:0 0 0 1px rgba(0,0,0,.5)}.ov .kd.op{background:#c3c8d0}.ov .kd:hover{z-index:2}.ov .pd img{display:block;width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #aab2bd}.ov .pd.us img{border-color:#f37321}.ov input[type=range]{accent-color:#f37321;padding:0;border:0;background:none}"
+                + ".ov .bl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .bs{display:flex;flex-wrap:wrap;gap:6px 10px}.ov .b1 small{display:block;color:#9a968c;font-size:11.5px}.ov .b1 .its{flex-wrap:wrap}.ov .gx{display:inline-flex}.ov .gx img{outline:1.5px dashed #e9bd6c;outline-offset:-1px}.ov .itx.gx{border:1px dashed rgba(233,189,108,.7);color:#e9bd6c;align-items:center}"
+                + ".ov .mapw{display:grid;grid-template-columns:minmax(0,580px) minmax(260px,1fr);gap:18px}.ov .map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d0d0d}.ov .map>img{width:100%;height:100%;display:block;opacity:.75}.ov .kd,.ov .pd{position:absolute;transform:translate(-50%,-50%)}.ov .kd{padding:0 5px;border-radius:8px;font-size:11.5px;font-weight:800;color:#160c05;background:#f58a45;box-shadow:0 0 0 1px rgba(0,0,0,.5)}.ov .kd.op{background:#c3c8d0}.ov .kd:hover{z-index:2}.ov .pd img{display:block;width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #aab2bd}.ov .pd.us img{border-color:#f37321}.ov input[type=range]{accent-color:#f37321;padding:0;border:0;background:none}.ov .pd{transition-property:left,top;transition-timing-function:linear}.ov .pd.dead{opacity:.35;filter:grayscale(1)}.ov .mpt{margin-top:14px;font-size:26px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.ov .mapc input[type=range]{width:100%;min-height:32px}.ov .mpb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ov .mpb .btn[aria-pressed=true]{border-color:#f37321;color:#f5a06b}.ov .mgp{min-height:18px;color:#e9bd6c}"
                 + ".ov .db{display:grid;grid-template-columns:112px minmax(0,1fr) 104px;gap:10px;align-items:center;padding:4px 0}.ov .dbn{min-width:0}.ov .dbb{display:flex;height:14px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}.ov .dbb i{display:block;height:100%}.ov .d0{background:#e8793a}.ov .d1{background:#6f8ff5}.ov .d2{background:#e6e3da}.ov .dbv{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.ov .lg{display:flex;gap:14px;margin-top:8px;font-size:12px;color:#9a968c}.ov .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ov .allst{margin-top:14px}.ov .allst .br{border-left:1px solid rgba(255,255,255,.14)}.ov .allst th img{width:22px;height:22px;border-radius:6px}.ov .rul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}.ov .ruo{display:grid;grid-template-columns:112px auto minmax(0,1fr);gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .rur{flex-wrap:wrap}.ov .ics img.ru{background:#0f0f0f;border-radius:50%}.ov .rp{align-items:center}.ov .pfs .btn{justify-content:center}.ov .pfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;align-items:end;margin-bottom:14px}.ov .pst th button{font-weight:700;color:inherit}.ov .pst th button:hover,.ov .pst th[aria-sort=descending] button,.ov .pst th[aria-sort=ascending] button{color:#f5a06b}.ov .pst tr.on td{background:rgba(243,115,33,.12)}.ov .pone{margin-top:14px}.ov .pt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.ov .pt div{background:#141413;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:7px 11px}.ov .pt span{display:block;font-size:12px;color:#9a968c}.ov .pt div>b{color:#fff;font-variant-numeric:tabular-nums}.ov .pt div>b span{display:inline;font-size:inherit;color:inherit}.ov .pt .w{color:#5fd068}.ov .pt .l{color:#ef6b6b}"
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
                 + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .mapw,.ov .rul{grid-template-columns:minmax(0,1fr)}.ov .db{grid-template-columns:104px minmax(0,1fr) 92px;gap:7px}.ov .ruo{grid-template-columns:104px auto minmax(0,1fr);gap:7px}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
@@ -1645,7 +1645,7 @@
                 const qn = q.replace(/\s/g, ""), qj = qn ? scrJamo(qn) : "", qc = /^[ㄱ-ㅎ]+$/.test(qn) ? qn : "";
                 const hitV = (v, cho) => { if (!v) return false; const s = String(v).toLowerCase(); if (s.includes(q)) return true; const n = s.replace(/\s/g, ""); return !!qn && (n.includes(qn) || scrJamo(n).includes(qj) || (!!cho && !!qc && scrCho(n).includes(qc))); };
                 if (q) rows = rows.filter((r) => [r.patch, r.note].some((v) => hitV(v, false)) || [r.opp, ...(r.tags || []), ...[].concat(r.our_picks, r.opp_picks).filter(Boolean).flatMap((c) => [c, scrNm(c)])].some((v) => hitV(v, true)));
-                let h = '<div class="row" style="margin-bottom:12px"><input type="search" data-a="q" placeholder="상대 · 챔피언 · 태그 · 메모로 찾기" value="' + esc(SCR.filt.q) + '" style="max-width:360px"><span class="mut">' + rows.length + "세트</span>"
+                let h = '<div class="row" style="margin-bottom:12px"><input type="search" data-a="q" placeholder="" aria-label="기록 찾기" value="' + esc(SCR.filt.q) + '" style="max-width:360px"><span class="mut">' + rows.length + "세트</span>"
                     + (scrCanWrite() ? '<button class="btn pri" data-a="new" style="margin-left:auto">＋ 기록하기</button>' : "") + "</div>";
                 if (!SCR.rows.length) h += '<div class="empty"><b>아직 기록이 없습니다.</b></div>';
                 else h += '<div class="card" style="padding:4px 6px;overflow-x:auto"><table><thead><tr><th>날짜</th><th>상대</th><th class="n">세트</th><th class="hide-s">패치</th><th>진영</th><th>결과</th><th class="n hide-s">시간</th><th>HLE 픽</th><th class="hide-s">상대 픽</th><th class="hide-s">태그</th><th class="n hide-s">사진</th></tr></thead><tbody>'
@@ -1859,7 +1859,7 @@
                         idx[p.id] = players.length;
                         players.push({ s: s === "blue" ? "b" : "r", l: lane[p.id], n: p.name, c: cid(p.character.name), k: p.kills, d: p.deaths, a: p.killAssistsGiven, cs: cs(p), g: p.totalMoneyEarned, dmg: p.damageDealt, tk: p.damageTaken, vs: Math.round(p.visionScore || 0), xp: p.experiencePoints, mn: uk(p, "minion"), jg: uk(p, "neutralMinion"), wd: uk(p, "ward"), nw: p.netWorth || 0, sd: p.structuresDestroyed || 0, fk: p.firstKill ? 1 : 0, mk: (p.multikills || []).map((m) => [m.numberOfKills, m.count]), ob: (p.objectives || []).map((o) => [o.type, o.completionCount]),
                             q: ((p.inventory || {}).items || []).filter((i) => /Quest Reward/.test(i.name)).map((i) => i.name)[0] || "",
-                            it: ((p.inventory || {}).items || []).filter((i) => !/Quest Reward/.test(i.name)).map((i) => item(i.name)) });
+                            it: ((p.inventory || {}).items || []).filter((i) => !/Quest Reward/.test(i.name)).flatMap((i) => Array(/Potion|Ward|Elixir|Biscuit/.test(i.name) ? 1 : Math.min(6, i.quantity || 1)).fill(item(i.name))) });
                     });
                 });
                 /* 밴픽 순서 */
@@ -1888,7 +1888,7 @@
                         kills.push([t, s, w, idx[x.g.id], as, ...xy(x.g), ...xy(x.a), (((x.g.stateDelta || {}).game || {}).respawnClock || {}).currentSeconds || 0]);
                     }
                 });
-                /* 그 밖에 파일에 적힌 것 모두: 아이템 사고팔기 · 레벨업 · 궁극기 · 포탑 방패 · 바위게 · 연속 처치 · 몬스터 나온 때 · 효과 · 일시정지 · 중간 기록 · 분마다 선수별 골드와 위치 */
+                /* 그 밖에 파일에 적힌 것 모두: 아이템 사고팔기 · 레벨업 · 궁극기 · 포탑 방패 · 바위게 · 연속 처치 · 몬스터 나온 때 · 효과 · 일시정지 · 중간 기록 · 분마다 선수별 골드 · 선수 자리 */
                 const nm = {}, log = { it: [], lv: [], ab: [], pl: [], sc: [], mk: [], sp: [], ef: [], rs: [] }, IK = { purchased: "+", sold: "-", "!purchased": "u", lost: "l", acquired: "g", pickedUp: "g" };
                 L.forEach((x) => { const gs = x.g.state || {}; if (x.g.type === "item" && gs.name) nm[x.g.id] = gs.name; }); full.forEach((x) => x.G.teams.forEach((tm) => tm.players.forEach((p) => ((p.inventory || {}).items || []).forEach((i) => { if (i.name) nm[i.id] = i.name; }))));
                 L.forEach((x) => {
@@ -1903,15 +1903,83 @@
                     else if (x.type === "game-respawned-tower" || x.type === "game-respawned-fortifier") log.rs.push([t, x.g.id]);
                     else if (x.type === "player-acquired-statusEffect") { if (w >= 0) log.ef.push([t, w, gs.name || "", ((gs.clock || {}).currentSeconds) || 0]); }
                 });
+                scrBuyFill(L.filter((x) => x.t >= start - 60), idx, gt, item, nm, log);
                 const pz = ps.map(([a, b]) => [Math.round(gt(a)), Math.round(b - a)]);
-                const pg = [], pos1 = []; let li = 0; const lp = Array(10).fill(null), pl = L.filter((x) => x.t >= start).map((x) => [gt(x.t), x.G]);
-                for (let m = 0; m * 60 <= dur; m++) {
-                    const g = m ? at(gS, m * 60, 90) : (gS[0] || [0, null])[1]; pg.push(g ? g.slice() : null);
-                    for (; li < pl.length && pl[li][0] <= m * 60; li++) (pl[li][1].teams || []).forEach((tm) => (tm.players || []).forEach((p) => { if (p.id in idx && p.position) lp[idx[p.id]] = [Math.round(p.position.x / 50), Math.round(p.position.y / 50)]; }));
-                    pos1.push(lp.map((v) => (v ? v.slice() : null)));
-                }
+                const pg = []; for (let m = 0; m * 60 <= dur; m++) { const g = m ? at(gS, m * 60, 90) : (gS[0] || [0, null])[1]; pg.push(g ? g.slice() : null); }
+                /* 선수 자리: 파일에 자리가 적힌 순간마다(보통 2~3초에 한 번 · 1초보다 잘게는 적히지 않는다) */
+                const pt = [], pos1 = []; let pl = null; L.forEach((x) => { if (x.t < start) return; const Q = (x.G.teams || []).flatMap((t) => t.players || []); if (Q.length < 10 || !Q.every((p) => p.position)) return; const t = Math.round(gt(x.t)), r = Array(10).fill(null); if (pt.length && t < pt[pt.length - 1]) return; Q.forEach((p) => { if (p.id in idx) r[idx[p.id]] = [Math.round(p.position.x / 50), Math.round(p.position.y / 50)]; }); const k = r.join(); if (t === pt[pt.length - 1]) { pos1[pos1.length - 1] = r; pl = k; return; } if (k === pl) return; pl = k; pt.push(t); pos1.push(r); });
                 const snap = []; full.forEach((x) => { if (x.t < start || x.t > end + 1) return; const t = Math.round(gt(x.t)), r = Array(10); x.G.teams.forEach((tm) => tm.players.forEach((p) => { r[idx[p.id]] = [p.totalMoneyEarned, cs(p), p.experiencePoints || 0, p.kills, p.deaths, p.killAssistsGiven, p.damageDealt, p.damageTaken, Math.round(p.visionScore || 0)]; })); if (r.filter(Boolean).length < 10) return; const o = snap[snap.length - 1]; if (o && t - o[0] < 20) o[1] = r; else snap.push([t, r]); });
-                return { id: gid, start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, wd, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pos: pos1, snap, warn: [...new Set(warn)] };
+                return { id: gid, start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, wd, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pt, pos: pos1, snap, warn: [...new Set(warn)] };
+            }
+            /* ── 빠진 구매 되짚기(12/28 · 사용자 「아이템 구매가 이상한 것도 있고 비어 있는 것도 많네」) ──
+               GRID 파일은 구매 사건이 군데군데 빠진다. 그러나 사건마다 선수별 「번 골드 − 가진 골드 = 쓴 골드」가 정확히 적히고, 중간중간 가진 아이템 목록(10명)이 통째로 적힌다.
+               쓴 골드가 늘었는데 구매 사건이 없으면 빠진 구매다. 값 · 조합식 · 다음 목록에 모두 맞는 답이 하나로 모일 때만 이름을 적고, 아니면 쓴 골드만 적는다. */
+            function scrItDb(en) {   // ddragon item.json(data) → { 번호: { c 값, s 판매 값, f 재료, u 소모품 · 장신구, m 뿌리 } }
+                const db = {}; Object.keys(en).map(Number).forEach((id) => { const x = en[id], g = x.gold || {}, t = x.tags || []; if (x.maps && !x.maps["11"]) return;
+                    db[id] = { n: x.name, c: g.total || 0, s: g.sell || 0, f: (x.from || []).map(Number), u: t.includes("Trinket") || t.includes("Consumable") && id !== 2031 || /^(1101|1102|1103|1105|1106|1107|3865|2010)$/.test(id) ? 1 : 0, b: g.base, p: g.purchasable !== false && x.inStore !== false }; });
+                Object.keys(db).map(Number).forEach((id) => { const x = db[id], r = en[id].specialRecipe; if (r && db[r]) x.m = r; else if (x.b === 0 && x.f.length === 1 && db[x.f[0]]) x.m = x.f[0]; });   // 저절로 바뀌는 것(무라마나 → 마나무네 · 임무 신발 → 산 신발)
+                [3866, 3867, 3869, 3870, 3871, 3876, 3877].forEach((i) => { if (db[i] && db[3865]) db[i].m = 3865; }); if (db[2422] && db[1001]) { db[2422].m = 1001; db[2422].free = 1; }
+                return db;
+            }
+            function scrBuySolve(ops, db) {   // ops = 한 선수의 일 차례: ["V",쓴 골드,[["+"|"-",번호]…]] 한 번 들른 것 · ["l"|"g",번호] 잃음 · 얻음 · ["S",[번호…]] 가진 목록 → { 차례: { L 되짚은 것, all 다 찾았나 } }
+                const root = (v) => { let k = 0; while (db[v] && db[v].m && k++ < 6) v = db[v].m; return v; }, TOL = 6, CAP = 300, LIM = 600, ans = {}, big = (v) => db[v] && !db[v].u;
+                const cost = (v, inv) => { const own = inv.slice(), go = (id) => { let s = db[id].c; db[id].f.forEach((c) => { if (!db[c]) return; const i = own.indexOf(c); if (i >= 0) { own.splice(i, 1); s -= db[c].c; } else s -= db[c].c - go(c); }); return s; }; return [go(v), own]; };
+                const run = (seq, inv) => { let c = 0, miss = 0; seq.forEach(([k, v]) => { if (!db[v]) return; if (k === "+") { const [x, own] = cost(v, inv); c += x; inv = big(v) ? own.concat(v) : own; } else { c -= db[v].s; if (big(v)) { const i = inv.indexOf(v); if (i >= 0) { inv = inv.slice(); inv.splice(i, 1); } else miss++; } } }); return [c, inv, miss]; };
+                const keep = (L, inv, seq, fin) => { const z = fin.slice(), out = (v) => { const i = z.indexOf(v); if (i >= 0) z.splice(i, 1); return i >= 0; }; seq.forEach(([k, v]) => k === "+" && out(v)); inv.forEach(out); return L.filter((v) => !big(v) || out(v)); };   // 같은 때 합쳐져 없어진 재료는 적지 않는다(값이 같아 가릴 수 없다)
+                const parts = (v, set) => { if (!db[v] || set.has(v)) return; set.add(v); db[v].f.forEach((c) => parts(c, set)); };
+                let ST = [], from = 0;
+                for (let e = 0; e <= ops.length; e++) {
+                    if (e < ops.length && ops[e][0] !== "S") continue;
+                    const seg = ops.slice(from, e), S = e < ops.length ? ops[e][1].map(root).filter(big) : null, pool = new Set(); let over = false;
+                    (S || []).forEach((v) => parts(v, pool)); for (let i = from; i < ops.length; i++) { const o = ops[i]; if (o[0] === "V") o[2].forEach((x) => parts(x[1], pool)); if (o[0] === "S" && i > e) { o[1].forEach((v) => parts(root(v), pool)); break; } }
+                    const P = [...pool].filter((v) => db[v].c > 0 && big(v)), small0 = [2003, 2055, 2031, 2138, 2139, 2140], raw = S ? ops[e][1].filter((v) => db[v] && db[v].u && db[v].c >= 30 && !small0.includes(v) && v !== 2010) : [], had = from ? ops[from - 1][1] : [], C2 = [[2003, 5], [2055, 2], [2031, 1], [2138, 1], [2139, 1], [2140, 1]].concat([...new Set(raw)].filter((v) => !had.includes(v)).map((v) => [v, 1])).filter(([v]) => db[v]);
+                    const fill = (inv, pay, seq) => {   // 값이 딱 맞는 묶음 모두(뒤이어 산 것까지 합쳐서)
+                        const out = [], seen = new Set(); let n = 0;
+                        const small = (inv2, left, L) => { const [c0] = run(seq, inv2), l0 = left - c0, go = (i, l, K) => { if (Math.abs(l) <= TOL) out.push(L.concat(K)); if (l < 30 || out.length > LIM) return; for (let j = i; j < C2.length; j++) for (let k = 1; k <= C2[j][1]; k++) { const r = l - k * db[C2[j][0]].c; if (r < -TOL) break; go(j + 1, r, K.concat(Array(k).fill(C2[j][0]))); } }; if (l0 >= -TOL) go(0, l0, []); };
+                        const rec = (inv2, left, L, d) => { const key = inv2.slice().sort().join() + "|" + left; if (seen.has(key)) return; seen.add(key); if (++n > 4000 || out.length > LIM) { over = true; return; } small(inv2, left, L); if (d < 5) P.forEach((v) => { const [c, own] = cost(v, inv2); if (c > 0 && c <= left + TOL + 400) rec(own.concat(v), left - c, L.concat(v), d + 1); }); };
+                        rec(inv, pay, [], 0); return out;
+                    };
+                    let cur = ST.length ? ST : [{ inv: [], u: {}, pen: 0 }]; cur = cur.map((s) => ({ inv: s.inv, u: {}, pen: 0 })); const base = cur[0].inv;
+                    seg.forEach((o, j) => { const at = from + j, nx = [], F = new Map();
+                        cur.forEach((s) => {
+                            if (o[0] === "V") { const [c, inv, miss] = run(o[2], s.inv), R = o[1] - c;
+                                if (R < 30) { nx.push({ inv, u: s.u, pen: s.pen + miss + (R < -30 ? 2 : 0) }); return; }
+                                const k = s.inv.join(); if (!F.has(k)) F.set(k, fill(s.inv, o[1], o[2])); F.get(k).forEach((L) => { const a = run(L.filter(big).map((v) => ["+", v]).concat(o[2]), s.inv); nx.push({ inv: a[1], u: Object.assign({}, s.u, { [at]: keep(L, s.inv, o[2], a[1]) }), pen: s.pen + a[2] }); });
+                                nx.push({ inv, u: Object.assign({}, s.u, { [at]: null }), pen: s.pen + miss + 3 }); }
+                            else if (!big(root(o[1]))) nx.push(s);
+                            else if (o[0] === "g") nx.push({ inv: s.inv.concat(root(o[1])), u: s.u, pen: s.pen });
+                            else { const i = s.inv.indexOf(root(o[1])), n = s.inv.slice(); if (i >= 0) n.splice(i, 1); nx.push({ inv: n, u: s.u, pen: s.pen + (i < 0 ? 1 : 0) }); } });
+                        const m = new Map(); nx.forEach((s) => { const k = s.inv.slice().sort((a, b) => a - b).join() + "|" + Object.keys(s.u).map((i) => i + ":" + (s.u[i] ? s.u[i].slice().sort((a, b) => a - b) : "x")).join(";"); const q = m.get(k); if (!q || q.pen > s.pen) m.set(k, s); });
+                        cur = [...m.values()].sort((a, b) => a.pen - b.pen); if (cur.length > CAP) { over = true; cur = cur.slice(0, CAP); } });
+                    const diff = (a, b) => { b = b.slice(); const x = []; a.forEach((v) => { const i = b.indexOf(v); if (i >= 0) b.splice(i, 1); else x.push(v); }); return [x, b]; };
+                    if (S) cur.forEach((s) => { const [x, y] = diff(s.inv, S); s.pen += x.length + y.reduce((q, v) => q + (v === 1001 ? 0.5 : 1), 0); });   // 장화는 룬으로 그냥 생기기도 한다
+                    const mn = Math.min(...cur.map((s) => s.pen)), best = cur.filter((s) => s.pen === mn), un = [];
+                    seg.forEach((o, j) => { const at = from + j; if (!best.some((s) => at in s.u)) return; const A = best.map((s) => s.u[at] || (at in s.u ? null : []));
+                        const few = (L) => L.filter((v) => v === 2003 || v === 2055).length <= 2, B = A.filter((L) => L && few(L));
+                        if (A.some((x) => x === null) || mn >= 1 || over || !S || !B.length) { ans[at] = { L: [], all: false }; un.push(at); return; }
+                        let c = null; B.forEach((L) => { const n = {}; L.forEach((v) => { n[v] = (n[v] || 0) + 1; }); if (!c) c = n; else Object.keys(c).forEach((v) => { c[v] = Math.min(c[v], n[v] || 0); }); }); const k = (L) => L.slice().sort().join();
+                        ans[at] = { L: Object.keys(c).flatMap((v) => Array(c[v]).fill(+v)), all: B.every((L) => k(L) === k(B[0])) }; if (!ans[at].L.some(big)) un.push(at); });
+                    if (S && un.length === 1 && !ans[un[0]].all) { let inv = base; seg.forEach((o, j) => { const at = from + j; if (o[0] === "V") inv = run((ans[at] ? ans[at].L.filter(big).map((v) => ["+", v]) : []).concat(o[2]), inv)[1]; else if (o[0] === "g" && big(root(o[1]))) inv = inv.concat(root(o[1])); }); const got = diff(S, inv)[0].filter((v) => v !== 1001); if (got.length && got.length <= 3) ans[un[0]].L = got; }
+                    { let inv = base; seg.forEach((o, j) => { const at = from + j, a = ans[at]; if (o[0] === "V") { const [c, n] = run((a ? a.L.map((v) => ["+", v]) : []).concat(o[2]), inv); inv = n; if (a) { a.r = o[1] - c; const x = [[50, [2003]], [75, [2055]], [125, [2003, 2055]]].find((z) => Math.abs(z[0] - a.r) <= 5); if (!a.all && x && a.L.length) { a.L = a.L.concat(x[1]); a.r = 0; } } } else if (o[0] === "g" && big(root(o[1]))) inv = inv.concat(root(o[1])); }); }   // r = 되짚고도 남은 골드   // 값은 다 못 맞췄지만 그 사이에 새로 생긴 것 = 이때 산 것(이름 모를 지출이 한 번뿐일 때만)
+                    ST = S ? [{ inv: S, u: {}, pen: 0 }] : best.slice(0, 1); from = e + 1;
+                }
+                return ans;
+            }
+            function scrBuyFill(L, idx, gt, item, nm, log) {   // 원본 사건 → 빠진 구매를 log.it 에 더한다: [초, 선수, "~", 번호, 이르면] 되짚은 구매 · [초, 선수, "$", 골드, 이르면] 이름을 모르는 지출
+                const db = SCR.itd; if (!db) return; const ten = (f) => Array.from({ length: 10 }, f), ops = ten(() => []), T = ten(() => []), prev = Array(10).fill(null), ls = Array(10).fill(null), pt = Array(10).fill(0), K = { purchased: "+", sold: "-", "!purchased": "u", lost: "l", acquired: "g", pickedUp: "g" };
+                const id = (n) => { const v = n && !/Quest Reward/.test(n) ? item(n) : 0; return typeof v === "number" ? v : 0; }, last = (i) => ops[i][ops[i].length - 1]; let top = -1e9;
+                const visit = (i, t, t0) => { const o = last(i), q = T[i][T[i].length - 1]; if (o && o[0] === "V" && t - q[1] <= 3) { q[1] = t; return o; } const v = ["V", 0, []]; ops[i].push(v); T[i].push([t0, t]); return v; };
+                L.forEach((x) => {
+                    const Q = (x.G.teams || []).flatMap((t) => t.players || []); if (Q.length < 10 || x.t < top - 1) return; top = Math.max(top, x.t); const m = /^player-(!?\w+)-item$/.exec(x.type), w = m && K[m[1]] && x.a.id in idx ? idx[x.a.id] : -1, t = Math.round(gt(x.t)), all = Q.every((p) => p.inventory);
+                    Q.forEach((p) => { const i = idx[p.id]; if (i === undefined || typeof p.money !== "number" || typeof p.totalMoneyEarned !== "number") return; const s = p.totalMoneyEarned - p.money, d = prev[i] === null ? 0 : s - prev[i], t0 = pt[i]; prev[i] = s; pt[i] = t;
+                        const k = i === w ? K[m[1]] : "", v = k ? id(nm[x.g.id]) : 0;
+                        if (k === "+" || k === "-") { const o = visit(i, t, t0); o[1] += d; if (v) o[2].push([k, v]); }
+                        else if (k === "u") { const V = ops[i].filter((o) => o[0] === "V").slice(-4).reverse(), o = V.find((o) => o[2].some((z) => z[0] === "+" && z[1] === v)); if (o) { o[1] += d; o[2].splice(o[2].map((z) => z[0] + z[1]).lastIndexOf("+" + v), 1); } else { const n = visit(i, t, t0); n[1] += d; n[2].push(["-", v]); } }
+                        else { if (Math.abs(d) >= 30) { const z = d < 0 ? ops[i].filter((o) => o[0] === "V").slice(-3).find((o) => !o[2].some((y) => !db[y[1]] || !db[y[1]].u) && Math.abs(o[1] + d) <= 6) : null; if (z) z[1] = 0; else visit(i, t, t0)[1] += d; }   /* 물린 구매 */ if (k && v) { ops[i].push([k, v]); T[i].push([t, t]); } }
+                        if (all) { const inv = (p.inventory.items || []).flatMap((z) => { const v = id(z.name || nm[z.id]); return v ? Array(Math.min(9, z.quantity || 1)).fill(v) : []; }), key = inv.join(); if (key !== ls[i] || last(i) && last(i)[0] !== "S") { ls[i] = key; ops[i].push(["S", inv]); T[i].push([t, t]); } } });
+                });
+                ops.forEach((O, i) => { const A = scrBuySolve(O.map((o) => (o[0] === "V" ? ["V", o[1], o[2]] : o)), db); Object.keys(A).forEach((k) => { const [t0, t] = T[i][k], e = t - t0 > 15 ? [t0] : [], a = A[k]; a.L.forEach((v) => log.it.push([t, i, "~", v].concat(e))); if (!a.all && a.r >= 100) log.it.push([t, i, "$", a.r].concat(e)); }); });
+                log.it = log.it.map((x, i) => [x, i]).sort((a, b) => a[0][0] - b[0][0] || a[1] - b[1]).map((x) => x[0]);
             }
             /* ── Riot 경기 끝 요약(end_state_summary_riot_….json) 합치기(12/28 · 사용자가 GRID 에서 함께 받음) ──
                GRID 사건 파일은 중간에 사건이 빠질 때가 있어(킬 수가 실제보다 적음) 마지막 수치 · 밴 · 경기 시간은 이 파일 값을 쓴다. 계정 번호(puuid · summonerId)는 담지 않는다. */
@@ -1958,14 +2026,14 @@
                 const f = (x) => ["b", x[1], x[2]]; return B.filter((x) => x[0] <= 6).map(f).concat(pk.slice(0, 6), B.filter((x) => x[0] > 6).map(f), pk.slice(6));
             }
             /* 룬 · 주문 이름과 그림(ddragon) — 아직 목록에 없는 새 룬은 이름만 */
-            const SCR_RU0 = { 8359: "도벽" };
+            const SCR_RU0 = { 8359: "도벽", 8466: "타이탄의 화신" };
             async function scrRunes() {
                 if (SCR.runes) return SCR.runes; const R = {}, S = {};
                 try { const u = (f) => "https://ddragon.leagueoflegends.com/cdn/" + SCR.ddv + "/data/ko_KR/" + f + ".json", [r, s] = await Promise.all(["runesReforged", "summoner"].map(async (f) => (await fetch(u(f))).json())); r.forEach((y) => { R[y.id] = [y.name, y.icon]; y.slots.forEach((z) => z.runes.forEach((x) => { R[x.id] = [x.name, x.icon]; })); }); Object.values(s.data).forEach((x) => { S[x.key] = [x.name, x.image.full]; }); } catch (e) {}
                 return (SCR.runes = { R, S });
             }
             const scrRuNm = (id) => ((SCR.runes && SCR.runes.R[id]) || [])[0] || SCR_RU0[id] || "룬 " + id;
-            const SCR_RUI = { 8359: "/img/misc/rune_8359.png" };   // ddragon 목록에 그림이 없는 룬(12/28 Code · 사용자가 준 그림)
+            const SCR_RUI = { 8359: "/img/misc/rune_8359.png", 8466: "/img/misc/rune_8466.png" };   // ddragon 목록에 그림이 없는 룬(12/28 Code · 사용자가 준 그림)
             const scrRuImg = (id, t) => { const x = (SCR.runes && SCR.runes.R[id]) || (SCR_RUI[id] ? [scrRuNm(id), null] : null); t = esc(t || scrRuNm(id)); return x ? '<img class="ru" src="' + (x[1] ? "https://ddragon.leagueoflegends.com/cdn/img/" + x[1] : SCR_RUI[id]) + '" data-it="1" data-fb="' + esc(scrRuNm(id)) + '" alt="' + t + '" title="' + t + '" loading="lazy">' : '<span class="itx" title="' + t + '">' + esc(scrRuNm(id)) + "</span>"; };
             const scrSpImg = (id, n) => { const x = SCR.runes && SCR.runes.S[id]; return x ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/spell/" + x[1] + '" data-it="1" alt="' + esc(x[0]) + '" title="' + esc(x[0]) + " · " + n + '번 씀" loading="lazy">' : ""; };
             /* 피해 */
@@ -1992,6 +2060,7 @@
                 try {
                     const u = (l) => "https://ddragon.leagueoflegends.com/cdn/" + SCR.ddv + "/data/" + l + "/item.json", [en, kr] = await Promise.all(["en_US", "ko_KR"].map(async (l) => (await (await fetch(u(l))).json()).data));
                     Object.keys(en).map(Number).sort((a, b) => a - b).forEach((id) => { const x = en[id], n = scrNorm(x.name); ko[id] = (kr[id] || x).name; if (n && !(n in by) && (!x.maps || x.maps["11"])) by[n] = id; });
+                    SCR.itd = scrItDb(en);
                 } catch (e) {}
                 return (SCR.items = { by, ko });
             }
@@ -2102,12 +2171,23 @@
             const SCR_MAX = 31500, scrBytes = (o) => new TextEncoder().encode(JSON.stringify(o)).length;
             const scrPipe = async (u8, st) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());
             async function scrZip(o) { const u = await scrPipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream("gzip")); let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
-            async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip")))); }
+            /* 선수 자리는 앞 순간과의 차이로 적어 줄인다: pp = { t: [초 차이…], v: [선수마다 x 차이…, y 차이…] } */
+            function scrPosIn(g, gap) {
+                const T = [], R = []; g.pt.forEach((t, i) => { if (T.length && t - T[T.length - 1] < gap) return; T.push(t); R.push(g.pos[i]); }); const v = [];
+                for (let i = 0; i < 10; i++) for (let a = 0; a < 2; a++) { let p = 0; R.forEach((r) => { const c = r[i] ? r[i][a] : p; v.push(c - p); p = c; }); }
+                return { t: T.map((t, i) => (i ? t - T[i - 1] : t)), v };
+            }
+            function scrPosOut(g) {
+                const p = g.pp; if (!p) return g; const n = p.t.length; let c = 0; g.pt = p.t.map((d) => (c += d)); g.pos = p.t.map(() => Array.from({ length: 10 }, () => [0, 0]));
+                for (let i = 0, k = 0; i < 10; i++) for (let a = 0; a < 2; a++) { let s = 0; for (let j = 0; j < n; j++) g.pos[j][i][a] = s += p.v[k++]; } delete g.pp; return g;
+            }
+            async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return scrPosOut(JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip"))))); }
             async function scrPack(d, g) {   // 아주 긴 경기면 덜 중요한 것부터 뺀다(뺀 것은 화면에 적힌다)
-                const G = JSON.parse(JSON.stringify(g)), cut = [["분마다 위치", () => { G.pos = []; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }], ["화면에 안 쓰는 Riot 숫자", () => { if (G.rt) ["st", "ch"].forEach((a) => Object.keys(G.rt[a]).forEach((k) => { if (!SCR_ST.some((x) => x[0] === a && x[1] === k)) delete G.rt[a][k]; })); }], ["궁극기 · 레벨업 시각", () => { G.log.ab = []; G.log.lv = []; }], ["아이템 구매 순서", () => { G.log.it = []; }]];
-                const room = SCR_MAX - 6000;   // 복기 글 자리
+                const G = JSON.parse(JSON.stringify(g)), fine = !!(g.pt && g.pt.length && g.pt.length === (g.pos || []).length), gaps = [2, 3, 5, 10, 20], cut = [["선수 자리", () => { G.pos = []; G.pt = []; delete G.pp; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }], ["화면에 안 쓰는 Riot 숫자", () => { if (G.rt) ["st", "ch"].forEach((a) => Object.keys(G.rt[a]).forEach((k) => { if (!SCR_ST.some((x) => x[0] === a && x[1] === k)) delete G.rt[a][k]; })); }], ["궁극기 · 레벨업 시각", () => { G.log.ab = []; G.log.lv = []; }], ["아이템 구매 순서", () => { G.log.it = []; }]];
+                if (fine) { G.pp = scrPosIn(g, 1); G.pos = []; G.pt = []; }   // 넘치면 자리 간격부터 2 · 3 · 5 · 10 · 20초로 늘린다
                 for (;;) {
-                    d.z = await scrZip(G); if (scrBytes(Object.assign({}, d, { rv: undefined })) <= room || !cut.length) break;
+                    d.z = await scrZip(G); if (scrBytes(d) <= SCR_MAX - 300 || !cut.length) break;
+                    if (fine && gaps.length) { G.pp = scrPosIn(g, gaps.shift()); continue; }
                     const [n, f] = cut.shift(); f(); G.warn.push("기록이 커서 「" + n + "」은(는) 뺐습니다");
                 }
                 if (scrBytes(d) > SCR_MAX) throw new Error("기록이 너무 큽니다(" + Math.round(scrBytes(d) / 1024) + "KB)");
@@ -2182,7 +2262,7 @@
             const SCR_TL = [["m", "주요"], ["all", "전체"], ["k", "킬"], ["o", "오브젝트"], ["t", "포탑 · 억제기"], ["p", "방패 · 바위게"], ["i", "아이템"], ["u", "궁극기"], ["e", "그 밖"]];
             function scrV6(C) {
                 const { d, L, pc, tag, ob } = C, E = [], add = (t, c, s, k, x) => E.push([t, c, s, k, x]);
-                d.kills.forEach((k, i) => add(k[0], "k", k[1], i || !C.fb0 ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">어시스트 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
+                d.kills.forEach((k, i) => add(k[0], "k", k[1], i || !C.fb0 ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">어시스트 ' + k[4].map(C.nm).join(" · ") + "</span>" : "")));
                 d.obj.forEach((x) => add(x[0], x[2] === "tower" || x[2] === "inhibitor" ? "t" : "o", x[1], x[2] === "grub" ? "유충" : SCR_OK[x[2]], "<b>" + ob(x) + "</b>" + (x[3] >= 0 ? " " + pc(x[3]) : "")));
                 const sd = (i) => (i < 5 ? "b" : "r"); (L.pl || []).forEach((x) => add(x[0], "p", x[1], "방패", x[3] + " 포탑 방패" + (x[2] >= 0 ? " " + pc(x[2]) : ""))); (L.sc || []).forEach((x) => add(x[0], "p", x[1], "바위게", x[3] + " 바위게" + (x[2] >= 0 ? " " + pc(x[2]) : "")));
                 (L.ab || []).forEach((x) => add(x[0], "u", sd(x[1]), "궁극기", pc(x[1]))); (L.mk || []).forEach((x) => add(x[0], "k", sd(x[1]), "연속", pc(x[1]) + " " + ({ 2: "더블 킬", 3: "트리플 킬", 4: "쿼드라 킬", 5: "펜타 킬" }[x[2]] || x[2] + "연속")));
@@ -2200,23 +2280,29 @@
             }
             /* 아이템: 한 번 집에 간 동안(20초 안) 산 것끼리 */
             function scrBuys(it) {
-                const out = [], last = {}; (it || []).forEach(([t, p, k, v]) => { if (k === "l" || v === "") return; let g = last[p]; if (!g || t - g.e > 20) { g = last[p] = { t, e: t, p, a: [] }; out.push(g); } g.e = t; if (k === "u") { const i = g.a.map((x) => x[0] === "+" && x[1] === v).lastIndexOf(true); if (i >= 0) { g.a.splice(i, 1); return; } } g.a.push([k, v]); });
+                const out = [], last = {}; (it || []).forEach(([t, p, k, v, t0]) => { if (k === "l" || v === "") return; let g = last[p]; if (!g || t - g.e > 20) { g = last[p] = { t, e: t, p, a: [], f: t0 }; out.push(g); } g.e = t; if (t0 === undefined) g.f = undefined; if (k === "u") { const i = g.a.map((x) => x[0] === "+" && x[1] === v).lastIndexOf(true); if (i >= 0) { g.a.splice(i, 1); return; } } g.a.push([k, v]); });
                 return out.filter((g) => g.a.length);
             }
-            const scrBuyImg = ([k, v]) => (k === "-" ? '<span class="sold" title="판매">' + scrItImg(v) + "</span>" : k === "u" ? '<span class="sold" title="구매 취소">' + scrItImg(v) + "</span>" : scrItImg(v));
+            const scrBuyImg = ([k, v]) => (k === "~" ? '<span class="gx" title="되짚은 구매">' + scrItImg(v) + "</span>" : k === "$" ? '<span class="itx gx" title="무엇을 샀는지 파일에 없음">' + scrNum(v) + "골드</span>" : k === "-" ? '<span class="sold" title="판매">' + scrItImg(v) + "</span>" : k === "u" ? '<span class="sold" title="구매 취소">' + scrItImg(v) + "</span>" : scrItImg(v));
             function scrV7(C) {
                 const B = scrBuys(C.L.it); if (!B.length) return '<div class="mut">아이템 기록이 없습니다.</div>';
-                return [C.off, C.oth].map((f) => '<h5><span class="' + (f === C.off ? "us" : "") + '">' + esc(f === C.off ? "HLE" : C.them) + "</span></h5>" + [0, 1, 2, 3, 4].map((j) => '<div class="bl"><div class="bn2">' + C.pc(f + j) + '</div><div class="bs">' + B.filter((g) => g.p === f + j).map((g) => '<span class="b1"><small>' + scrMS(g.t) + '</small><span class="ics its">' + g.a.map(scrBuyImg).join("") + "</span></span>").join("") + "</div></div>").join("")).join("") + '<div class="mut nt">흐린 것 = 판 아이템</div>';
+                return [C.off, C.oth].map((f) => '<h5><span class="' + (f === C.off ? "us" : "") + '">' + esc(f === C.off ? "HLE" : C.them) + "</span></h5>" + [0, 1, 2, 3, 4].map((j) => '<div class="bl"><div class="bn2">' + C.pc(f + j) + '</div><div class="bs">' + B.filter((g) => g.p === f + j).map((g) => '<span class="b1"><small>' + (g.f !== undefined ? scrMS(g.f) + "~" : "") + scrMS(g.t) + '</small><span class="ics its">' + g.a.map(scrBuyImg).join("") + "</span></span>").join("") + "</div></div>").join("")).join("") + '<div class="mut nt">흐린 것 = 판 아이템' + (C.L.it.some((x) => x[2] === "~") ? " · 점선 = 파일에 구매 기록이 빠져, 그때 쓴 골드와 가진 아이템으로 되짚은 것" : "") + (C.L.it.some((x) => x[2] === "$") ? " · 「골드」 = 쓴 것은 맞지만 무엇을 샀는지 파일에 없는 것" : "") + "</div>";
             }
-            /* 위치: 킬이 난 자리 · 분마다 선수 자리 */
+            /* 위치: 킬이 난 자리 · 선수 자리(파일에 적힌 순간마다 · 12/28 사용자 「최대한 잘게」) */
+            const scrPT = (d, m) => (d.pt && d.pt.length ? d.pt[m] : m * 60);   // 예전에 담은 기록은 1분 간격
+            function scrPosAt(C, m) {   // 그 순간 화면에 적을 것: [선수마다 {x, y, 쓰러졌나}, 시각 글, 덧붙임]
+                const { d } = C, t = scrPT(d, m), n = (d.pos || []).length, nx = m + 1 < n ? scrPT(d, m + 1) : null, S = 300;
+                return { t, p: d.pos[m].map((p, i) => p && { x: (100 * p[0] / S).toFixed(2), y: (100 - 100 * p[1] / S).toFixed(2), z: d.kills.some((k) => k[3] === i && k[0] <= t && t < k[0] + (k[9] || 0)) }), s: nx !== null && nx - t > 10 && d.pt && d.pt.length ? "다음 자리 기록은 " + scrMS(nx) + " (" + (nx - t) + "초 뒤)" : "" };
+            }
             function scrV8(C) {
-                const { d, o } = C, pm = d.pos || [], m = SCR.mapm, S = 300, X = (x) => (100 * x / S).toFixed(2), Y = (y) => (100 - 100 * y / S).toFixed(2), has = d.kills.some((k) => k[5] !== null && k[5] !== undefined);
+                const { d, o } = C, pm = d.pos || [], m = SCR.mapm, S = 300, X = (x) => (100 * x / S).toFixed(2), Y = (y) => (100 - 100 * y / S).toFixed(2), has = d.kills.some((k) => k[5] !== null && k[5] !== undefined), fine = !!(d.pt && d.pt.length);
                 if (!has && !pm.length) return '<div class="mut">위치 기록이 없습니다.</div>';
-                const mode = m === undefined || m === null || !pm[m] ? -1 : m; let x = "";
-                if (mode < 0) d.kills.forEach((k) => { if (k[5] === null || k[5] === undefined) return; const u = k[1] === o; x += '<span class="kd ' + (u ? "us" : "op") + '" style="left:' + X(k[5]) + "%;top:" + Y(k[6]) + '%" title="' + scrMS(k[0]) + " " + (C.nm(k[2]) || "처형") + " → " + C.nm(k[3]) + '">' + scrMS(k[0]) + "</span>"; });
-                else pm[mode].forEach((p, i) => { if (p) x += '<span class="pd ' + (d.players[i].s === o ? "us" : "op") + '" style="left:' + X(p[0]) + "%;top:" + Y(p[1]) + '%" title="' + C.nm(i) + '">' + C.ic(i) + "</span>"; });
-                return '<div class="mapw"><div class="map"><img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + '/img/map/map11.png" alt="소환사의 협곡">' + x + '</div><div class="mapc"><div class="pills"><button type="button" data-map="-1" aria-pressed="' + (mode < 0) + '">킬이 난 자리</button><button type="button" data-map="' + (mode < 0 ? Math.min(3, pm.length - 1) : mode) + '" aria-pressed="' + (mode >= 0) + '"' + (pm.length ? "" : " disabled") + '>분마다 선수 자리</button></div>'
-                    + (mode < 0 ? '<div class="mut nt">시각 = 킬이 난 때 · 주황 = HLE 킬 · 회색 = 상대 킬 · 자리 = 쓰러진 선수</div>' : '<label class="f" style="margin-top:12px"><span style="font-size:15px;color:#fff">' + mode + '분</span><input type="range" data-a="mapm" min="0" max="' + (pm.length - 1) + '" value="' + mode + '" aria-label="분"></label><div class="mut nt">그 분까지 파일에 마지막으로 적힌 자리(몇 초 앞일 수 있음) · 주황 테두리 = HLE</div>') + "</div></div>";
+                const mode = m === undefined || m === null || !pm[m] ? -1 : m, A = mode < 0 ? null : scrPosAt(C, mode); let x = "";
+                if (!A) d.kills.forEach((k) => { if (k[5] === null || k[5] === undefined) return; const u = k[1] === o; x += '<span class="kd ' + (u ? "us" : "op") + '" style="left:' + X(k[5]) + "%;top:" + Y(k[6]) + '%" title="' + scrMS(k[0]) + " " + (C.nm(k[2]) || "처형") + " → " + C.nm(k[3]) + '">' + scrMS(k[0]) + "</span>"; });
+                else A.p.forEach((p, i) => { x += '<span class="pd ' + (d.players[i].s === o ? "us" : "op") + (p && p.z ? " dead" : "") + '" data-i="' + i + '" style="' + (p ? "left:" + p.x + "%;top:" + p.y + "%" : "display:none") + '" title="' + C.nm(i) + '">' + C.ic(i) + "</span>"; });
+                const st = Math.max(0, pm.findIndex((q, i) => scrPT(d, i) >= 180));
+                return '<div class="mapw"><div class="map"><img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + '/img/map/map11.png" alt="소환사의 협곡">' + x + '</div><div class="mapc"><div class="pills"><button type="button" data-map="-1" aria-pressed="' + (mode < 0) + '">킬이 난 자리</button><button type="button" data-map="' + (mode < 0 ? st : mode) + '" aria-pressed="' + (mode >= 0) + '"' + (pm.length ? "" : " disabled") + '>선수 자리</button></div>'
+                    + (mode < 0 ? '<div class="mut nt">시각 = 킬이 난 때 · 주황 = HLE 킬 · 회색 = 상대 킬 · 자리 = 쓰러진 선수</div>' : '<div class="mpt" data-a="mpt" aria-live="off">' + scrMS(A.t) + '</div><input type="range" data-a="mapm" min="0" max="' + (pm.length - 1) + '" value="' + mode + '" aria-label="시각" aria-valuetext="' + scrMS(A.t) + '"><div class="mpb"><button type="button" class="btn" data-ms="-1" aria-label="앞 순간">◀</button><button type="button" class="btn" data-a="mplay" aria-pressed="false">재생</button><button type="button" class="btn" data-ms="1" aria-label="다음 순간">▶</button>' + [4, 8, 16].map((v) => '<button type="button" class="btn sp" data-mv="' + v + '" aria-pressed="' + ((SCR.mapv || 8) === v) + '">' + v + "배속</button>").join("") + '</div><div class="nt mgp" data-a="mgp">' + A.s + '</div><div class="mut nt">' + (fine ? "파일에 자리가 적힌 순간마다(" + pm.length + "장면 · 보통 2~3초에 한 번)" : "예전에 담은 기록이라 1분 간격입니다 — 같은 경기 파일(GRID + Riot 요약)을 다시 올리면 2~3초 간격으로 바뀝니다") + " · 주황 테두리 = HLE · 흐린 얼굴 = 쓰러진 선수</div>") + "</div></div>";
             }
             const SCR_SEC = [["sum", "요약", scrV2], ["draft", "밴픽", scrV3], ["pl", "선수", scrV4], ["dmg", "피해", scrVD], ["gold", "골드 흐름", scrV5], ["tl", "타임라인", scrV6], ["item", "아이템", scrV7], ["map", "위치", scrV8]];
             const scrSec = (k, n, body) => '<details class="card sec" data-sec="' + k + '"' + ((SCR.shut || {})[k] ? "" : " open") + "><summary>" + n + '</summary><div class="secb" data-body="' + k + '">' + body + "</div></details>";
@@ -2232,9 +2318,14 @@
                 const wire = (b) => {
                     b.querySelectorAll("[data-tlf]").forEach((x) => x.addEventListener("click", () => { SCR.tlf = x.dataset.tlf; re("tl", scrV6); bd.querySelector('[data-tlf="' + SCR.tlf + '"]').focus({ preventScroll: true }); }));
                     b.querySelectorAll("[data-map]").forEach((x) => x.addEventListener("click", () => { SCR.mapm = +x.dataset.map < 0 ? null : +x.dataset.map; re("map", scrV8); }));
-                    const rg = b.querySelector("[data-a=mapm]"); if (rg) rg.addEventListener("input", () => {   // 끄는 동안 막대는 그대로 두고 지도만 바꾼다
-                        SCR.mapm = +rg.value; const t = document.createElement("div"); t.innerHTML = scrV8(C); const m = b.querySelector(".map"); m.querySelectorAll(".pd").forEach((x) => x.remove()); t.querySelectorAll(".map .pd").forEach((x) => m.appendChild(x)); scrImgs(m); rg.previousElementSibling.textContent = rg.value + "분";
-                    });
+                    const rg = b.querySelector("[data-a=mapm]"); if (!rg) return; const $ = (k) => b.querySelector("[data-a=" + k + "]"), play = $("mplay"); let tm = null;
+                    const show = (m, ms) => { SCR.mapm = m; const A = scrPosAt(C, m); rg.value = m; rg.setAttribute("aria-valuetext", scrMS(A.t)); $("mpt").textContent = scrMS(A.t); $("mgp").textContent = A.s; b.querySelectorAll(".pd").forEach((e) => { const p = A.p[+e.dataset.i]; e.style.display = p ? "" : "none"; e.style.transitionDuration = (ms || 0) + "ms"; if (p) { e.style.left = p.x + "%"; e.style.top = p.y + "%"; e.classList.toggle("dead", !!p.z); } }); };
+                    const stop = () => { clearTimeout(tm); tm = null; play.textContent = "재생"; play.setAttribute("aria-pressed", "false"); };
+                    const step = () => { const m = SCR.mapm, n = C.d.pos.length; if (!rg.isConnected || m === null || m + 1 >= n) return stop(); const w = Math.min(1200, Math.max(60, 1000 * (scrPT(C.d, m + 1) - scrPT(C.d, m)) / (SCR.mapv || 8))); show(m + 1, w); tm = setTimeout(step, w); };   // 빈 구간은 길어도 1.2초만 기다린다
+                    play.addEventListener("click", () => { if (tm) return stop(); if (SCR.mapm + 1 >= C.d.pos.length) show(0); play.textContent = "멈춤"; play.setAttribute("aria-pressed", "true"); step(); });
+                    rg.addEventListener("input", () => { stop(); show(+rg.value); });
+                    b.querySelectorAll("[data-ms]").forEach((x) => x.addEventListener("click", () => { stop(); show(Math.max(0, Math.min(C.d.pos.length - 1, SCR.mapm + +x.dataset.ms))); }));
+                    b.querySelectorAll("[data-mv]").forEach((x) => x.addEventListener("click", () => { SCR.mapv = +x.dataset.mv; b.querySelectorAll("[data-mv]").forEach((y) => y.setAttribute("aria-pressed", String(y === x))); }));
                 };
                 wire(bd);
             }
