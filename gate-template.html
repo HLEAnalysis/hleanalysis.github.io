@@ -1389,6 +1389,7 @@
                 wait();
             }
             /*__GATE_SCRIM__*/
+            /*__GATE_SCRIM2__*/
 
             function badge(id) {
                 const put = () => {
@@ -1736,6 +1737,7 @@
                     document.open();
                     await writeChunked(withDark(html));   // 나눠 쓰며 쉬어 오프닝이 멈추지 않게
                     document.close(); dropDark();
+                    if (!Y26) scrim2Init();   // 12/28 2군 스크림 기록 통로(window.HLE2GATE.scrim) — 2026 보관판에서는 두지 않는다
                     badge(idOf(who));
                 } catch (e) {
                     progStop(); hideIntro();

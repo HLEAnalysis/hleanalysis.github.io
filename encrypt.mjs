@@ -460,6 +460,14 @@ if (GATE) {
     if (/<\/script/i.test(scrim)) throw new Error("gate-scrim.js 안에 </script 글자가 있으면 출입문이 깨집니다");
     if (/__[A-Z0-9_]+__/.test(scrim)) throw new Error("gate-scrim.js 안에 빌드 자리표(__이름__) 꼴 글자를 쓰지 마세요");
     template = template.replace(MARK, () => scrim);
+    // 12/28: 2군 스크림 기록(gate-scrim2.js · Cowork 가 고침) — 1군 판과 이름이 같아서 따로 감싸 넣고 scrimInit 만 scrim2Init 으로 꺼낸다
+    const MARK2 = "/*__GATE_SCRIM2__*/";
+    if (template.split(MARK2).length !== 2) throw new Error("gate-template.html 에 " + MARK2 + " 자리표가 정확히 하나 있어야 합니다");
+    const scrim2 = readFileSync("gate-scrim2.js", "utf8").replace(/\s+$/, "");
+    if (/<\/script/i.test(scrim2)) throw new Error("gate-scrim2.js 안에 </script 글자가 있으면 출입문이 깨집니다");
+    if (/__[A-Z0-9_]+__/.test(scrim2)) throw new Error("gate-scrim2.js 안에 빌드 자리표(__이름__) 꼴 글자를 쓰지 마세요");
+    if (!/function scrimInit\(\)/.test(scrim2) || !/HLE2GATE/.test(scrim2) || /scrim1_|HLEGATE\b/.test(scrim2)) throw new Error("gate-scrim2.js 가 2군 판이 아닌 것 같습니다(scrim1_ · HLEGATE 가 있거나 scrimInit · HLE2GATE 가 없음)");
+    template = template.replace(MARK2, () => "const scrim2Init = (() => {\n" + scrim2 + "\n            return scrimInit;\n            })();");
 }
 const gatePage = (ko, en) => template
     .replace("__SALT_B64__", salt.toString("base64"))
