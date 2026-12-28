@@ -1407,7 +1407,7 @@
             const SCR_CSS = ":host{all:initial}:host([hidden]){display:none!important}.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:Pretendard,system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13.5px;line-height:1.5;color:#ece9e1;word-break:keep-all;-webkit-font-smoothing:antialiased}"
                 + ".ov *{box-sizing:border-box}.ov b{font-weight:800}"
                 + ".ov .sb{position:absolute;inset:0;background:rgba(6,6,7,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}"
-                + ".ov .pn{position:relative;display:flex;flex-direction:column;width:min(1120px,calc(100vw - 32px));height:min(860px,calc(100vh - 32px));background:#141414;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}"
+                + ".ov .pn{position:relative;display:flex;flex-direction:column;width:min(1300px,calc(100vw - 32px));height:min(900px,calc(100vh - 32px));background:#141414;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}"
                 + ".ov .hd{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:2px solid #f37321;background:#101010;outline:none;flex:none}"
                 + ".ov .hd .tt{font-size:16px;font-weight:800;color:#fff;white-space:nowrap}.ov .hd .tt i{font-style:normal;font-size:11.5px;font-weight:700;color:#f5a06b;margin-left:7px;padding:2px 7px;border:1px solid rgba(243,115,33,.5);border-radius:999px;vertical-align:2px}"
                 + ".ov .tabs{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}"
@@ -1456,8 +1456,26 @@
                 + ".ov .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;padding:9px 16px;border-radius:999px;background:#262624;border:1px solid rgba(243,115,33,.5);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}"
                 + ".ov .empty{padding:50px 10px;text-align:center;color:#9a968c}.ov .empty b{display:block;color:#ece9e1;font-size:15px;margin-bottom:6px}"
                 + ".ov .err{color:#ff9b9b;font-weight:700}.ov .ok{color:#7fd88a;font-weight:700}"
+                + ".ov .gcard{margin-top:12px;background:#141413}.ov .gpk{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}.ov .warn{margin-top:8px;padding:7px 11px;border-radius:9px;background:rgba(233,189,108,.1);color:#e9bd6c;font-size:12.5px}.ov input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:#f37321;flex:none}"
+                + ".ov details>summary{cursor:pointer;font-weight:800;color:#f5c7a6;list-style-position:inside}.ov .cmp{display:grid;grid-template-columns:minmax(64px,auto) 1fr 1fr;gap:6px 14px;max-width:460px;font-variant-numeric:tabular-nums}.ov .cmp span{color:#9a968c}.ov .cmp b{color:#bdb9ae}.ov .cmp b.hi{color:#fff}"
+                + ".ov .ord{display:flex;flex-wrap:wrap;gap:6px}.ov .od{width:62px;padding:5px 3px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,.1);background:#141413}.ov .od.us{border-color:rgba(243,115,33,.6)}.ov .od img{display:block;width:36px;height:36px;border-radius:9px;margin:3px auto;object-fit:cover}.ov .od.bn img{filter:grayscale(1);opacity:.6}.ov .od small{font-size:11.5px;color:#bdb9ae}.ov .od em{display:block;font-style:normal;font-size:11.5px;color:#9a968c;overflow-wrap:anywhere}"
+                + ".ov .gt td,.ov .gt th{white-space:nowrap;padding:6px 8px}.ov .its{flex-wrap:nowrap;align-items:center;vertical-align:middle}.ov .itx{display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.07);font-size:11.5px;color:#bdb9ae;white-space:nowrap}.ov .gg{display:block;width:100%;height:auto}.ov .gg text{fill:#9a968c;font-size:11.5px}.ov .th2 td{background:rgba(255,255,255,.04)}"
+                + ".ov b.us,.ov span.us:not(.kd):not(.pd){color:#f5a06b}.ov .tm{color:#9a968c;font-variant-numeric:tabular-nums;white-space:nowrap}.ov .nt{font-size:12px;margin-top:8px}.ov h5{margin:16px 0 7px;font-size:13px;font-weight:800;color:#fff}.ov h5 small{font-size:12px;font-weight:600;color:#9a968c;margin-left:4px}.ov .v2 h5:first-child,.ov .secb>h5:first-child{margin-top:0}"
+                + ".ov .gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 8px}.ov .gh .vs{font-size:23px;font-weight:800;color:#fff;overflow-wrap:anywhere}.ov .gh small{font-size:14px;color:#9a968c;font-weight:600}.ov .res{padding:3px 12px;border-radius:999px;font-size:14px}.ov .res.w{background:rgba(95,208,104,.16)}.ov .res.l{background:rgba(239,107,107,.16)}"
+                + ".ov .serb{gap:6px;margin-top:10px}.ov .sg{min-width:30px;height:28px;border-radius:8px;font-weight:800;border:1px solid transparent}.ov .sg.W{background:rgba(95,208,104,.18);color:#8fe09a}.ov .sg.L{background:rgba(239,107,107,.18);color:#ff9b9b}.ov .sg[aria-current]{border-color:#f37321}"
+                + ".ov .pills{display:flex;flex-wrap:wrap;gap:6px}.ov .pills button{padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.13);font-weight:700;font-size:12.5px;color:#d8d4ca;background:#1b1b1a}.ov .pills button:hover{border-color:#f37321}.ov .pills button[aria-pressed=true]{background:rgba(243,115,33,.18);border-color:#f37321;color:#fff}.ov .pills button[disabled]{opacity:.4;cursor:default}"
+                + ".ov .snav{position:sticky;top:-18px;z-index:2;background:#141414;padding:10px 0;margin-top:8px;border-bottom:1px solid rgba(255,255,255,.08)}.ov .sec{margin-top:12px;overflow:visible}.ov .sec>summary{font-size:15px;color:#fff}.ov .sec>summary::marker{color:#f37321}.ov .secb{margin-top:12px;min-width:0}"
+                + ".ov .v2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.ov .v2 ul{margin:0;padding-left:17px}.ov .v2 li{margin:4px 0;overflow-wrap:anywhere}.ov .kt{display:inline-block;padding:0 7px;border-radius:6px;font-size:11.5px;font-weight:800;color:#f5a06b;border:1px solid rgba(243,115,33,.45)}"
+                + ".ov .pc{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}.ov .pc img{width:20px;height:20px;border-radius:6px;object-fit:cover}.ov .olds{display:grid;gap:6px}.ov .old{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:7px 10px;border-radius:10px;background:#141413;border:1px solid rgba(255,255,255,.07);text-align:left}.ov .old:hover{border-color:#f37321}"
+                + ".ov .tbh{display:flex;justify-content:space-between;margin-bottom:6px}.ov .tb{display:grid;grid-template-columns:62px 1fr 74px 1fr 62px;gap:8px;align-items:center;padding:3px 0;font-variant-numeric:tabular-nums}.ov .tb span{text-align:center;color:#9a968c;font-size:12px}.ov .tb b{color:#a5a197;white-space:nowrap}.ov .tb b.hi{color:#fff}.ov .tb b:last-child{text-align:right}.ov .tb i{height:7px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;display:flex}.ov .tb i.a{justify-content:flex-end}.ov .tb u{display:block;height:100%;background:#8c96a5}.ov .tb i.a u{background:#f37321}"
+                + ".ov .km>div{display:grid;grid-template-columns:44px 92px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}"
+                + ".ov .dr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;max-width:820px}.ov .dp{grid-column:1/-1;color:#9a968c;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.07);padding:6px 0 3px}.ov .dc{display:flex;align-items:center;gap:8px;padding:5px 9px;margin:4px 0;border-radius:10px;background:#141413;border:1px solid rgba(255,255,255,.08);min-width:0}.ov .dc small{min-width:16px;color:#9a968c;font-size:12px;text-align:center}.ov .dc img{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none}.ov .dc span{min-width:0}.ov .dc b{display:block;color:#fff;overflow-wrap:anywhere}.ov .dc em{display:block;font-style:normal;font-size:12px;color:#9a968c;overflow-wrap:anywhere}.ov .dc.bn img{width:26px;height:26px;filter:grayscale(1);opacity:.65}.ov .dc.bn b{color:#bdb9ae;font-weight:600}.ov .dc.pp.us{border-color:rgba(243,115,33,.6)}"
+                + ".ov .tll{margin-top:10px}.ov .tl{display:grid;grid-template-columns:44px 58px 60px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px;border-left:3px solid #59616c;border-bottom:1px solid rgba(255,255,255,.04)}.ov .tl.us{border-left-color:#f37321}.ov .tl .ty{font-size:12px;font-weight:700;color:#bdb9ae}.ov .tl .who{font-weight:700;color:#bdb9ae;overflow-wrap:anywhere}.ov .tl.us .who{color:#f5a06b}.ov .tl .tx{overflow-wrap:anywhere}.ov .fg2{margin:8px 0 4px;padding:6px 10px;border-radius:9px;background:rgba(243,115,33,.09)}.ov .its .sold{opacity:.4;display:inline-flex}"
+                + ".ov .bl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .bs{display:flex;flex-wrap:wrap;gap:6px 10px}.ov .b1 small{display:block;color:#9a968c;font-size:11.5px}.ov .b1 .its{flex-wrap:wrap}"
+                + ".ov .mapw{display:grid;grid-template-columns:minmax(0,440px) minmax(200px,1fr);gap:18px}.ov .map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d0d0d}.ov .map>img{width:100%;height:100%;display:block;opacity:.75}.ov .kd,.ov .pd{position:absolute;transform:translate(-50%,-50%)}.ov .kd{padding:0 5px;border-radius:8px;font-size:11.5px;font-weight:800;color:#160c05;background:#f58a45;box-shadow:0 0 0 1px rgba(0,0,0,.5)}.ov .kd.op{background:#c3c8d0}.ov .kd:hover{z-index:2}.ov .pd img{display:block;width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #aab2bd}.ov .pd.us img{border-color:#f37321}.ov input[type=range]{accent-color:#f37321;padding:0;border:0;background:none}"
+                + ".ov .rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ov .rvt{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.ov .rvt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}.ov .tag.rvd{background:rgba(243,115,33,.18);color:#f5a06b}"
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
-                + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov input,.ov select,.ov textarea{font-size:16px}}";
+                + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .rv,.ov .mapw{grid-template-columns:minmax(0,1fr)}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
 
             function scrimInit() {
                 if (!(ST && (ST.tier === "team1" || ST.tier === "both" || ST.tier === "admin"))) return;
@@ -1484,7 +1502,9 @@
             }
             async function scrLoad(force) {
                 if (SCR.rows && !force) return SCR.rows;
-                SCR.rows = (await rest("scrim1_games?select=*&order=played_on.desc,set_no.desc.nullslast,id.desc&limit=3000")) || [];
+                const ord = "&order=played_on.desc,set_no.desc.nullslast,id.desc&limit=3000";   // 12/28: 자세한 기록(detail)은 상세 화면에서만 받는다
+                try { SCR.rows = (await rest("scrim1_games?select=" + encodeURIComponent("id,played_on,opp,set_no,patch,side,result,dur_min,our_picks,opp_picks,our_bans,opp_bans,tags,shots,note,entered_by,updated_at,gid:detail->grid->>id,sum:detail->sum,rvt:detail->rv->t") + ord)) || []; }
+                catch (e) { SCR.rows = (await rest("scrim1_games?select=*" + ord)) || []; SCR.rows.forEach((r) => { const d = r.detail || {}; r.gid = d.grid && d.grid.id; r.sum = d.sum; r.rvt = d.rv && d.rv.t; }); }
                 return SCR.rows;
             }
             function scrToast(t) {
@@ -1508,7 +1528,6 @@
                 ov.querySelector(".x").addEventListener("click", scrClose);
                 ov.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-t]"); if (b) scrTab(b.dataset.t); });
                 host.addEventListener("keydown", scrKey);
-                document.addEventListener("paste", (e) => { const o = $scr(); if (o && !o.hidden) scrPaste(e); }, true);   // 초점이 겹창 밖(본문)에 있어도 붙여 넣기를 받는다
                 return host;
             }
             function scrKey(e) {
@@ -1580,7 +1599,7 @@
             }
             function scrSummary(bd) {
                 const all = SCR.rows;
-                if (!all.length) { bd.innerHTML = '<div class="empty"><b>아직 기록이 없습니다.</b>' + (scrCanWrite() ? '첫 스크림을 기록해 보세요.<br><br><button class="btn pri" data-a="new">＋ 기록하기</button>' : "코치 · 분석관이 기록하면 여기에 모입니다.") + "</div>"; const b = bd.querySelector("[data-a=new]"); if (b) b.onclick = () => scrTab("write"); return; }
+                if (!all.length) { bd.innerHTML = '<div class="empty"><b>아직 기록이 없습니다.</b>' + (scrCanWrite() ? 'GRID 파일을 넣으면 여기에 모입니다.<br><br><button class="btn pri" data-a="new">＋ 기록하기</button>' : "분석관이 기록하면 여기에 모입니다.") + "</div>"; const b = bd.querySelector("[data-a=new]"); if (b) b.onclick = () => scrTab("write"); return; }
                 const patches = [...new Set(all.map((r) => r.patch).filter(Boolean))].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
                 const rows = scrFiltered(), n = rows.length, w = rows.filter((r) => r.result === "W").length;
                 const side = (s) => rows.filter((r) => r.side === s), bl = side("blue"), rd = side("red");
@@ -1594,6 +1613,9 @@
                     + '<div><b><span class="side blue">블루</span> ' + scrPct(wOf(bl), bl.length) + '%</b><span>' + scrWL(wOf(bl), bl.length) + " · " + bl.length + "세트</span></div>"
                     + '<div><b><span class="side red">레드</span> ' + scrPct(wOf(rd), rd.length) + '%</b><span>' + scrWL(wOf(rd), rd.length) + " · " + rd.length + "세트</span></div>"
                     + "<div><b>" + days + "</b><span>스크림한 날 · 상대 " + new Set(rows.map((r) => r.opp)).size + "팀</span></div></div>";
+                const fpR = rows.filter((r) => r.sum && r.sum.fp !== null && r.sum.fp !== undefined), fpY = fpR.filter((r) => r.sum.fp), fpN = fpR.filter((r) => !r.sum.fp), g15 = rows.filter((r) => r.sum && r.sum.g15);
+                if (fpR.length) h += '<div class="kpi"><div><b>선픽 ' + scrPct(wOf(fpY), fpY.length) + "%</b><span>" + scrWL(wOf(fpY), fpY.length) + " · " + fpY.length + '세트</span></div><div><b>후픽 ' + scrPct(wOf(fpN), fpN.length) + "%</b><span>" + scrWL(wOf(fpN), fpN.length) + " · " + fpN.length + "세트</span></div></div>";
+                const gLane = g15.length ? '<div class="card"><h4>15분 골드 차이 <span class="mut">' + g15.length + '세트 평균 · 우리 − 상대</span></h4><table><tbody>' + [0, 1, 2, 3, 4].map((i) => "<tr><td>" + SCR_LK[i] + '</td><td class="n">' + scrDG(Math.round(g15.reduce((s, r) => s + r.sum.g15[i], 0) / g15.length)) + "</td></tr>").join("") + '<tr><td><b>팀</b></td><td class="n"><b>' + scrDG(Math.round(g15.reduce((s, r) => s + r.sum.g15.reduce((a, b) => a + b, 0), 0) / g15.length)) + "</b></td></tr></tbody></table></div>" : "";
                 const tbl = (title, list, label, max) => '<div class="card"><h4>' + title + "</h4>" + (list.length ? "<table><thead><tr><th>" + label + '</th><th class="n">세트</th><th class="n">승–패</th><th class="n">승률</th><th style="width:30%"></th></tr></thead><tbody>'
                     + list.slice(0, max || 99).map((g) => "<tr><td>" + g.lab + '</td><td class="n">' + g.n + '</td><td class="n">' + scrWL(g.w, g.n) + '</td><td class="n">' + scrPct(g.w, g.n) + "%</td><td>" + scrBar(g.w, g.n) + "</td></tr>").join("") + "</tbody></table>" : '<div class="mut">없음</div>') + "</div>";
                 const byPatch = scrGroup(rows, (r) => r.patch).sort((a, b) => b.k.localeCompare(a.k, undefined, { numeric: true })).map((g) => Object.assign(g, { lab: esc(g.k) }));
@@ -1604,7 +1626,7 @@
                 const vs = scrGroup(rows, (r) => (r.opp_picks || []).filter(Boolean)).map((g) => Object.assign(g, { lab: '<span class="ch">' + scrImg(g.k) + esc(scrNm(g.k)) + "</span>" }));
                 const cnt = (key) => { const m = {}; rows.forEach((r) => (r[key] || []).forEach((c) => { if (c) m[c] = (m[c] || 0) + 1; })); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 12); };
                 const banCard = (title, list) => '<div class="card"><h4>' + title + "</h4>" + (list.length ? '<div class="row">' + list.map(([c, k]) => '<span class="ch" style="min-width:120px">' + scrImg(c) + esc(scrNm(c)) + ' <span class="mut">' + k + "</span></span>").join("") + "</div>" : '<div class="mut">없음</div>') + "</div>";
-                h += '<div class="grid">' + tbl("우리 챔피언", ours, "챔피언", 20) + tbl("상대별", byOpp, "상대") + tbl("패치별", byPatch, "패치") + tbl("상대가 고른 챔피언", vs, "챔피언", 15)
+                h += '<div class="grid">' + gLane + tbl("우리 챔피언", ours, "챔피언", 20) + tbl("상대별", byOpp, "상대") + tbl("패치별", byPatch, "패치") + tbl("상대가 고른 챔피언", vs, "챔피언", 15)
                     + banCard("상대가 우리에게 건 밴", cnt("opp_bans")) + banCard("우리가 건 밴", cnt("our_bans")) + "</div>";
                 bd.innerHTML = h; scrSumBind(bd);
             }
@@ -1624,15 +1646,15 @@
                 let h = '<div class="row" style="margin-bottom:12px"><input type="search" data-a="q" placeholder="상대 · 챔피언 · 태그 · 메모로 찾기" value="' + esc(SCR.filt.q) + '" style="max-width:360px"><span class="mut">' + rows.length + "세트</span>"
                     + (scrCanWrite() ? '<button class="btn pri" data-a="new" style="margin-left:auto">＋ 기록하기</button>' : "") + "</div>";
                 if (!SCR.rows.length) h += '<div class="empty"><b>아직 기록이 없습니다.</b></div>';
-                else h += '<div class="card" style="padding:4px 6px;overflow-x:auto"><table><thead><tr><th>날짜</th><th>상대</th><th class="n">세트</th><th class="hide-s">패치</th><th>진영</th><th>결과</th><th class="n hide-s">시간</th><th>우리 픽</th><th class="hide-s">상대 픽</th><th class="hide-s">태그</th><th class="n hide-s">📷</th></tr></thead><tbody>'
+                else h += '<div class="card" style="padding:4px 6px;overflow-x:auto"><table><thead><tr><th>날짜</th><th>상대</th><th class="n">세트</th><th class="hide-s">패치</th><th>진영</th><th>결과</th><th class="n hide-s">시간</th><th>우리 픽</th><th class="hide-s">상대 픽</th><th class="hide-s">태그</th><th class="n hide-s">사진</th></tr></thead><tbody>'
                     + rows.map((r) => '<tr class="go" tabindex="0" data-id="' + r.id + '"><td style="white-space:nowrap">' + esc(r.played_on.slice(5).replace("-", "/")) + "</td><td>" + esc(r.opp) + '</td><td class="n">' + (r.set_no || "") + '</td><td class="hide-s">' + esc(r.patch || "") + "</td><td>" + (r.side ? '<span class="side ' + r.side + '">' + (r.side === "blue" ? "블루" : "레드") + "</span>" : "") + "</td>"
-                        + '<td class="' + (r.result === "W" ? "w" : "l") + '">' + (r.result === "W" ? "승" : "패") + '</td><td class="n hide-s">' + (r.dur_min ? r.dur_min + "분" : "") + '</td><td><span class="ics">' + (r.our_picks || []).map((c) => scrImg(c)).join("") + '</span></td><td class="hide-s"><span class="ics">' + (r.opp_picks || []).map((c) => scrImg(c)).join("") + "</span></td>"
-                        + '<td class="hide-s">' + (r.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + '</td><td class="n hide-s mut">' + ((r.shots || []).length || "") + "</td></tr>").join("") + "</tbody></table></div>";
+                        + '<td class="' + (r.result === "W" ? "w" : "l") + '">' + (r.result === "W" ? "승" : "패") + '</td><td class="n hide-s">' + (r.sum && r.sum.dur ? scrMS(r.sum.dur) : r.dur_min ? r.dur_min + "분" : "") + '</td><td><span class="ics">' + (r.our_picks || []).map((c) => scrImg(c)).join("") + '</span></td><td class="hide-s"><span class="ics">' + (r.opp_picks || []).map((c) => scrImg(c)).join("") + "</span></td>"
+                        + '<td class="hide-s">' + (r.rvt ? '<span class="tag rvd">복기</span>' : "") + (r.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + '</td><td class="n hide-s mut">' + ((r.shots || []).length || "") + "</td></tr>").join("") + "</tbody></table></div>";
                 bd.innerHTML = h;
                 const qi = bd.querySelector("[data-a=q]");
                 qi.addEventListener("input", () => { SCR.filt.q = qi.value; const pos = qi.selectionStart; scrList(bd); scrFixImgs(bd); const n = bd.querySelector("[data-a=q]"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
                 const nb = bd.querySelector("[data-a=new]"); if (nb) nb.onclick = () => { SCR.form = null; scrTab("write"); };
-                const go = (tr) => { SCR.view = +tr.dataset.id; scrDetail(bd, SCR.view); scrFixImgs(bd); bd.scrollTop = 0; };
+                const go = (tr) => { SCR.view = +tr.dataset.id; SCR.mapm = null; scrDetail(bd, SCR.view); scrFixImgs(bd); bd.scrollTop = 0; };
                 bd.querySelectorAll("tr.go").forEach((tr) => { tr.addEventListener("click", () => go(tr)); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(tr); }); });
             }
             async function scrShotUrl(path) {
@@ -1641,22 +1663,34 @@
                 const u = URL.createObjectURL(await r.blob()); SCR.urls.push(u); return u;
             }
             function scrBig(src) { const ov = scrR(), b = document.createElement("div"); b.className = "big"; b.innerHTML = '<img alt="스크린샷 크게 보기">'; b.querySelector("img").src = src; b.addEventListener("click", () => b.remove()); ov.querySelector(".pn").appendChild(b); }
-            function scrDetail(bd, id) {
+            async function scrFull(r) {   // 상세 · 고치기에 쓸 자세한 기록
+                if (r.detail === undefined) { const x = await rest("scrim1_games?select=detail&id=eq." + r.id); r.detail = (x && x[0] && x[0].detail) || null; }
+                return r;
+            }
+            async function scrDetail(bd, id) {
                 const r = SCR.rows.find((x) => x.id === id); if (!r) { SCR.view = null; scrList(bd); return; }
+                let g = null, bad = "";
+                bd.innerHTML = '<div class="empty">불러오는 중…</div>';
+                try { await Promise.all([scrFull(r), scrItems()]); if (r.detail && r.detail.src === "grid" && r.detail.z) g = await scrUnz(r.detail.z); }
+                catch (e) { if (r.detail === undefined) { bd.innerHTML = '<div class="empty"><b class="err">자세한 기록을 불러오지 못했습니다.</b>' + esc(e.message || e) + '<br><br><button class="btn" data-a="back">← 목록</button></div>'; bd.querySelector("[data-a=back]").onclick = () => { SCR.view = null; scrList(bd); scrFixImgs(bd); }; return; } bad = "자세한 기록을 펼치지 못했습니다(" + (e.message || e) + ")"; }
+                if (SCR.view !== id || SCR.tab !== "list") return;
+                const sm = (r.detail && r.detail.sum) || {}, C = g ? Object.assign(scrCtx(g, r), { w: bd.clientWidth - 40 }) : null;
                 const team = (title, picks, bans, side) => '<div class="card"><h4>' + title + (side ? ' <span class="side ' + side + '">' + (side === "blue" ? "블루" : "레드") + "</span>" : "") + "</h4>"
                     + '<div class="slots">' + SCR_POS.map((p, i) => '<div class="slot' + (picks[i] ? " on" : "") + '">' + (picks[i] ? scrImg(picks[i]) + esc(scrNm(picks[i])) : "") + '<span class="mut">' + p + "</span></div>").join("") + "</div>"
                     + '<div style="margin-top:10px" class="mut">밴 <span class="ics">' + (bans || []).map((c) => scrImg(c)).join("") + "</span>" + ((bans || []).length ? "" : " 없음") + "</div></div>";
-                const other = r.side === "blue" ? "red" : r.side === "red" ? "blue" : "";
-                let h = '<div class="row" style="margin-bottom:14px"><button class="btn" data-a="back">← 목록</button><b style="font-size:16px;color:#fff">' + esc(r.played_on) + " · " + esc(r.opp) + (r.set_no ? " " + r.set_no + "세트" : "") + "</b>"
-                    + '<span class="' + (r.result === "W" ? "w" : "l") + '" style="font-size:16px">' + (r.result === "W" ? "승" : "패") + "</span>"
-                    + '<span class="mut">' + [r.patch ? "패치 " + esc(r.patch) : "", r.dur_min ? r.dur_min + "분" : ""].filter(Boolean).join(" · ") + "</span>"
-                    + (scrMine(r) ? '<span style="margin-left:auto" class="row"><button class="btn" data-a="edit">수정</button><button class="btn del" data-a="del">삭제</button></span>' : "") + "</div>"
-                    + '<div class="teams">' + team("우리 (HLE)", r.our_picks || [], r.our_bans, r.side) + team(esc(r.opp), r.opp_picks || [], r.opp_bans, other) + "</div>";
-                if ((r.tags || []).length || r.note) h += '<div class="card" style="margin-bottom:14px">' + ((r.tags || []).length ? '<div style="margin-bottom:8px">' + r.tags.map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" : "") + (r.note ? '<div style="white-space:pre-wrap">' + esc(r.note) + "</div>" : "") + "</div>";
-                if ((r.shots || []).length) h += '<div class="card"><h4>스크린샷 ' + r.shots.length + '장</h4><div class="shots">' + r.shots.map((p, i) => '<div class="shot" data-i="' + i + '"><div class="mut" style="padding:40px 0;text-align:center">불러오는 중…</div></div>').join("") + "</div></div>";
-                if (r.detail && (r.detail.teams || []).length) h += '<div class="card" style="margin-top:14px"><h4>점수판 기록' + (r.detail.duration ? ' <span class="mut">' + esc(r.detail.duration) + "</span>" : "") + "</h4>" + scrDetTable(r.detail, r.detail.our_team, r.opp) + "</div>";
+                const other = r.side === "blue" ? "red" : r.side === "red" ? "blue" : "", ser = SCR.rows.filter((x) => x.played_on === r.played_on && x.opp === r.opp).sort((a, b) => (a.set_no || 99) - (b.set_no || 99) || a.id - b.id);
+                const chip = [r.side ? '<span class="side ' + r.side + '">우리 ' + (r.side === "blue" ? "블루" : "레드") + "</span>" : "", sm.fp === true ? "선픽" : sm.fp === false ? "후픽" : "", g ? (g.est ? "약 " : "") + scrMS(g.dur) : r.dur_min ? r.dur_min + "분" : "", r.patch ? "패치 " + esc(r.patch) : "", sm.t ? sm.t + " 시작" : ""].filter(Boolean).map((x) => (x[0] === "<" ? x : '<span class="tag">' + x + "</span>")).join("");
+                let h = '<div class="row" style="margin-bottom:10px"><button class="btn" data-a="back">← 목록</button>' + (scrMine(r) ? '<span style="margin-left:auto" class="row"><button class="btn" data-a="edit">수정</button><button class="btn del" data-a="del">삭제</button></span>' : "") + "</div>"
+                    + '<div class="mut">' + esc(r.played_on) + (r.set_no ? " · " + r.set_no + "세트" : "") + '</div><div class="gh"><b class="vs">한화생명 <small>vs</small> ' + esc(r.opp) + '</b><span class="res ' + (r.result === "W" ? "w" : "l") + '">' + (r.result === "W" ? "승리" : "패배") + "</span>" + (g ? '<span class="mut">킬 ' + C.A.k + " : " + C.B.k + " · 골드 " + scrK(C.A.gold) + " : " + scrK(C.B.gold) + "</span>" : "") + '</div><div class="row" style="gap:6px">' + chip + "</div>";
+                if (ser.length > 1) h += '<div class="row serb"><span class="mut">같은 날 ' + ser.filter((x) => x.result === "W").length + " : " + ser.filter((x) => x.result !== "W").length + "</span>" + ser.map((x, i) => '<button type="button" class="sg ' + (x.result === "W" ? "W" : "L") + '" data-see="' + x.id + '"' + (x.id === r.id ? ' aria-current="true"' : "") + ">" + (x.set_no || i + 1) + "</button>").join("") + "</div>";
+                if (bad) h += '<div class="warn">' + esc(bad) + "</div>";
+                const old = r.detail && !g && (r.detail.teams || []).length, S = g ? SCR_SEC.map(([k, n, f]) => [k, n, f(C)]) : [["pk", "픽 · 밴", '<div class="teams" style="margin:0">' + team("우리 (HLE)", r.our_picks || [], r.our_bans, r.side) + team(esc(r.opp), r.opp_picks || [], r.opp_bans, other) + "</div>"]].concat(old ? [["sb", "점수판 기록", scrDetTable(r.detail, r.detail.our_team, r.opp)]] : []);
+                if ((r.shots || []).length) S.push(["sh", "스크린샷 " + r.shots.length + "장", '<div class="shots">' + r.shots.map((p, i) => '<div class="shot" data-i="' + i + '"><div class="mut" style="padding:40px 0;text-align:center">불러오는 중…</div></div>').join("") + "</div>"]);
+                S.push(["rv", "복기 노트", ((r.tags || []).length || r.note ? '<div style="margin-bottom:12px">' + (r.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + (r.note ? '<div style="white-space:pre-wrap;margin-top:6px">' + esc(r.note) + "</div>" : "") + "</div>" : "") + scrRv(r)]);
+                h += scrNav(S) + S.map((x) => scrSec(...x)).join("");
+                if (g && (g.warn || []).length) h += g.warn.map((w) => '<div class="warn">' + esc(w) + "</div>").join("");
                 h += '<div class="mut" style="margin-top:12px;font-size:12px">기록 ' + esc(idOf(r.entered_by)) + " · " + esc(new Date(r.updated_at).toLocaleString("ko-KR")) + "</div>";
-                bd.innerHTML = h;
+                bd.innerHTML = h; scrImgs(bd); scrSecBind(bd, C, r);
                 bd.querySelector("[data-a=back]").onclick = () => { SCR.view = null; scrList(bd); scrFixImgs(bd); };
                 const eb = bd.querySelector("[data-a=edit]"); if (eb) eb.onclick = () => { SCR.form = scrFormFrom(r); scrTab("write"); };
                 const db = bd.querySelector("[data-a=del]"); if (db) db.onclick = () => scrDelete(r);
@@ -1665,7 +1699,7 @@
                 try { bd.querySelector("[data-a=back]").focus({ preventScroll: true }); } catch (e) {}
             }
             async function scrDelete(r) {
-                if (!confirm(r.played_on + " " + r.opp + (r.set_no ? " " + r.set_no + "세트" : "") + " 기록을 삭제할까요?\n스크린샷도 같이 지워지고 되돌릴 수 없습니다.")) return;
+                if (!confirm(r.played_on + " " + r.opp + (r.set_no ? " " + r.set_no + "세트" : "") + " 기록을 삭제할까요?\n되돌릴 수 없습니다.")) return;
                 try {
                     const del = await rest("scrim1_games?id=eq." + r.id, { method: "DELETE", headers: { Prefer: "return=representation" } });
                     if (!del || !del.length) throw new Error("삭제 권한이 없습니다");
@@ -1682,7 +1716,7 @@
                 const five = (a) => Array.from({ length: 5 }, (_, i) => (a || [])[i] || "");
                 return { id: r ? r.id : null, played_on: r ? r.played_on : scrToday(), opp: r ? r.opp : "", set_no: r ? r.set_no || "" : 1, patch: r ? r.patch || "" : scrPatchGuess(), side: r ? r.side || "" : "", result: r ? r.result : "", dur_min: r ? r.dur_min || "" : "",
                     our_picks: five(r && r.our_picks), opp_picks: five(r && r.opp_picks), our_bans: five(r && r.our_bans), opp_bans: five(r && r.opp_bans),
-                    tags: r ? (r.tags || []).join(", ") : "", note: r ? r.note || "" : "", shots: r ? (r.shots || []).slice() : [], drop: [], add: [], detail: r && r.detail ? JSON.parse(JSON.stringify(r.detail)) : null };
+                    tags: r ? (r.tags || []).join(", ") : "", note: r ? r.note || "" : "", shots: r ? (r.shots || []).slice() : [], detail: r && r.detail ? JSON.parse(JSON.stringify(r.detail)) : null };
             }
             function scrPatchGuess() {
                 const last = (SCR.rows || []).find((r) => r.patch); if (last) return last.patch;
@@ -1695,7 +1729,8 @@
                 const tagsAll = [...new Set((SCR.rows || []).flatMap((r) => r.tags || []))].slice(0, 30);
                 const seg = (k, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button type="button" class="' + v + '" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (F[k] === v) + '">' + t + "</button>").join("") + "</div>";
                 const slots = (k, ban) => '<div class="slots' + (ban ? " ban" : "") + '">' + F[k].map((c, i) => '<button type="button" class="slot' + (c ? " on" : "") + '" data-k="' + k + '" data-i="' + i + '" aria-label="' + (ban ? "밴 " + (i + 1) : SCR_POS[i]) + (c ? " — " + esc(scrNm(c)) : " — 비어 있음") + '">' + (c ? scrImg(c) + esc(scrNm(c)) : "") + '<span class="mut">' + (ban ? "밴 " + (i + 1) : SCR_POS[i]) + "</span></button>").join("") + "</div>";
-                let h = (F.id ? '<div class="row" style="margin-bottom:12px"><b style="color:#f5c7a6">기록 수정 중</b><span class="mut">' + esc(F.played_on) + " · " + esc(F.opp) + "</span></div>" : "")
+                const gridCard = F.id ? "" : '<div class="card" style="margin-bottom:14px"><h4>GRID 파일로 기록</h4><div class="drop" tabindex="0" data-a="drop"><b>events_번호_grid.jsonl.zip</b> 파일을 여기에 끌어 놓으세요 · 여러 경기를 한꺼번에 넣어도 됩니다<div style="margin-top:10px"><button type="button" class="btn pri" data-a="file">파일 고르기</button></div><input type="file" accept=".zip,.jsonl,.json" multiple hidden data-a="fi"></div><div data-a="gridbox"></div></div>';
+                let h = gridCard + (F.id ? "" : '<details class="card gman"' + (SCR.man ? " open" : "") + '><summary>파일이 없는 경기 직접 적기</summary><div style="margin-top:14px">') + (F.id ? '<div class="row" style="margin-bottom:12px"><b style="color:#f5c7a6">기록 수정 중</b><span class="mut">' + esc(F.played_on) + " · " + esc(F.opp) + "</span></div>" : "")
                     + '<div class="fg"><label class="f">날짜<input type="date" data-k="played_on" value="' + esc(F.played_on) + '" required></label>'
                     + '<label class="f">상대<input data-k="opp" list="hle-scrim-opps" value="' + esc(F.opp) + '" maxlength="40" placeholder="팀 이름" required></label>'
                     + '<label class="f">세트<input type="number" data-k="set_no" min="1" max="9" value="' + esc(F.set_no) + '"></label>'
@@ -1706,300 +1741,32 @@
                     + '<div style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#9a968c">결과' + seg("result", [["W", "승"], ["L", "패"]]) + "</div></div>"
                     + '<div class="teams"><div class="card"><h4>우리 픽</h4>' + slots("our_picks") + '<h4 style="margin-top:12px">우리 밴</h4>' + slots("our_bans", 1) + "</div>"
                     + '<div class="card"><h4>상대 픽</h4>' + slots("opp_picks") + '<h4 style="margin-top:12px">상대 밴</h4>' + slots("opp_bans", 1) + "</div></div>"
-                    + '<div class="card" style="margin-bottom:14px"><h4>스크린샷 (경기 결과 화면)</h4><div class="drop" tabindex="0" data-a="drop">여기에 끌어 놓거나 <b>Ctrl+V</b> 로 붙여 넣기 · <button type="button" class="btn" data-a="file" style="padding:4px 10px">파일 고르기</button><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden data-a="fi"></div><div class="shots" data-a="shots"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="read">스크린샷 읽기</button><span class="mut" data-a="readmsg" role="status">경기 결과 「점수판」 · 「통계」 화면을 넣으면 시간 · 픽 · 밴 · KDA · 피해량을 이 화면에서 바로 읽어 칸을 채웁니다. 저장 전에 꼭 확인하세요.</span></div><div data-a="readbox"></div></div>'
                     + '<div class="fg" style="grid-template-columns:1fr"><label class="f">태그 (쉼표로 나눔)<input data-k="tags" value="' + esc(F.tags) + '" placeholder="예: 초반 교전, 바텀 다이브, 시험 조합"></label>'
                     + (tagsAll.length ? '<div class="row" style="gap:4px">' + tagsAll.map((t) => '<button type="button" class="tag" data-tag="' + esc(t) + '">+ ' + esc(t) + "</button>").join("") + "</div>" : "")
                     + '<label class="f">메모<textarea data-k="note" maxlength="4000" placeholder="잘된 점 · 고칠 점 · 상대 특징">' + esc(F.note) + "</textarea></label></div>"
-                    + '<div class="row" style="margin-top:6px"><button type="button" class="btn pri" data-a="save">' + (F.id ? "수정 저장" : "저장") + '</button>' + (F.id ? '<button type="button" class="btn" data-a="cancel">수정 그만두기</button>' : '<button type="button" class="btn" data-a="reset">비우기</button>') + '<span class="mut" data-a="msg"></span></div>';
+                    + '<div class="row" style="margin-top:6px"><button type="button" class="btn pri" data-a="save">' + (F.id ? "수정 저장" : "저장") + '</button>' + (F.id ? '<button type="button" class="btn" data-a="cancel">수정 그만두기</button>' : '<button type="button" class="btn" data-a="reset">비우기</button>') + '<span class="mut" data-a="msg"></span></div>' + (F.id ? "" : "</div></details>");
                 bd.innerHTML = h;
                 bd.querySelectorAll("[data-k]").forEach((el) => { if (el.tagName === "BUTTON") return; el.addEventListener("input", () => { F[el.dataset.k] = el.value; }); });
                 bd.querySelectorAll("[data-seg]").forEach((b) => b.addEventListener("click", () => { F[b.dataset.seg] = F[b.dataset.seg] === b.dataset.v ? "" : b.dataset.v; bd.querySelectorAll('[data-seg="' + b.dataset.seg + '"]').forEach((x) => x.setAttribute("aria-pressed", String(F[x.dataset.seg] === x.dataset.v))); }));
                 bd.querySelectorAll("button.slot").forEach((b) => b.addEventListener("click", () => scrPickOpen(b)));
                 bd.querySelectorAll("[data-tag]").forEach((b) => b.addEventListener("click", () => { const cur = F.tags.split(",").map((s) => s.trim()).filter(Boolean); if (!cur.includes(b.dataset.tag)) cur.push(b.dataset.tag); F.tags = cur.join(", "); bd.querySelector('[data-k="tags"]').value = F.tags; }));
                 const fi = bd.querySelector("[data-a=fi]");
-                bd.querySelector("[data-a=file]").addEventListener("click", (e) => { e.stopPropagation(); fi.click(); });
-                fi.addEventListener("change", () => { scrAddFiles([...fi.files]); fi.value = ""; });
-                const dz = bd.querySelector("[data-a=drop]");
-                dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("on"); });
-                dz.addEventListener("dragleave", () => dz.classList.remove("on"));
-                dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("on"); scrAddFiles([...(e.dataTransfer.files || [])]); });
+                if (fi) {
+                    bd.querySelector("[data-a=file]").addEventListener("click", (e) => { e.stopPropagation(); fi.click(); });
+                    fi.addEventListener("change", () => { const l = [...fi.files]; fi.value = ""; if (l.length) scrGridFiles(l); });
+                    const dz = bd.querySelector("[data-a=drop]");
+                    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("on"); });
+                    dz.addEventListener("dragleave", () => dz.classList.remove("on"));
+                    dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("on"); const l = [...(e.dataTransfer.files || [])]; if (l.length) scrGridFiles(l); });
+                    bd.querySelector("details.gman").addEventListener("toggle", (e) => { SCR.man = e.target.open; });
+                    scrGridDraw();
+                }
                 bd.querySelector("[data-a=save]").addEventListener("click", () => scrSave(bd));
                 const rs = bd.querySelector("[data-a=reset]"); if (rs) rs.addEventListener("click", () => { if (confirm("입력한 내용을 비울까요?")) { SCR.form = null; scrWrite(bd); scrFixImgs(bd); } });
                 const cc = bd.querySelector("[data-a=cancel]"); if (cc) cc.addEventListener("click", () => { const id = F.id; SCR.form = null; SCR.view = id; scrTab("list", true); });
-                scrShots(bd);
-                bd.querySelector("[data-a=read]").addEventListener("click", () => scrRead(bd));
-                scrReadBox(bd);
             }
-            function scrShots(bd) {
-                const F = SCR.form, box = bd.querySelector("[data-a=shots]"); if (!box) return;
-                box.innerHTML = "";
-                F.shots.forEach((p) => { const d = document.createElement("div"); d.className = "shot"; d.innerHTML = '<div class="mut" style="padding:40px 0;text-align:center">…</div><button type="button" class="rm" aria-label="이 스크린샷 빼기">×</button>'; box.appendChild(d);
-                    d.querySelector(".rm").onclick = () => { F.shots = F.shots.filter((x) => x !== p); F.drop.push(p); scrShots(bd); };
-                    scrShotUrl(p).then((u) => { const im = document.createElement("img"); im.src = u; im.alt = "스크린샷"; im.onclick = () => scrBig(u); d.firstChild.replaceWith(im); }, () => {}); });
-                F.add.forEach((a) => { const d = document.createElement("div"); d.className = "shot"; d.innerHTML = '<img alt="새 스크린샷"><button type="button" class="rm" aria-label="이 스크린샷 빼기">×</button>'; d.querySelector("img").src = a.url; d.querySelector("img").onclick = () => scrBig(a.url); box.appendChild(d);
-                    d.querySelector(".rm").onclick = () => { F.add = F.add.filter((x) => x !== a); URL.revokeObjectURL(a.url); scrShots(bd); }; });
-            }
-            async function scrShrink(file) {
-                // 8MB 넘거나 2.5MB 넘는 큰 그림은 가로 2560px 안 webp 로 줄인다(경기 결과 화면 글씨는 그대로 읽힘)
-                if (file.size <= 2.5e6 && /^image\/(png|jpeg|webp)$/.test(file.type)) return file;
-                try {
-                    const bm = await createImageBitmap(file), k = Math.min(1, 2560 / bm.width), c = document.createElement("canvas");
-                    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
-                    const b = await new Promise((res) => c.toBlob(res, "image/webp", 0.88));
-                    return b ? new File([b], "shot.webp", { type: "image/webp" }) : file;
-                } catch (e) { return file; }
-            }
-            async function scrAddFiles(files) {
-                const F = SCR.form; if (!F) return;
-                const imgs = files.filter((f) => /^image\//.test(f.type));
-                for (const f0 of imgs) {
-                    if (F.shots.length + F.add.length >= 8) { scrToast("스크린샷은 한 세트에 8장까지"); break; }
-                    const f = await scrShrink(f0);
-                    if (f.size > 8 * 1048576) { scrToast("그림이 너무 큽니다(8MB)"); continue; }
-                    const url = URL.createObjectURL(f); SCR.urls.push(url); F.add.push({ file: f, url });
-                }
-                const bd = scrR().querySelector(".bd"); scrShots(bd);
-                if (imgs.length && (F.detail || F.statsHold || (!F.our_picks.some(Boolean) && !F.opp_picks.some(Boolean)))) scrRead(bd);   // 12/20: 읽은 기록이 이미 있으면(점수판 → 통계 차례로 넣는 중) 이어서 읽음 · 손으로 픽을 채워 둔 기록은 단추를 눌러야 읽음
-            }
-            function scrPaste(e) {
-                if (SCR.tab !== "write" || !SCR.form) return;
-                const items = [...((e.clipboardData && e.clipboardData.items) || [])].filter((i) => i.kind === "file" && /^image\//.test(i.type));
-                if (!items.length) return;
-                e.preventDefault(); e.stopPropagation();
-                scrAddFiles(items.map((i) => i.getAsFile()).filter(Boolean));
-            }
-            // ── 점수판 스크린샷 읽기(12/18) — 서버 함수 scrim-read 가 읽고, 여기서는 칸만 채운다(저장은 사람이 확인한 뒤)
             const SCR_OBJ = { tower: "포탑", inhibitor: "억제기", baron: "바론", dragon: "드래곤", herald: "전령", grub: "유충", atakhan: "아타칸", other: "기타" };
             const scrB64 = (file) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).replace(/^data:[^,]*,/, "")); fr.onerror = () => rej(fr.error); fr.readAsDataURL(file); });
-            function scrOurGuess(d) {
-                // 지난 기록에서 우리 팀이던 선수 이름과 많이 겹치는 쪽 = 우리 · 없으면 스크린샷 찍은 사람(금색 이름) 팀 · 그것도 없으면 1번
-                const ours = new Set((SCR.rows || []).flatMap((r) => { const x = r.detail; const t = x && (x.teams || []).find((t) => t.no === x.our_team); return t ? t.players.map((p) => String(p.name || "").toLowerCase()) : []; }).filter(Boolean));
-                const hit = (no) => { const t = (d.teams || []).find((t) => t.no === no); return t ? t.players.filter((p) => ours.has(String(p.name || "").toLowerCase())).length : 0; };
-                const a = hit(1), b = hit(2);
-                return a > b ? 1 : b > a ? 2 : (d.owner_team === 1 || d.owner_team === 2) ? d.owner_team : 1;
-            }
-            function scrApplyDet(F) {
-                const d = F.detail; if (!d) return;
-                const ourNo = d.our_team, ours = (d.teams || []).find((t) => t.no === ourNo) || { players: [], bans: [] }, opp = (d.teams || []).find((t) => t.no !== ourNo) || { players: [], bans: [] };
-                const five = (a) => Array.from({ length: 5 }, (_, i) => (a || [])[i] || "");
-                F.side = ourNo === 1 ? "blue" : "red";
-                if (d.header === "win" || d.header === "loss") { const owner = d.owner_team === 1 || d.owner_team === 2 ? d.owner_team : ourNo; const ownerWin = d.header === "win"; F.result = (owner === ourNo) === ownerWin ? "W" : "L"; }
-                const m = /^(\d{1,2}):(\d\d)$/.exec(d.duration || ""); if (m) { const v = Math.round(+m[1] + +m[2] / 60); if (v >= 5 && v <= 90) F.dur_min = v; }
-                if (/^\d{4}-\d\d-\d\d$/.test(d.date || "")) F.played_on = d.date;
-                F.our_picks = five(ours.players.map((p) => p.champion)); F.opp_picks = five(opp.players.map((p) => p.champion));
-                F.our_bans = five(ours.bans); F.opp_bans = five(opp.bans);
-            }
-            // ── 12/20(Cowork): 점수판 · 통계 스크린샷을 화면에서 바로 읽기 — 서버(scrim-read) · 바깥 요청 없이, 사이트의 챔피언 아이콘(/img/cs)과 숫자 글꼴 틀로 읽는다 ──
-            //   SCRL.SR.read(그림, 숫자 틀) → {type:'score'|'stat'|null, …} · SCRL.SR.toDetail(r) → 기록하기가 쓰는 모양(선수 이름은 읽지 않음 · 빈칸)
-            //   읽은 값은 칸에만 채운다 — 저장은 사람이 확인하고 누른다. 그림은 이 화면 밖으로 나가지 않는다.
-            const SCRL = {};
-            (function (root) {
-              'use strict';
-              const PS = 20, GW = 10, GH = 12;
-              function mxArr(img) { const n = img.w * img.h, o = new Uint8Array(n), d = img.d; for (let i = 0, j = 0; i < n; i++, j += 4) { const r = d[j], g = d[j + 1], b = d[j + 2]; o[i] = r > g ? (r > b ? r : b) : (g > b ? g : b); } return o; }
-              // 그림의 네모(x0,y0,size)를 PS×PS 로 줄여 벡터로(상자 평균) — kind 'c' = 원 안쪽 RGB · 's' = 네모 회색(빗금 둘레 뺌)
-              const MASK = { c: [], s: [] };
-              for (let y = 0; y < PS; y++) for (let x = 0; x < PS; x++) { if ((y - PS / 2 + .5) ** 2 + (x - PS / 2 + .5) ** 2 < (PS * 0.40) ** 2) MASK.c.push(y * PS + x); if (Math.abs(y - (PS - 1 - x)) > 3 && x > 0 && y > 0 && x < PS - 1 && y < PS - 1) MASK.s.push(y * PS + x); }
-              function patch(img, x0, y0, size, kind) {
-                const w = img.w, h = img.h, d = img.d, st = size / PS, acc = new Float32Array(PS * PS * 3);
-                for (let j = 0; j < PS; j++) { const ya = Math.max(0, Math.floor(y0 + j * st)), yb = Math.min(h, Math.max(ya + 1, Math.ceil(y0 + (j + 1) * st)));
-                  for (let i = 0; i < PS; i++) { const xa = Math.max(0, Math.floor(x0 + i * st)), xb = Math.min(w, Math.max(xa + 1, Math.ceil(x0 + (i + 1) * st))); let r = 0, g = 0, b = 0, n = 0;
-                    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { const k = (y * w + x) * 4; r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; }
-                    const o = (j * PS + i) * 3; if (n) { acc[o] = r / n; acc[o + 1] = g / n; acc[o + 2] = b / n; } } }
-                const m = MASK[kind]; let v;
-                if (kind === 'c') { v = new Float32Array(m.length * 3); for (let k = 0; k < m.length; k++) { v[k * 3] = acc[m[k] * 3]; v[k * 3 + 1] = acc[m[k] * 3 + 1]; v[k * 3 + 2] = acc[m[k] * 3 + 2]; } }
-                else { v = new Float32Array(m.length); for (let k = 0; k < m.length; k++) v[k] = 0.299 * acc[m[k] * 3] + 0.587 * acc[m[k] * 3 + 1] + 0.114 * acc[m[k] * 3 + 2]; }
-                let s = 0; for (let k = 0; k < v.length; k++) s += v[k]; s /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= s; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v;
-              }
-              let T = null;   // {ids, c:[[v×3 확대]], s:[[v×3]]}
-              function icons(list) { T = { ids: [], c: [], s: [] }; for (const it of list) { T.ids.push(it.id); const W = it.img.w, zc = [], zs = []; for (const z of [0, 0.06, 0.10]) { const c = W * z; zc.push(patch(it.img, c, c, W - 2 * c, 'c')); zs.push(patch(it.img, c, c, W - 2 * c, 's')); } T.c.push(zc); T.s.push(zs); } }
-              function dot(a, b) { let s = 0; for (let k = 0; k < a.length; k++) s += a[k] * b[k]; return s; }
-              function best(v, kind, zooms) { let bi = -1, bs = -2, s2 = -2; const TT = T[kind]; for (let i = 0; i < TT.length; i++) { let m = -2; for (const z of zooms) { const s = dot(v, TT[i][z]); if (s > m) m = s; } if (m > bs) { s2 = bs; bs = m; bi = i; } else if (m > s2) s2 = m; } return { id: T.ids[bi], sc: bs, second: s2 }; }
-              // (cx,cy) 둘레에서 가장 잘 맞는 챔피언 — R = 네모 반쪽 크기 후보들
-              function matchNear(img, cx, cy, Rs, kind, rad, step, zooms) { let B = null; for (const R of Rs) for (let dy = -rad; dy <= rad; dy += step) for (let dx = -rad; dx <= rad; dx += step) { const r = best(patch(img, cx + dx - R, cy + dy - R, 2 * R, kind), kind, zooms || [0, 1, 2]); if (!B || r.sc > B.sc) B = { id: r.id, sc: r.sc, second: r.second, x: cx + dx, y: cy + dy, R }; } return B; }
-
-              // ── 글자(숫자) ──
-              function glyphs(M, w, x0, x1, y0, y1, thr) {   // 세로 줄에 글자 점이 있는 구간 = 글자 하나
-                const out = []; let run = -1; x0 = Math.max(0, x0 | 0); x1 = Math.min(w - 1, x1 | 0); y0 = Math.max(0, y0 | 0); y1 = y1 | 0;
-                for (let x = x0; x <= x1 + 1; x++) { let any = false; if (x <= x1) for (let y = y0; y <= y1; y++) if (M[y * w + x] >= thr) { any = true; break; }
-                  if (any && run < 0) run = x; if (!any && run >= 0) { let ya = y1, yb = y0; for (let xx = run; xx < x; xx++) for (let y = y0; y <= y1; y++) if (M[y * w + xx] >= thr) { if (y < ya) ya = y; if (y > yb) yb = y; } out.push({ x0: run, x1: x - 1, y0: ya, y1: yb }); run = -1; } }
-                return out;
-              }
-              // 글자 나누기: 작은 티 버림 · 구역 가장자리에 걸린 것 버림 · 붙은 굵은 숫자는 폭으로 나눔(세로 합이 가장 옅은 줄에서)
-              function segment(M, w, x0, x1, y0, y1, thr) {
-                let gs = glyphs(M, w, x0, x1, y0, y1, thr).filter((g) => (g.x1 - g.x0 + 1) * (g.y1 - g.y0 + 1) >= 3 && g.x0 > (x0 | 0) && g.x1 < (x1 | 0)); if (!gs.length) return gs;
-                const H = lineOf(gs).H, out = [];
-                for (const g of gs) { const gw = g.x1 - g.x0 + 1, gh = g.y1 - g.y0 + 1; if (gh < 0.75 * H || gw <= 0.95 * H) { out.push(g); continue; }
-                  const k = Math.max(2, Math.round(gw / (0.68 * H))), col = []; for (let x = g.x0; x <= g.x1; x++) { let c = 0; for (let y = g.y0; y <= g.y1; y++) c += M[y * w + x]; col.push(c); }
-                  let a = g.x0; for (let i = 1; i <= k; i++) { let b; if (i === k) b = g.x1; else { const t = Math.round(i * gw / k); let bi = t, bv = 1e12; for (let d = -2; d <= 2; d++) { const q = t + d; if (q > 0 && q < gw - 1 && col[q] < bv) { bv = col[q]; bi = q; } } b = g.x0 + bi - 1; }
-                    let ya = g.y1, yb = g.y0; for (let x = a; x <= b; x++) for (let y = g.y0; y <= g.y1; y++) if (M[y * w + x] >= thr) { if (y < ya) ya = y; if (y > yb) yb = y; } if (yb >= ya) out.push({ x0: a, x1: b, y0: ya, y1: yb }); a = b + 2; } }
-                return out;
-              }
-              function feat(M, w, g) {   // 높이 GH 에 맞추고 가로는 비율대로(가운데) — 밝기 그대로
-                const gw = g.x1 - g.x0 + 1, gh = g.y1 - g.y0 + 1, sc = GH / gh, tw = Math.max(1, Math.min(GW, Math.round(gw * sc))), off = (GW - tw) >> 1, v = new Float32Array(GW * GH);
-                for (let j = 0; j < GH; j++) { const ya = g.y0 + Math.floor(j * gh / GH), yb = Math.max(ya + 1, g.y0 + Math.ceil((j + 1) * gh / GH));
-                  for (let i = 0; i < tw; i++) { const xa = g.x0 + Math.floor(i * gw / tw), xb = Math.max(xa + 1, g.x0 + Math.ceil((i + 1) * gw / tw)); let s = 0, n = 0; for (let y = ya; y < yb && y <= g.y1; y++) for (let x = xa; x < xb && x <= g.x1; x++) { s += M[y * w + x]; n++; } v[j * GW + off + i] = n ? s / n : 0; } }
-                let s = 0; for (let k = 0; k < v.length; k++) s += v[k]; s /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= s; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v;
-              }
-              function lineOf(gs) { let ya = 1e9, yb = -1, H = 0; for (const g of gs) { const h = g.y1 - g.y0 + 1; if (h > H) H = h; } for (const g of gs) if (g.y1 - g.y0 + 1 >= 0.75 * H) { if (g.y0 < ya) ya = g.y0; if (g.y1 > yb) yb = g.y1; } return { ya, yb, H }; }
-              function small(M, w, g, L, thr) {   // 작은 글자는 모양으로: 쉼표 · 쌍점
-                const h = g.y1 - g.y0 + 1;
-                if (h >= 4 && h < 0.9 * L.H && g.x1 - g.x0 + 1 <= 0.45 * L.H) { let gap = 0; for (let y = g.y0; y <= g.y1; y++) { let any = false; for (let x = g.x0; x <= g.x1; x++) if (M[y * w + x] >= thr) { any = true; break; } if (!any) gap++; } if (gap >= 1) return ':'; }
-                if (h < 0.5 * L.H) return g.y1 >= L.yb - 1 ? ',' : (g.y0 > L.ya + 0.25 * L.H ? '.' : "'");
-                return null;
-              }
-              function classify(M, w, g, D) { const v = feat(M, w, g), ar = (g.x1 - g.x0 + 1) / (g.y1 - g.y0 + 1); let bc = '?', bs = -2; for (const e of D) { const s = dot(v, e.v) - 0.6 * Math.abs(ar - e.ar); if (s > bs) { bs = s; bc = e.c; } } return { c: bs >= 0.55 ? bc : '?', sc: bs }; }
-              // 구역 안의 글자를 읽어 낱말들로(틈이 넓으면 다른 낱말) → [{s, x0, x1, cx, min}]
-              function words(M, w, x0, x1, y0, y1, D, thr) {
-                thr = thr || 110; const gs = segment(M, w, x0, x1, y0, y1, thr); if (!gs.length) return [];
-                const L = lineOf(gs), out = []; let cur = null;
-                for (const g of gs) { const sm = small(M, w, g, L, thr); let c, sc = 1; if (sm) c = sm; else { const r = classify(M, w, g, D); c = r.c; sc = r.sc; }
-                  if (cur && g.x0 - cur.x1 - 1 > Math.max(4, 0.8 * L.H)) { out.push(cur); cur = null; }
-                  if (!cur) cur = { s: '', x0: g.x0, x1: g.x1, min: 9, g: [] }; cur.s += c; cur.x1 = g.x1; if (sc < cur.min) cur.min = sc; cur.g.push(g); }
-                if (cur) out.push(cur); for (const t of out) t.cx = (t.x0 + t.x1) / 2; out.L = L; return out;
-              }
-              let TITLE = [];   // [{c:'win'|'loss', v}] — 제목 글자 틀(24×12)
-              function titles(list) { TITLE = list.map((t) => ({ c: t.c, v: Float32Array.from(t.v) })); }
-              function titleVec(M, w, x0, y0, x1, y1) { const TW = 24, TH = 12, v = new Float32Array(TW * TH), bw = x1 - x0 + 1, bh = y1 - y0 + 1; for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const xa = x0 + Math.floor(i * bw / TW), xb = Math.max(xa + 1, x0 + Math.ceil((i + 1) * bw / TW)), ya = y0 + Math.floor(j * bh / TH), yb = Math.max(ya + 1, y0 + Math.ceil((j + 1) * bh / TH)); let sm = 0, n = 0; for (let y = ya; y < yb && y <= y1; y++) for (let x = xa; x < xb && x <= x1; x++) { sm += M[y * w + x] >= 150 ? 1 : 0; n++; } v[j * TW + i] = n ? sm / n : 0; } let m = 0; for (let k = 0; k < v.length; k++) m += v[k]; m /= v.length; let q = 0; for (let k = 0; k < v.length; k++) { v[k] -= m; q += v[k] * v[k]; } q = Math.sqrt(q) + 1e-6; for (let k = 0; k < v.length; k++) v[k] /= q; return v; }
-              const num = (s) => { s = String(s).replace(/[,.']/g, ''); return /^\d+$/.test(s) ? +s : null; };
-
-              // ── 점수판 ──
-              function rowsScore(img) {   // 색이 짙은 점(아이콘 줄)이 많은 가로줄 묶음 = 선수 줄
-                const w = img.w, h = img.h, d = img.d, P = new Int32Array(h);
-                for (let y = 0; y < h; y++) { let c = 0; for (let x = 0, k = y * w * 4; x < w; x++, k += 4) { const r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn >= 55 && mx >= 90) c++; } P[y] = c; }
-                const runs = []; let a = -1; const th = Math.max(40, w * 0.07); for (let y = 0; y <= h; y++) { const on = y < h && P[y] >= th; if (on && a < 0) a = y; if (!on && a >= 0) { if (y - a >= 14 && y - a <= 70) runs.push([a, y - 1]); a = -1; } }
-                return { runs, P };
-              }
-              function readScore(img, D) {
-                const M = mxArr(img), w = img.w, rr = rowsScore(img).runs; if (rr.length < 10) return null;
-                // 같은 간격으로 놓인 5줄 + 5줄 고르기
-                const cs = rr.map((r) => (r[0] + r[1]) / 2); let pick = null;
-                for (let i = 0; i + 4 < cs.length && !pick; i++) { const S = (cs[i + 4] - cs[i]) / 4; if (S < 18) continue; let ok = true; for (let k = 1; k < 5; k++) if (Math.abs(cs[i + k] - cs[i] - k * S) > 0.15 * S) ok = false; if (!ok) continue;
-                  for (let j = i + 5; j + 4 < cs.length; j++) { const S2 = (cs[j + 4] - cs[j]) / 4; if (Math.abs(S2 - S) > 0.08 * S) continue; let ok2 = true; for (let k = 1; k < 5; k++) if (Math.abs(cs[j + k] - cs[j] - k * S2) > 0.15 * S) ok2 = false; if (ok2) { pick = { S: (S + S2) / 2, y: [0, 1, 2, 3, 4].map((k) => cs[i] + k * S).concat([0, 1, 2, 3, 4].map((k) => cs[j] + k * S2)) }; break; } } }
-                if (!pick) return null; const S = pick.S, ys = pick.y, Rs = [0.37 * S, 0.40 * S, 0.43 * S];
-                // 첫 줄에서 초상화 x 찾기(거칠게 → 다듬기)
-                let B = null; for (let x = Math.round(0.4 * S); x < 0.4 * w; x += 2) for (const dy of [-2, 0, 2]) for (const R of [0.40 * S]) { const r = best(patch(img, x - R, ys[0] + dy - R, 2 * R, 'c'), 'c', [1]); if (!B || r.sc > B.sc) B = { x, sc: r.sc }; }
-                if (!B || B.sc < 0.6) return null; const px0 = B.x;
-                const out = { type: 'score', S, px: 0, ys, teams: [{ no: 1, players: [], bans: [] }, { no: 2, players: [], bans: [] }], warn: [] }; let px = px0;
-                for (let i = 0; i < 10; i++) { const m = matchNear(img, px, ys[i], Rs, 'c', 3, 1); if (i === 0) { px = m.x; out.px = px; } ys[i] = m.y;
-                  const yb = [m.y - 0.36 * S, m.y + 0.36 * S];
-                  const lv = words(M, w, px - 1.3 * S, px - 0.58 * S, yb[0], yb[1], D).map((t) => t.s).join('');
-                  const tx = words(M, w, px + 11.2 * S, px + 19.9 * S, yb[0], yb[1], D).map((t) => t.s).join(' ');
-                  const mm = tx.replace(/\s*\/\s*/g, '/').match(/(\d+)\/(\d+)\/(\d+)\s+([\d,]+)\s+([\d,]+)/);
-                  const p = { champion: m.id, sc: +m.sc.toFixed(3), level: num(lv), raw: tx }; if (mm) { p.kills = +mm[1]; p.deaths = +mm[2]; p.assists = +mm[3]; p.cs = num(mm[4]); p.gold = num(mm[5]); } else out.warn.push('줄 ' + (i + 1) + ' 숫자 못 읽음');
-                  { let gd = 0, tt = 0; const d = img.d; for (let y = Math.round(yb[0]); y <= yb[1]; y++) for (let x = Math.round(px + 11.2 * S); x < px + 19.9 * S && x < w; x++) { const k = (y * w + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2]; if (r >= 170 || g >= 170 || b >= 170) { tt++; if (b < 0.55 * r && g > 0.5 * r) gd++; } } p.gold_txt = tt ? +(gd / tt).toFixed(2) : 0; }
-                  if (m.sc < 0.8) out.warn.push('줄 ' + (i + 1) + ' 챔피언 흐림'); out.teams[i < 5 ? 0 : 1].players.push(p); }
-                for (let t = 0; t < 2; t++) { const y1 = ys[t * 5], T0 = out.teams[t];
-                  const hd = words(M, w, px + 0.5 * S, px + 11 * S, y1 - 1.09 * S - 0.34 * S, y1 - 1.09 * S + 0.34 * S, D).map((x) => x.s).join(' ').replace(/\s*\/\s*/g, '/'); T0.rawHead = hd;
-                  const k = hd.match(/(\d+)\/(\d+)\/(\d+)/); if (k) { T0.kills = +k[1]; T0.deaths = +k[2]; T0.assists = +k[3]; } const g = hd.match(/(\d{1,3},\d{3})/); if (g) T0.gold = num(g[1]);
-                  const ob = words(M, w, px + 21 * S, w - 1, y1 + 3.06 * S - 0.3 * S, y1 + 3.06 * S + 0.3 * S, D).map((x) => num(x.s)).filter((x) => x !== null); T0.objectives = ob;
-                  for (const [dx, dy] of [[21.6, 0.09], [23.46, 0.09], [25.26, 0.09], [21.6, 1.06], [23.46, 1.06]]) { const b = matchNear(img, px + dx * S, y1 + dy * S, [0.31 * S, 0.34 * S, 0.37 * S, 0.40 * S], 's', Math.round(0.18 * S), 1); if (b.sc >= 0.75) T0.bans.push(b.id); else T0.bans.push(null); }
-                  // 맞춰 보기: 선수 합 = 팀 합
-                  const sum = (f) => T0.players.reduce((a, p) => a + (p[f] || 0), 0); if (T0.kills != null && sum('kills') !== T0.kills) out.warn.push((t + 1) + '번 팀 킬 합이 다름'); if (T0.gold != null && Math.abs(sum('gold') - T0.gold) > 5) out.warn.push((t + 1) + '번 팀 골드 합이 다름'); }
-                // 머리: 경기 시간 · 날짜
-                const top = Math.round(ys[0] - 1.09 * S - 1.2 * S); let hdTxt = '';
-                for (const [a, b] of linesIn(M, w, top, Math.round(0.07 * w), Math.round(0.72 * w), 80)) hdTxt += ' ' + words(M, w, Math.round(0.07 * w), Math.round(0.72 * w), a, b, D, 80).map((x) => x.s).join(' ');
-                out.rawHeadLine = hdTxt;
-                { const ow = []; out.teams.forEach((T0) => T0.players.forEach((p) => { if (p.gold_txt >= 0.6) ow.push(T0.no); })); out.owner_team = ow.length === 1 ? ow[0] : null; }
-                // 제목(승리 / 패배): 머리의 큰 글자 줄을 틀과 견줌 — 틀이 없는 글자(패배 예시가 아직 없음)는 null
-                out.header = null; { let a = -1, best = null; for (let y = 0; y <= top; y++) { let any = false; if (y < top) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { any = true; break; } if (any && a < 0) a = y; if (!any && a >= 0) { if (y - a >= 0.5 * S && y - a <= 1.1 * S && !best) best = [a, y - 1]; a = -1; } }
-                  if (best && TITLE.length) { let x0 = 1e9, x1 = -1; for (let y = best[0]; y <= best[1]; y++) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
-                    const v = titleVec(M, w, x0, best[0], x1, best[1]); out.titleVec = Array.from(v, (q) => +q.toFixed(3)); let bs = -2, bc = null; for (const t of TITLE) { const sc = dot(v, t.v); if (sc > bs) { bs = sc; bc = t.c; } } out.titleScore = +bs.toFixed(3); if (bs >= 0.8) out.header = bc; }
-                  else if (best) { let x0 = 1e9, x1 = -1; for (let y = best[0]; y <= best[1]; y++) for (let x = Math.round(0.07 * w); x < 0.4 * w; x++) if (M[y * w + x] >= 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; } out.titleVec = Array.from(titleVec(M, w, x0, best[0], x1, best[1]), (q) => +q.toFixed(3)); } }
-                const du = hdTxt.match(/(?:^|\s)(\d{1,2})[:.](\d\d)(?=\s|$)/), da = hdTxt.match(/(20\d\d)\/(\d\d)\/(\d\d)/); if (du) out.duration = du[1] + ':' + du[2]; if (da) out.date = da[1] + '-' + da[2] + '-' + da[3];
-                return out;
-              }
-
-              // ── 통계 ──
-              const STAT_KEYS = ['kda', 'spree', 'multi', 'cc', 'dmg_champ', 'dmg_champ_phys', 'dmg_champ_magic', 'dmg_champ_true', 'dmg_all', 'dmg_all_phys', 'dmg_all_magic', 'dmg_all_true'];
-              function linesIn(M, w, h, x0, x1, thr) { const out = []; let a = -1, emp = 0; for (let y = 0; y <= h; y++) { let any = false; if (y < h) for (let x = x0; x <= x1; x++) if (M[y * w + x] >= thr) { any = true; break; } if (any) { if (a < 0) a = y; emp = 0; } else if (a >= 0) { emp++; if (emp >= 2 || y === h) { const b = y - emp; if (b - a + 1 >= 5 && b - a + 1 <= 22) out.push([a, b]); a = -1; emp = 0; } } } return out; }
-              function readStat(img, D) {
-                const M = mxArr(img), w = img.w, h = img.h, x0 = Math.round(0.22 * w), rows = [];
-                for (const [a, b] of linesIn(M, w, h, x0, w - 1, 90)) { const ws = words(M, w, x0, w - 1, a, b, D, 90); if (ws.length === 10) rows.push({ y: (a + b) / 2, ws }); }
-                if (rows.length < 6) return null;
-                const cx = []; for (let c = 0; c < 10; c++) { const v = rows.map((r) => r.ws[c].cx).sort((p, q) => p - q); cx.push(v[v.length >> 1]); } const sp = (cx[9] - cx[0]) / 9;
-                const out = { type: 'stat', champs: [], rows: {}, warn: [] };
-                // 챔피언 줄: 열 자리마다 색 짙은 점이 몰린 가로 띠(초상화 줄)를 찾고 → 첫 칸에서 자리 · 크기를 맞춘 뒤 나머지는 그 둘레
-                const d = img.d, C = new Int32Array(h), hw = Math.round(0.19 * sp), yTop = Math.round(rows[0].y - 0.2 * sp);
-                for (let y = 0; y < yTop; y++) { let n = 0; for (let c = 0; c < 10; c++) for (let x = Math.round(cx[c]) - hw; x <= Math.round(cx[c]) + hw; x++) { const k = (y * w + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn >= 45 && mx >= 80) n++; } C[y] = n; }
-                let yc = -1, bestSum = 0; const win = Math.round(0.38 * sp); for (let y = 0; y + win < yTop; y++) { let sm = 0; for (let k = 0; k < win; k++) sm += C[y + k]; if (sm > bestSum) { bestSum = sm; yc = y + win / 2; } }
-                const Rs = [0.175 * sp, 0.19 * sp, 0.205 * sp]; const m0 = matchNear(img, Math.round(cx[0]), Math.round(yc), Rs, 'c', 5, 1), B = { y: m0.y };
-                for (let c = 0; c < 10; c++) { const m = matchNear(img, Math.round(cx[c]), B.y, [m0.R], 'c', 3, 1); out.champs.push(m.id); if (m.sc < 0.8) out.warn.push((c + 1) + '번째 칸 챔피언 흐림(' + m.sc.toFixed(2) + ')'); }
-                // 줄 나누기: 숫자 줄 · 선취점 줄(작은 동그라미)
-                const numRows = [], dotOf = (t) => { let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (const g of t.g) { x0 = Math.min(x0, g.x0); x1 = Math.max(x1, g.x1); y0 = Math.min(y0, g.y0); y1 = Math.max(y1, g.y1); } const bw = x1 - x0 + 1, bh = y1 - y0 + 1; if (Math.abs(bw - bh) > 2 || bw < 4 || bw > 0.2 * sp) return null; let same = 0, tot = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { tot++; if ((M[y * w + x] >= 80) === (M[y * w + (x1 - (x - x0))] >= 80)) same++; } const cxx = (x0 + x1) >> 1, cyy = (y0 + y1) >> 1; return same / tot >= 0.88 ? { mid: (M[cyy * w + cxx] + M[cyy * w + cxx + 1] + M[(cyy + 1) * w + cxx] + M[(cyy + 1) * w + cxx + 1]) / 4 } : null; };
-                for (const r of rows) { const ds = r.ws.map(dotOf); if (ds.filter(Boolean).length >= 8) { let k = -1, mv = 0; ds.forEach((q, i) => { if (q && q.mid > mv) { mv = q.mid; k = i; } }); const lo = ds.filter(Boolean).map((q) => q.mid).sort((p, q) => p - q)[4]; if (k >= 0 && mv >= 150 && mv > lo + 60) out.rows.first_blood = k; continue; } numRows.push(r); }
-                const ki = numRows.findIndex((r) => r.ws.filter((t) => /^\d+\/\d+\/\d+$/.test(t.s)).length >= 8); if (ki < 0) { out.warn.push('KDA 줄을 못 찾음 — 통계 화면 맨 위에서 캡처했는지 확인'); return out; }
-                const use = numRows.slice(ki, ki + STAT_KEYS.length); if (use.length < STAT_KEYS.length) out.warn.push('줄이 모자람(' + use.length + '/' + STAT_KEYS.length + ') — 화면이 잘렸는지 확인');
-                use.forEach((r, i) => { const k = STAT_KEYS[i]; out.rows[k] = r.ws.map((t) => k === 'kda' ? (/^\d+\/\d+\/\d+$/.test(t.s) ? t.s : null) : num(t.s)); if (out.rows[k].some((v) => v === null)) out.warn.push(k + ' 줄에 못 읽은 칸'); });
-                for (const g of ['dmg_champ', 'dmg_all']) if (out.rows[g + '_true']) for (let c = 0; c < 10; c++) { const a = out.rows[g][c], s = out.rows[g + '_phys'][c] + out.rows[g + '_magic'][c] + out.rows[g + '_true'][c]; if (a != null && Math.abs(a - s) > 3) out.warn.push(g + ' ' + (c + 1) + '번째 칸: 합이 안 맞음(' + a + ' ≠ ' + s + ')'); }
-                return out;
-              }
-              const OBJ_KINDS = ['tower', 'inhibitor', 'baron', 'dragon', 'herald', 'grub'];
-              function toDetail(r) {   // 점수판 읽은 값 → 기록하기 화면이 쓰는 모양(서버가 돌려주던 것과 같은 칸 · 선수 이름은 읽지 않아 빈칸)
-                if (!r || r.type !== 'score') return null; const nn = (x) => (typeof x === 'number' && x >= 0 ? x : -1);
-                return { is_scoreboard: true, owner_team: r.owner_team || null, header: r.header || null, duration: r.duration || null, date: r.date || null, mode: null, warn: r.warn || [],
-                  teams: r.teams.map((T0) => ({ no: T0.no, kills: nn(T0.kills), deaths: nn(T0.deaths), assists: nn(T0.assists), gold: nn(T0.gold), bans: (T0.bans || []).filter(Boolean),
-                    objectives: (T0.objectives || []).length === OBJ_KINDS.length ? T0.objectives.map((c, i) => ({ kind: OBJ_KINDS[i], count: c })) : [],
-                    players: T0.players.map((p) => ({ name: '', champion: p.champion, level: nn(p.level), kills: nn(p.kills), deaths: nn(p.deaths), assists: nn(p.assists), cs: nn(p.cs), gold: nn(p.gold) })) })) };
-              }
-              function read(img, D) { let r = null; try { r = readScore(img, D); } catch (e) { r = null; } if (r) return r; try { r = readStat(img, D); } catch (e) { r = null; } return r || { type: null }; }
-              root.SR = { icons, titles, toDetail, read, readScore, readStat, _: { mxArr, glyphs, segment, feat, lineOf, words, linesIn, rowsScore, patch, best, matchNear, small, GW, GH, STAT_KEYS } };
-            })(SCRL);
-            const SCRL_DIG = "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", SCRL_CLS = "2/13/2215/95868/6709907415309374673161/5/92586176/70088631754940433870352", SCRL_AR = "556,417,333,667,417,667,667,444,556,417,778,667,778,778,667,333,667,556,778,667,667,667,667,667,444,556,667,667,667,556,667,778,667,556,778,364,615,455,429,583,500,667,727,583,727,615,417,583,692,467,667,750,667,667,750,692,667,417,667,667,692,750,615,750,538,667,583,750,643,714,643,571,692", SCRL_TTL = "paWlpaU2fxKlpaWlpaXuEhISEhLcpTZ/paWlpclPfzalpaWlpaU2f39/f38SpTZ/paW+7ltmZn8S1aWlpaXV7u7uHn8SpTZ/yR5Pf1vu7jZ/ZjbupaWlpaWlBn8SpTZ/yR4e7smlpaXuHh7JpaUGNjY2Zn8SpTZ/NjY2NjY2NjY2NjY2paU2f+7u7u7JpTZ/EjY2Nlt/f382NjY2paU2f6WlpaWlpTZ/pb4GNlt/f382Hr6lpaU2fzY2NjY2NmZ/pQZ/W+7u7u42Zh6lpaUGNjY2NjY2NmZ/pR5/NqWlpaXuTzalpaWlpaWlpaWlpTZ/pdVPfzY2NjZ/Zu6lpaWlpaWlpaWlpTZ/paXJEkl/f38S7qWlpaWlpaWlpaWlpe4S", SCRL_TCLS = "win";
-            function scrLocalUnpack(b64, n) { const bin = atob(b64), per = bin.length / n, out = []; for (let k = 0; k < n; k++) { const v = new Float32Array(per); let q = 0; for (let i = 0; i < per; i++) { let c = bin.charCodeAt(k * per + i); if (c > 127) c -= 256; v[i] = c; q += c * c; } q = Math.sqrt(q) || 1; for (let i = 0; i < per; i++) v[i] /= q; out.push(v); } return out; }
-            function scrLocalInit() {
-                if (SCRL.ready) return SCRL.ready;
-                SCRL.ready = (async () => {
-                    await scrChamps(); if (!SCR.champs.length) throw new Error("챔피언 목록을 불러오지 못했습니다");
-                    const load = (c) => new Promise((res) => { const im = new Image(); im.onload = () => { try { const cv = document.createElement("canvas"); cv.width = 96; cv.height = 96; const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, 96, 96); res({ id: c.id, img: { w: 96, h: 96, d: g.getImageData(0, 0, 96, 96).data } }); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = "/img/cs/" + encodeURIComponent(c.id) + ".webp"; });
-                    const list = (await Promise.all(SCR.champs.map(load))).filter(Boolean);
-                    if (list.length < 150) throw new Error("챔피언 그림을 불러오지 못했습니다(" + list.length + ")");
-                    SCRL.SR.icons(list);
-                    const ar = SCRL_AR.split(","), vs = scrLocalUnpack(SCRL_DIG, SCRL_CLS.length); SCRL.D = vs.map((v, k) => ({ c: SCRL_CLS[k], ar: +ar[k] / 1000, v }));
-                    const tc = SCRL_TCLS.split(","); SCRL.SR.titles(scrLocalUnpack(SCRL_TTL, tc.length).map((v, k) => ({ c: tc[k], v })));
-                })().catch((e) => { SCRL.ready = null; throw e; });
-                return SCRL.ready;
-            }
-            async function scrFileData(file) { const bm = await createImageBitmap(file); const cv = document.createElement("canvas"); cv.width = bm.width; cv.height = bm.height; const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(bm, 0, 0); const d = g.getImageData(0, 0, bm.width, bm.height).data; if (bm.close) bm.close(); return { w: cv.width, h: cv.height, d }; }
-            async function scrLocalRead(file) { await scrLocalInit(); return SCRL.SR.read(await scrFileData(file), SCRL.D); }
-            async function scrRead(bd) {
-                const F = SCR.form; if (!F) return;
-                const msg = bd.querySelector("[data-a=readmsg]"), btn = bd.querySelector("[data-a=read]");
-                const todo = F.add.filter((a) => !a.read);
-                if (!todo.length) { msg.className = "err"; msg.textContent = "먼저 점수판 · 통계 스크린샷을 넣어 주세요(새로 넣은 그림만 읽습니다)."; return; }
-                if (SCR.reading) return; SCR.reading = true;
-                btn.disabled = true; msg.className = "mut"; msg.textContent = "스크린샷 읽는 중… (몇 초)";
-                try {
-                    const got = [], warn = [];
-                    for (const a of todo) {
-                        const r = await scrLocalRead(a.file);
-                        if (SCR.form !== F) return;   // 읽는 사이 다른 기록으로 바뀜
-                        a.read = r.type || "none";
-                        if (r.type === "score") {
-                            const d = SCRL.SR.toDetail(r), st = (F.detail && F.detail.stats) || F.statsHold || null;
-                            F.detail = { v: 1, src: "shot", our_team: 1, owner_team: d.owner_team, header: d.header, duration: d.duration, date: d.date, mode: d.mode, teams: d.teams };
-                            if (st) { F.detail.stats = st; F.statsHold = null; }
-                            F.detail.our_team = scrOurGuess(F.detail);
-                            scrApplyDet(F); got.push("점수판"); warn.push(...d.warn);
-                        } else if (r.type === "stat") {
-                            const st = { champs: r.champs, rows: r.rows };
-                            if (F.detail) F.detail.stats = st; else F.statsHold = st;   // 점수판보다 먼저 넣은 통계는 점수판을 읽을 때 함께 붙임
-                            got.push("통계"); warn.push(...r.warn);
-                        }
-                    }
-                    if (!got.length) throw new Error("경기 결과 「점수판」 · 「통계」 화면이 아닌 것 같습니다");
-                    logEvent("스크림 스크린샷 읽기", got.join(" · ") + (F.detail ? " " + (F.detail.date || "") + " " + (F.detail.duration || "") : ""));
-                    const cur = scrR().querySelector(".bd"); scrWrite(cur); scrFixImgs(cur);
-                    const m2 = cur.querySelector("[data-a=readmsg]");
-                    if (m2) { m2.className = warn.length ? "err" : "ok"; m2.textContent = got.join(" · ") + " 화면을 읽어 채웠습니다 — 우리 팀 · 픽 · 밴 · 결과를 확인하고 상대 이름을 넣은 뒤 저장하세요."
-                        + (F.detail && !F.detail.header ? " (승패는 읽지 못했습니다 — 직접 골라 주세요.)" : "") + (!F.detail && F.statsHold ? " (통계는 점수판을 읽으면 함께 저장됩니다.)" : "") + (warn.length ? " 확인 필요: " + warn.slice(0, 4).join(" · ") : ""); }
-                } catch (e) {
-                    const cur = scrR().querySelector(".bd"), m2 = cur && cur.querySelector("[data-a=readmsg]");
-                    if (m2) { m2.className = "err"; m2.textContent = "읽지 못했습니다: " + (e.message || e) + " — 칸은 직접 채울 수 있습니다."; }
-                } finally {
-                    SCR.reading = false; const b2 = scrR().querySelector("[data-a=read]"); if (b2) b2.disabled = false;
-                }
-            }
             function scrDetTable(d, ourNo, oppName) {
                 const row = (p) => '<tr><td><span class="ics" style="vertical-align:middle;margin-right:6px">' + (p.champion ? scrImg(p.champion) : "") + "</span>" + esc(p.champion ? scrNm(p.champion) : "?") + "</td><td>" + esc(p.name || "") + '</td><td class="n">' + [p.kills, p.deaths, p.assists].map((x) => (x >= 0 ? x : "?")).join(" / ") + '</td><td class="n">' + (p.cs >= 0 ? p.cs : "?") + '</td><td class="n">' + (p.gold >= 0 ? p.gold.toLocaleString("ko-KR") : "?") + "</td></tr>";
                 return (d.teams || []).slice().sort((a, b) => (a.no === ourNo ? -1 : b.no === ourNo ? 1 : 0)).map((t) => {
@@ -2009,18 +1776,425 @@
                         + '<div style="overflow-x:auto"><table><thead><tr><th>챔피언</th><th>선수</th><th class="n">K / D / A</th><th class="n">CS</th><th class="n">골드</th></tr></thead><tbody>' + (t.players || []).map(row).join("") + "</tbody></table></div></div>";
                 }).join("");
             }
-            function scrReadBox(bd) {
-                const F = SCR.form, box = bd.querySelector("[data-a=readbox]"); if (!box) return;
-                const d = F.detail; if (!d) { box.innerHTML = ""; return; }
-                box.innerHTML = '<div class="row" style="margin-top:12px;gap:10px"><span class="mut" style="font-weight:700">읽은 점수판 · 우리 팀</span><div class="seg" role="group" style="min-width:260px">'
-                    + [1, 2].map((no) => '<button type="button" class="' + (no === 1 ? "blue" : "red") + '" data-our="' + no + '" aria-pressed="' + (d.our_team === no) + '">' + no + "번 팀 (" + (no === 1 ? "블루" : "레드") + ")</button>").join("")
-                    + '</div><button type="button" class="btn" data-a="det-off" title="읽은 선수 기록을 저장하지 않음 (칸은 그대로)">읽은 기록 빼기</button></div>' + scrDetTable(d, d.our_team, F.opp)
-                    + (d.stats ? '<div class="mut" style="margin-top:8px">통계 화면도 읽었습니다 — 챔피언에게 가한 피해량 ' + (d.stats.champs || []).map((c, i) => esc(scrNm(c)) + " " + (((d.stats.rows || {}).dmg_champ || [])[i] >= 0 ? ((d.stats.rows || {}).dmg_champ || [])[i].toLocaleString("ko-KR") : "?")).join(" · ") + "</div>" : "");
-                box.querySelectorAll("[data-our]").forEach((b) => b.addEventListener("click", () => { const no = +b.dataset.our; if (d.our_team === no) return; d.our_team = no; scrApplyDet(F); scrWrite(bd); scrFixImgs(bd); }));
-                box.querySelector("[data-a=det-off]").addEventListener("click", () => { F.detail = null; scrReadBox(bd); });
-                scrFixImgs(box);
+            /* ── GRID 파일 읽기(12/28 · Cowork · 사용자 「스크림은 내가 GRID 에서 받은 파일로 기록」) ──
+               events_<번호>_grid.jsonl(.zip) 하나로 한 경기(또는 여러 세트)를 읽는다. 화면 안에서만 · 서버로 원본을 보내지 않음.
+               골드는 거의 모든 사건에 실리지만 CS · 경험치는 용 · 바론을 잡은 때와 끝에만 실린다(시간대별 비교는 골드만). 레벨업 사건은 빠진 것이 있어 쓰지 않는다. 라인 칸(roles)은 비어 있어 정글 몹 · 미니언 수와 초반 위치로 가른다.
+               damageDealt 는 미니언 · 정글까지 더한 전체 피해다(챔피언에게 준 피해가 아님). */
+            const scrNorm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            const SCR_ALIAS = { wukong: "MonkeyKing", nunuwillump: "Nunu", renataglasc: "Renata" };
+            const SCR_OPP = [[/hanwha/i, "HLE"], [/^kt\b/i, "KT"], [/kiwoom|\bdrx\b/i, "DRX"], [/^gen\.?g/i, "젠지"], [/^t1\b/i, "T1"], [/dplus/i, "DK"], [/fearx/i, "BNK"], [/nongshim/i, "농심"], [/dn\s*(soopers|freecs)/i, "DN"], [/brion/i, "브리온"]];
+            const scrOppNm = (n) => { const m = /academy|challengers|youth/i.test(n) ? null : SCR_OPP.find(([re]) => re.test(n)); return m ? m[1] : String(n || "").slice(0, 40); };
+            async function scrUnzip(buf) {   // 파일 하나 또는 여럿이 든 zip → [이름, 바이트] (deflate · 저장)
+                const dv = new DataView(buf), u8 = new Uint8Array(buf); let e = buf.byteLength - 22;
+                while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+                if (e < 0) throw new Error("압축 파일을 열 수 없습니다");
+                const n = dv.getUint16(e + 10, true), out = []; let p = dv.getUint32(e + 16, true);
+                for (let i = 0; i < n; i++) {
+                    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("압축 파일이 깨졌습니다");
+                    const how = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), us = dv.getUint32(p + 24, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+                    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+                    if (us > 200e6) throw new Error("파일이 너무 큽니다");
+                    const s = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.subarray(s, s + cs);
+                    if (how === 0) out.push([name, raw]);
+                    else if (how === 8) out.push([name, new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())]);
+                }
+                return out;
             }
-            // 한글을 낱자로 풀기(겹모음 · 겹받침도 풀어서 「고」→「과」, 「탈」→「타리」처럼 치는 도중에도 맞게)
+            /* 글(jsonl) → { games: [...] } · champ(영문 이름) → 챔피언 id · item(영문 이름) → 아이템 번호 또는 이름 */
+            function scrGridParse(text, champ, item) {
+                const T = (s) => Date.parse(s) / 1000, ev = [];
+                text.split("\n").forEach((l) => { l = l.trim(); if (!l) return; let m; try { m = JSON.parse(l); } catch (e) { throw new Error("GRID 사건 파일(events_…_grid)이 아닙니다"); } (m.events || []).forEach((x) => ev.push({ t: T(m.occurredAt), sid: m.seriesId, type: x.type, a: x.actor || {}, g: x.target || {}, st: x.seriesState, d: x.seriesStateDelta })); });
+                if (!ev.length || !ev.some((x) => x.st)) throw new Error("GRID 사건 파일(events_…_grid)이 아닙니다");
+                const by = new Map();
+                ev.forEach((x) => { const gs = x.st && x.st.games; if (!gs || !gs.length) return; const g = gs[gs.length - 1]; if (!by.has(g.id)) by.set(g.id, []); by.get(g.id).push(Object.assign(x, { G: g })); });
+                return [...by.values()].map((L) => scrGridGame(L, champ, item)).filter(Boolean);
+            }
+            function scrGridGame(L, champ, item) {
+                const isFull = (g) => g.teams && g.teams.length === 2 && g.teams.every((t) => (t.players || []).length === 5 && t.players.every((p) => p.unitKills && p.character));
+                const full = L.filter((x) => isFull(x.G)); if (!full.length) return null;
+                const last = full[full.length - 1], G = last.G, warn = [];
+                const start = (L.find((x) => x.type === "series-started-game") || {}).t || Date.parse(G.startedAt) / 1000;
+                const endE = L.find((x) => x.type === "team-won-game") || L.find((x) => x.type === "series-ended-game"), end = endE ? endE.t : last.t;
+                const won = G.teams.find((t) => t.won), sid = (L[0].st && L[0].st.id) || L[0].sid;
+                L = L.filter((x) => x.t <= end + 1);   // 끝난 뒤 시각으로 적힌 사건(효과가 사라질 예정 시각)은 뺀다
+                /* 시계: 벽시계 → 경기 시각. 일시정지를 빼고, 재개가 안 적힌 일시정지는 첫 용 · 유충이 나온 시각(정해진 때)으로 길이를 되짚는다 */
+                const ps = []; let op = null;
+                L.forEach((x) => { if (x.t < start) return; if (x.type === "series-paused-game" && op === null) op = x.t; else if (x.type === "series-resumed-game" && op !== null) { ps.push([op, x.t]); op = null; } });
+                let est = false;
+                if (op !== null && end - op > 3) {
+                    const closed = ps.reduce((s, [a, b]) => s + b - a, 0), init = {}, clk = {}, an = [];
+                    L.forEach((x) => { const c = x.g.stateDelta || {}; if (x.type === "game-set-npcRespawnClock" && x.t <= start + 1 && c.currentSeconds > 0) init[x.g.id] = c.currentSeconds; });
+                    full.forEach((x) => (x.G.nonPlayerCharacters || []).forEach((n) => { if (n.respawnClock && !(n.id in clk)) clk[n.id] = n.respawnClock.id; }));
+                    const seen = {}; L.forEach((x) => { if (!/^game-respawned-ATierNPC$/.test(x.type) || x.t < op) return; const c = clk[x.g.id]; if (!c || !init[c] || seen[c] || !/Drake|voidGrub/i.test(x.g.id)) return; seen[c] = 1; an.push(x.t - start - init[c] - closed); });
+                    an.sort((a, b) => a - b); const u = an.length ? an[an.length >> 1] : null;
+                    if (u !== null && u >= 0 && u < end - op) { ps.push([op, op + u]); est = true; warn.push("일시정지 하나의 재개 시각이 파일에 없어, 경기 시간은 첫 용 · 유충이 나온 때로 되짚은 값입니다(몇 초 차이 날 수 있음)"); }
+                    else { est = true; warn.push("일시정지 하나의 재개 시각이 파일에 없어, 경기 시간에 멈춘 시간이 섞였을 수 있습니다"); }
+                }
+                const gt = (t) => { let s = t - start; ps.forEach(([a, b]) => { if (t > a) s -= Math.min(t, b) - a; }); return Math.max(0, s); };
+                const dur = Math.round(gt(end));
+                /* 라인 */
+                const uk = (p, n) => { const u = (p.unitKills || []).find((x) => x.unitName === n); return u ? u.count : 0; }, cs = (p) => uk(p, "minion") + uk(p, "neutralMinion");
+                const pos = {}; L.forEach((x) => { const g = gt(x.t); if (g < 100 || g > 540) return; (x.G.teams || []).forEach((t) => (t.players || []).forEach((p) => { if (p.position && p.alive !== false) { const q = pos[p.id] = pos[p.id] || [0, 0]; q[0] += p.position.y - p.position.x; q[1]++; } })); });
+                const lane = {};
+                G.teams.forEach((t) => {
+                    const P = t.players.slice(), jg = P.slice().sort((a, b) => uk(b, "neutralMinion") - uk(a, "neutralMinion"))[0], R = P.filter((p) => p !== jg), sp = R.slice().sort((a, b) => uk(a, "minion") - uk(b, "minion"))[0], M = R.filter((p) => p !== sp);
+                    const v = (p) => (pos[p.id] && pos[p.id][1] ? pos[p.id][0] / pos[p.id][1] : 0); M.sort((a, b) => v(b) - v(a));
+                    lane[jg.id] = 1; lane[sp.id] = 4; M.forEach((p, i) => { lane[p.id] = [0, 2, 3][i]; });
+                    const it = (p) => ((p.inventory || {}).items || []).map((x) => x.name).join("|");   // 라인 임무 보상으로 한 번 더 본다
+                    P.forEach((p) => { const m = /(Top|Mid|Bot(?:tom)?) Lane Quest Reward|(Jungle) Quest Reward/.exec(it(p)); if (!m) return; const w = m[2] ? 1 : { T: 0, M: 2, B: 3 }[m[1][0]]; if (w !== lane[p.id]) warn.push(p.name + " 선수의 라인이 확실하지 않습니다 — 저장한 뒤 확인하세요"); });
+                });
+                const cid = (n) => { const id = champ(n); if (!id) warn.push("모르는 챔피언 이름: " + n); return id || ""; };
+                const sideOf = {}; G.teams.forEach((t) => { sideOf[t.id] = t.side; });
+                const teams = {}, players = [], idx = {};
+                ["blue", "red"].forEach((s) => {
+                    const t = G.teams.find((x) => x.side === s); if (!t) return;
+                    const ob = {}; (t.objectives || []).forEach((o) => { ob[o.type] = o.completionCount; });
+                    teams[s] = { name: t.name, k: t.kills, d: t.deaths, a: t.killAssistsGiven, gold: t.totalMoneyEarned, dmg: t.damageDealt, tower: ob.destroyTower || 0, inh: ob.destroyFortifier || 0, dragon: ob.slayDragon || 0, grub: ob.slayVoidGrub || 0, herald: ob.slayRiftHerald || 0, baron: ob.slayBaron || 0,
+                        plate: (t.objectives || []).reduce((n, o) => n + (/^destroyTurretPlate/.test(o.type) ? o.completionCount : 0), 0), scut: (ob.slayRiftScuttlerTop || 0) + (ob.slayRiftScuttlerBot || 0), wd: uk(t, "ward"), cs: cs(t), xp: t.experiencePoints || 0, tk: t.damageTaken || 0, vs: Math.round(t.visionScore || 0), nw: t.netWorth || 0,
+                        pp: (t.baronPowerPlays || []).map((b) => b.value), first: (t.firstKill ? ["kill"] : []).concat((t.objectives || []).filter((o) => o.completedFirst).map((o) => o.type)) };
+                    t.players.slice().sort((a, b) => lane[a.id] - lane[b.id]).forEach((p) => {
+                        idx[p.id] = players.length;
+                        players.push({ s: s === "blue" ? "b" : "r", l: lane[p.id], n: p.name, c: cid(p.character.name), k: p.kills, d: p.deaths, a: p.killAssistsGiven, cs: cs(p), g: p.totalMoneyEarned, dmg: p.damageDealt, tk: p.damageTaken, vs: Math.round(p.visionScore || 0), xp: p.experiencePoints, mn: uk(p, "minion"), jg: uk(p, "neutralMinion"), wd: uk(p, "ward"), nw: p.netWorth || 0, sd: p.structuresDestroyed || 0, fk: p.firstKill ? 1 : 0, mk: (p.multikills || []).map((m) => [m.numberOfKills, m.count]), ob: (p.objectives || []).map((o) => [o.type, o.completionCount]),
+                            q: ((p.inventory || {}).items || []).filter((i) => /Quest Reward/.test(i.name)).map((i) => i.name)[0] || "",
+                            it: ((p.inventory || {}).items || []).filter((i) => !/Quest Reward/.test(i.name)).map((i) => item(i.name)) });
+                    });
+                });
+                /* 밴픽 순서 */
+                const order = (G.draftActions || []).slice().sort((a, b) => a.sequenceNumber - b.sequenceNumber).map((d) => [d.type === "ban" ? "b" : "p", sideOf[d.drafter.id] === "blue" ? "b" : "r", cid(d.draftable.name)]);
+                ["b", "r"].forEach((s) => { const n = order.filter((o) => o[0] === "b" && o[1] === s).length; if (n && n < 5) warn.push((s === "b" ? "블루" : "레드") + " 팀 밴이 " + n + "개만 적혀 있습니다(건너뛴 밴이거나 파일에 빠짐)"); });
+                const dp = order.filter((o) => o[0] === "p").map((o) => o[1] + o[2]).sort().join(), pp = players.map((p) => p.s + p.c).sort().join();
+                if (order.length && dp !== pp) warn.push("밴픽 기록의 픽과 실제 경기 챔피언이 다릅니다 — 다시 만든 방일 수 있습니다");
+                /* 시간대별: 골드는 앞뒤 사건 사이를 곧은 선으로 잇는다 */
+                const ser = (list, get) => list.map((x) => { const r = Array(10).fill(null); (x.G.teams || []).forEach((t) => (t.players || []).forEach((p) => { const v = get(p); if (p.id in idx && v !== undefined && v !== null) r[idx[p.id]] = v; })); return [gt(x.t), r]; }).filter(([t, r]) => r.every((v) => v !== null));
+                const on = L.filter((x) => x.t >= start), gS = ser(on, (p) => p.totalMoneyEarned);
+                const at = (S, s, gap) => { let i = 0; while (i < S.length && S[i][0] < s) i++; if (i >= S.length || !i) return null; const [t0, a] = S[i - 1], [t1, b] = S[i]; if (t1 - t0 > gap) return null; const f = t1 > t0 ? (s - t0) / (t1 - t0) : 0; return a.map((v, k) => Math.round(v + (b[k] - v) * f)); };
+                const gold = []; for (let m = 0; m * 60 <= dur; m++) { const r = m ? at(gS, m * 60, 90) : (gS[0] || [0, null])[1]; gold.push(r ? [r.slice(0, 5).reduce((a, b) => a + b, 0), r.slice(5).reduce((a, b) => a + b, 0)] : null); }
+                const marks = {}; [10, 15, 20].forEach((m) => { if (m * 60 >= dur) return; const g = at(gS, m * 60, 90); if (g) marks[m] = { g }; });
+                /* 오브젝트 · 킬 */
+                const obj = [], kills = [], DK = { Ocean: "바다", Chemtech: "화학공학", Hextech: "마법공학", Infernal: "화염", Mountain: "대지", Cloud: "바람", Elder: "장로" };
+                on.forEach((x) => {
+                    const t = Math.round(gt(x.t)), w = x.a.id in idx ? idx[x.a.id] : -1, s = w >= 0 ? players[w].s : sideOf[x.a.id] === "blue" ? "b" : sideOf[x.a.id] === "red" ? "r" : ""; let m;
+                    if ((m = /-completed-slay(\w+?)Dra(?:ke|gon)$/.exec(x.type)) && m[1]) obj.push([t, s, "dragon", w, DK[m[1]] || m[1]]);
+                    else if ((m = /-completed-slay(VoidGrub|RiftHerald|Baron|Atakhan)$/.exec(x.type))) obj.push([t, s, { VoidGrub: "grub", RiftHerald: "herald", Baron: "baron", Atakhan: "atakhan" }[m[1]], w, ""]);
+                    else if (x.type === "player-destroyed-tower" || x.type === "team-destroyed-tower") { const q = /turret-(top|mid|bot|base)-(\d)/.exec(x.g.id || "") || []; obj.push([t, s, "tower", w, q[1] === "base" ? "쌍둥이" : q[1] ? { top: "탑", mid: "미드", bot: "바텀" }[q[1]] + " " + q[2] + "차" : ""]); }
+                    else if (x.type === "player-destroyed-fortifier" || x.type === "team-destroyed-fortifier") { const q = /inhibitor-(top|mid|bot)/.exec(x.g.id || ""); obj.push([t, s, "inhibitor", w, q ? { top: "탑", mid: "미드", bot: "바텀" }[q[1]] : ""]); }
+                    else if (x.type === "player-killed-player" && x.g.id in idx) {
+                        const as = []; ((x.d && x.d.games) || []).forEach((g) => (g.teams || []).forEach((tm) => (tm.players || []).forEach((p) => { if (p.id === x.a.id) (p.killAssistsReceivedFromPlayer || []).forEach((r) => { if (r.playerId in idx) as.push(idx[r.playerId]); }); })));
+                        const xy = (p) => { const q = ((p.state || {}).game || {}).position; return q ? [Math.round(q.x / 50), Math.round(q.y / 50)] : [null, null]; };
+                        kills.push([t, s, w, idx[x.g.id], as, ...xy(x.g), ...xy(x.a), (((x.g.stateDelta || {}).game || {}).respawnClock || {}).currentSeconds || 0]);
+                    }
+                });
+                /* 그 밖에 파일에 적힌 것 모두: 아이템 사고팔기 · 레벨업 · 궁극기 · 포탑 방패 · 바위게 · 연속 처치 · 몬스터 나온 때 · 효과 · 일시정지 · 중간 기록 · 분마다 선수별 골드와 위치 */
+                const nm = {}, log = { it: [], lv: [], ab: [], pl: [], sc: [], mk: [], sp: [], ef: [], rs: [] }, IK = { purchased: "+", sold: "-", "!purchased": "u", lost: "l", acquired: "g", pickedUp: "g" };
+                L.forEach((x) => { const gs = x.g.state || {}; if (x.g.type === "item" && gs.name) nm[x.g.id] = gs.name; }); full.forEach((x) => x.G.teams.forEach((tm) => tm.players.forEach((p) => ((p.inventory || {}).items || []).forEach((i) => { if (i.name) nm[i.id] = i.name; }))));
+                L.forEach((x) => {
+                    const t = Math.round(gt(x.t)), w = x.a.id in idx ? idx[x.a.id] : -1, gs = x.g.state || {}; let m;
+                    if ((m = /^player-(!?\w+)-item$/.exec(x.type)) && IK[m[1]]) { if (gs.name) nm[x.g.id] = gs.name; if (w >= 0) log.it.push([t, w, IK[m[1]], nm[x.g.id] ? item(nm[x.g.id]) : ""]); }
+                    else if (x.type === "player-completed-increaseLevel") { if (w >= 0) log.lv.push([t, w]); }
+                    else if (x.type === "player-used-ability") { if (w >= 0) log.ab.push([t, w, String(x.g.id || "").slice(-1).toUpperCase()]); }
+                    else if ((m = /^player-completed-destroyTurretPlate(Top|Mid|Bot)(\d)$/.exec(x.type))) log.pl.push([t, w >= 0 ? players[w].s : "", w, { Top: "탑", Mid: "미드", Bot: "바텀" }[m[1]] + " " + m[2] + "차"]);
+                    else if ((m = /^player-completed-slayRiftScuttler(Top|Bot)$/.exec(x.type))) log.sc.push([t, w >= 0 ? players[w].s : "", w, m[1] === "Top" ? "위" : "아래"]);
+                    else if (x.type === "player-multikilled-player") { const k = ((((x.a.stateDelta || {}).game || {}).multikills || [])[0] || {}).numberOfKills; if (w >= 0) log.mk.push([t, w, k || 2]); }
+                    else if ((m = /^game-respawned-[ABS]TierNPC$/.exec(x.type))) log.sp.push([t, x.g.id]);
+                    else if (x.type === "game-respawned-tower" || x.type === "game-respawned-fortifier") log.rs.push([t, x.g.id]);
+                    else if (x.type === "player-acquired-statusEffect") { if (w >= 0) log.ef.push([t, w, gs.name || "", ((gs.clock || {}).currentSeconds) || 0]); }
+                });
+                const pz = ps.map(([a, b]) => [Math.round(gt(a)), Math.round(b - a)]);
+                const pg = [], pos1 = []; let li = 0; const lp = Array(10).fill(null), pl = L.filter((x) => x.t >= start).map((x) => [gt(x.t), x.G]);
+                for (let m = 0; m * 60 <= dur; m++) {
+                    const g = m ? at(gS, m * 60, 90) : (gS[0] || [0, null])[1]; pg.push(g ? g.slice() : null);
+                    for (; li < pl.length && pl[li][0] <= m * 60; li++) (pl[li][1].teams || []).forEach((tm) => (tm.players || []).forEach((p) => { if (p.id in idx && p.position) lp[idx[p.id]] = [Math.round(p.position.x / 50), Math.round(p.position.y / 50)]; }));
+                    pos1.push(lp.map((v) => (v ? v.slice() : null)));
+                }
+                const snap = []; full.forEach((x) => { if (x.t < start || x.t > end + 1) return; const t = Math.round(gt(x.t)), r = Array(10); x.G.teams.forEach((tm) => tm.players.forEach((p) => { r[idx[p.id]] = [p.totalMoneyEarned, cs(p), p.experiencePoints || 0, p.kills, p.deaths, p.killAssistsGiven, p.damageDealt, p.damageTaken, Math.round(p.visionScore || 0)]; })); if (r.filter(Boolean).length < 10) return; const o = snap[snap.length - 1]; if (o && t - o[0] < 20) o[1] = r; else snap.push([t, r]); });
+                return { id: sid + "-" + (G.sequenceNumber || 1), start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pos: pos1, snap, warn: [...new Set(warn)] };
+            }
+            /* ── GRID 기록 화면 ── */
+            const SCR_LK = ["탑", "정글", "미드", "원딜", "서폿"], SCR_OK = { tower: "포탑", inhibitor: "억제기", dragon: "용", grub: "유충", herald: "전령", baron: "바론", atakhan: "아타칸" };
+            const scrMS = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"), scrNum = (n) => (n || 0).toLocaleString("ko-KR"), scrSg = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString("ko-KR");
+            const scrDG = (d) => '<span class="' + (d > 0 ? "w" : d < 0 ? "l" : "mut") + '">' + scrSg(d) + "</span>";
+            async function scrItems() {   // 아이템 영문 이름 → 번호 · 한글 이름(ddragon)
+                if (SCR.items) return SCR.items;
+                const by = {}, ko = {};
+                try {
+                    const u = (l) => "https://ddragon.leagueoflegends.com/cdn/" + SCR.ddv + "/data/" + l + "/item.json", [en, kr] = await Promise.all(["en_US", "ko_KR"].map(async (l) => (await (await fetch(u(l))).json()).data));
+                    Object.keys(en).map(Number).sort((a, b) => a - b).forEach((id) => { const x = en[id], n = scrNorm(x.name); ko[id] = (kr[id] || x).name; if (n && !(n in by) && (!x.maps || x.maps["11"])) by[n] = id; });
+                } catch (e) {}
+                return (SCR.items = { by, ko });
+            }
+            const SCR_IT0 = { "Eye of the Herald": "전령의 눈" };
+            const scrItImg = (v) => typeof v === "number" ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/item/" + v + '.png" data-it="1" alt="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" title="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" loading="lazy">' : '<span class="itx" title="' + esc(SCR_IT0[v] || v) + '">' + esc(SCR_IT0[v] || v) + "</span>";
+            /* 읽은 경기 → 표 한 줄 */
+            function scrGridOur(g) {
+                const h = ["blue", "red"].filter((s) => g.teams[s] && /hanwha/i.test(g.teams[s].name));
+                return h.length === 1 ? h[0] : h.length === 2 ? (["blue", "red"].find((s) => !/academy|challengers|youth/i.test(g.teams[s].name)) || "blue") : "";
+            }
+            function scrGridRow(g, our) {
+                const opp = our === "blue" ? "red" : "blue", o = our[0], pk = (s) => g.players.filter((p) => p.s === s[0]).map((p) => p.c), bn = (s) => g.order.filter((x) => x[0] === "b" && x[1] === s[0]).map((x) => x[2]).filter(Boolean);
+                const d = new Date(Date.parse(g.start) + 324e5).toISOString(), v = /^(\d+)\.(\d+)/.exec(g.ver || ""), off = o === "b" ? 0 : 5, lead = (m) => g.at[m] ? [0, 1, 2, 3, 4].map((i) => g.at[m].g[off + i] - g.at[m].g[5 - off + i]) : null;
+                const detail = { v: 3, src: "grid", grid: { id: g.id, start: g.start, ver: g.ver }, our,
+                    sum: { fp: g.fp ? g.fp === o : null, g10: lead(10), g15: lead(15), g20: lead(20), t: d.slice(11, 16), dur: g.dur, est: g.est ? 1 : 0 } };
+                return { played_on: d.slice(0, 10), opp: scrOppNm(g.teams[opp].name), set_no: null, patch: v ? (+v[1] < 20 ? +v[1] + 10 : +v[1]) + "." + (+v[2]) : null, side: our, result: g.win === our ? "W" : "L", dur_min: Math.max(5, Math.min(90, Math.round(g.dur / 60))),
+                    our_picks: pk(our), opp_picks: pk(opp), our_bans: bn(our), opp_bans: bn(opp), tags: [], note: null, shots: [], detail };
+            }
+            async function scrGridFiles(files) {
+                const G = SCR.grid || (SCR.grid = { list: [], errs: [] }); G.busy = true; G.errs = []; scrGridDraw();
+                await scrChamps(); const it = await scrItems(), ids = {}; SCR.champs.forEach((c) => { ids[scrNorm(c.id)] = c.id; });
+                const champ = (n) => { const k = scrNorm(n); return SCR_ALIAS[k] || ids[k] || (SCR.champs.length ? "" : String(n).replace(/[^A-Za-z]/g, "")); }, item = (n) => it.by[scrNorm(n)] || String(n).slice(0, 40);
+                for (const f of files) {
+                    try {
+                        const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, Math.min(4, buf.byteLength)), zip = h[0] === 0x50 && h[1] === 0x4b;
+                        const parts = zip ? (await scrUnzip(buf)).filter(([n]) => /\.jsonl?$/i.test(n)) : [[f.name, new Uint8Array(buf)]];
+                        if (!parts.length) throw new Error("안에 읽을 파일(jsonl)이 없습니다");
+                        for (const [, b] of parts) {
+                            const gs = scrGridParse(new TextDecoder().decode(b), champ, item);
+                            if (!gs.length) throw new Error("경기 기록이 들어 있지 않습니다(시작하지 않은 방)");
+                            gs.forEach((g) => { const our = scrGridOur(g); G.list = G.list.filter((x) => x.g.id !== g.id); G.list.push({ g, our, on: g.done, file: f.name }); });
+                        }
+                    } catch (e) { G.errs.push([f.name, e.message || String(e)]); }
+                }
+                G.list.sort((a, b) => a.g.start.localeCompare(b.g.start)); G.busy = false; scrGridDraw();
+            }
+            const scrGridSaved = (id) => (SCR.rows || []).find((r) => r.gid === id);
+            function scrGridDraw() {
+                const R = scrR(), box = R && R.querySelector("[data-a=gridbox]"); if (!box) return;
+                const G = SCR.grid || { list: [], errs: [] };
+                let h = G.busy ? '<div class="mut" role="status" style="margin-top:12px">읽는 중…</div>' : "";
+                G.errs.forEach(([n, m]) => { h += '<div class="err" style="margin-top:10px">' + esc(n) + " — " + esc(m) + "</div>"; });
+                G.list.forEach((x, i) => {
+                    const g = x.g, bl = g.teams.blue, rd = g.teams.red, dup = scrGridSaved(g.id);
+                    const row = x.our ? scrGridRow(g, x.our) : null;
+                    h += '<div class="card gcard"><div class="row"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" data-on="' + i + '"' + (x.on && g.done && x.our ? " checked" : "") + (g.done && x.our ? "" : " disabled") + '><b style="font-size:15px;color:#fff">' + (row ? esc(row.played_on.slice(5).replace("-", "/")) + " " + row.detail.sum.t + " · " + esc(row.opp) : esc(bl.name) + " : " + esc(rd.name)) + "</b></label>"
+                        + (row && g.done ? '<span class="' + (row.result === "W" ? "w" : "l") + '">' + (row.result === "W" ? "승" : "패") + '</span><span class="side ' + x.our + '">' + (x.our === "blue" ? "블루" : "레드") + '</span><span class="mut">' + (g.est ? "약 " : "") + scrMS(g.dur) + " · 패치 " + esc(row.patch || "?") + " · 킬 " + g.teams[x.our].k + " : " + g.teams[x.our === "blue" ? "red" : "blue"].k + "</span>" : '<span class="err">' + (g.done ? "우리 팀을 고르세요" : "끝나지 않은 경기라 저장하지 않습니다") + "</span>")
+                        + '<button type="button" class="btn" data-rm="' + i + '" style="margin-left:auto;padding:4px 10px" aria-label="목록에서 빼기">빼기</button></div>';
+                    if (!x.our && g.done) h += '<div class="seg" style="max-width:420px;margin-top:10px">' + ["blue", "red"].map((s) => '<button type="button" class="' + s + '" data-our="' + i + '" data-v="' + s + '">' + esc(g.teams[s].name) + "</button>").join("") + "</div>";
+                    if (row) h += '<div class="gpk"><span class="mut">우리</span><span class="ics">' + row.our_picks.map((c) => scrImg(c)).join("") + '</span><span class="mut">상대</span><span class="ics">' + row.opp_picks.map((c) => scrImg(c)).join("") + "</span></div>";
+                    g.warn.forEach((w) => { h += '<div class="warn">' + esc(w) + "</div>"; });
+                    if (dup) h += '<div class="warn">이미 저장된 경기입니다 — 저장하면 숫자만 새로 바뀌고 복기 · 메모 · 태그는 남습니다.</div>';
+                    h += "</div>";
+                });
+                const n = G.list.filter((x) => x.on && x.g.done && x.our).length;
+                if (G.list.length) h += '<div class="row" style="margin-top:12px"><button type="button" class="btn pri" data-a="gsave"' + (n && !G.busy ? "" : " disabled") + ">" + n + '경기 저장</button><span class="mut" data-a="gmsg" role="status"></span></div>';
+                box.innerHTML = h; scrFixImgs(box);
+                box.querySelectorAll("[data-on]").forEach((c) => c.addEventListener("change", () => { G.list[+c.dataset.on].on = c.checked; scrGridDraw(); }));
+                box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { G.list.splice(+b.dataset.rm, 1); scrGridDraw(); }));
+                box.querySelectorAll("[data-our]").forEach((b) => b.addEventListener("click", () => { const x = G.list[+b.dataset.our]; x.our = b.dataset.v; x.on = true; scrGridDraw(); }));
+                const sv = box.querySelector("[data-a=gsave]"); if (sv) sv.addEventListener("click", scrGridSave);
+            }
+            async function scrGridSave() {
+                const G = SCR.grid, box = scrR().querySelector("[data-a=gridbox]"), msg = box.querySelector("[data-a=gmsg]"), btn = box.querySelector("[data-a=gsave]");
+                const L = G.list.filter((x) => x.on && x.g.done && x.our); btn.disabled = true; let ok = 0, lastId = null;
+                try {
+                    await scrLoad(true);
+                    for (const x of L) {
+                        msg.className = "mut"; msg.textContent = "저장하는 중… " + (ok + 1) + "/" + L.length;
+                        const b = scrGridRow(x.g, x.our), dup = scrGridSaved(x.g.id), hd = { "Content-Type": "application/json", Prefer: "return=representation" };
+                        if (dup) { const f = await rest("scrim1_games?select=detail&id=eq." + dup.id), od = f && f[0] && f[0].detail; if (od && od.rv) b.detail.rv = od.rv; }   // 적어 둔 복기는 그대로
+                        await scrPack(b.detail, x.g);
+                        let res;
+                        if (dup) { delete b.tags; delete b.note; delete b.shots; delete b.set_no; res = await rest("scrim1_games?id=eq." + dup.id, { method: "PATCH", headers: hd, body: JSON.stringify(b) }); }
+                        else {   // 세트 번호 = 그날 같은 상대와 몇 번째 경기인가
+                            const same = SCR.rows.filter((r) => r.played_on === b.played_on && r.opp === b.opp), n = Math.max(0, ...same.map((r) => r.set_no || 0)) + 1;
+                            b.set_no = n <= 9 ? n : null; res = await rest("scrim1_games", { method: "POST", headers: hd, body: JSON.stringify(b) });
+                        }
+                        const row = res && res[0]; if (!row) throw new Error("저장 권한이 없습니다");
+                        row.gid = x.g.id; row.sum = b.detail.sum; SCR.rows = SCR.rows.filter((r) => r.id !== row.id).concat(row); lastId = row.id; ok++; x.saved = true;
+                        logEvent("스크림 기록", row.played_on + " " + row.opp + (row.set_no ? " " + row.set_no : "") + " " + row.result + " · GRID");
+                    }
+                    SCR.grid = null; SCR.rows = null; window.dispatchEvent(new CustomEvent("hle-scrim-change"));
+                    SCR.view = L.length === 1 ? lastId : null; await scrTab("list", true); scrToast(ok + "경기를 저장했습니다");
+                } catch (e) {
+                    G.list = G.list.filter((x) => !x.saved); scrGridDraw(); const m = scrR().querySelector("[data-a=gmsg]");
+                    const t = (ok ? ok + "경기는 저장했고, 나머지는 " : "") + "저장하지 못했습니다: " + (e.message || e); if (m) { m.className = "err"; m.textContent = t; } else scrToast(t);
+                }
+            }
+            /* 경기 전체 기록 줄여 담기(gzip → base64): 서버 칸 하나가 32KB 까지라서 */
+            const SCR_MAX = 31500, scrBytes = (o) => new TextEncoder().encode(JSON.stringify(o)).length;
+            const scrPipe = async (u8, st) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());
+            async function scrZip(o) { const u = await scrPipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream("gzip")); let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+            async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip")))); }
+            async function scrPack(d, g) {   // 아주 긴 경기면 덜 중요한 것부터 뺀다(뺀 것은 화면에 적힌다)
+                const G = JSON.parse(JSON.stringify(g)), cut = [["분마다 위치", () => { G.pos = []; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }]];
+                const room = SCR_MAX - 6000;   // 복기 글 자리
+                for (;;) {
+                    d.z = await scrZip(G); if (scrBytes(Object.assign({}, d, { rv: undefined })) <= room || !cut.length) break;
+                    const [n, f] = cut.shift(); f(); G.warn.push("기록이 커서 「" + n + "」은(는) 뺐습니다");
+                }
+                if (scrBytes(d) > SCR_MAX) throw new Error("기록이 너무 큽니다(" + Math.round(scrBytes(d) / 1024) + "KB)");
+                return d;
+            }
+            /* ── 스크림 복기 화면(12/28 · 허브 「복기 노트」와 같은 차례) ── */
+            const SCR_RT = ["드래프트", "라인전", "초반 오브젝트", "한타", "운영 · 사이드", "시야", "콜 · 소통", "멘탈"], SCR_RF = [["plan", "준비한 계획(밴 · 픽 · 노릴 라인)"], ["scene", "핵심 장면(시각 · 무엇)"], ["same", "예상대로 나온 것"], ["diff", "예상과 달랐던 것"], ["next", "다음 준비에 반영할 것"], ["free", "기타 메모"]];
+            const SCR_NPC = { baron: "바론", riftHerald: "전령", atakhan: "아타칸", oceanDrake: "바다 용", chemtechDrake: "화학공학 용", hextechDrake: "마법공학 용", infernalDrake: "화염 용", mountainDrake: "대지 용", cloudDrake: "바람 용", elderDrake: "장로 용", riftScuttlerTop: "위 바위게", riftScuttlerBot: "아래 바위게" };
+            const scrNpc = (n) => SCR_NPC[n] || (/^voidGrub/.test(n) ? "공허 유충" : n);
+            const scrK = (v) => (v / 1000).toFixed(1) + "k";
+            /* 경기 하나에서 화면이 함께 쓰는 값 */
+            function scrCtx(d, r) {
+                const o = r.detail.our === "blue" ? "b" : "r", off = o === "b" ? 0 : 5, oth = 5 - off, us = "우리", them = r.opp, A = d.teams[r.detail.our], B = d.teams[r.detail.our === "blue" ? "red" : "blue"];
+                const D = d.gold.map((g) => (g ? (o === "b" ? g[0] - g[1] : g[1] - g[0]) : null)), who = (s) => (s === o ? us : them);
+                const nm = (i) => (i >= 0 && d.players[i] ? esc(d.players[i].n) : ""), ic = (i) => (i >= 0 && d.players[i] ? scrImg(d.players[i].c) : ""), pc = (i) => (i >= 0 && d.players[i] ? '<span class="pc">' + ic(i) + "<b>" + nm(i) + "</b></span>" : '<span class="mut">처형</span>');
+                const tag = (s) => '<b class="' + (s === o ? "us" : "op") + '">' + esc(who(s)) + "</b>";
+                const ob = (x) => (x[2] === "tower" || x[2] === "inhibitor" ? (x[4] ? esc(x[4]) + " " : "") + SCR_OK[x[2]] : (x[4] ? esc(x[4]) + " " : "") + (x[2] === "grub" ? "공허 유충" : SCR_OK[x[2]]));
+                const fights = []; let c = null; d.kills.forEach((k) => { if (c && k[0] - c.e <= 20) { c.e = k[0]; c.k.push(k); } else { if (c && c.k.length >= 3) fights.push(c); c = { s: k[0], e: k[0], k: [k] }; } }); if (c && c.k.length >= 3) fights.push(c);
+                return { d, r, o, off, oth, us, them, A, B, D, who, nm, ic, pc, tag, ob, fights, L: d.log || {} };
+            }
+            /* 1쪽 요약 */
+            function scrV1(C) {
+                const { d, r, o, D, tag, ob, who } = C, li = (a) => a.length ? "<ul>" + a.map((x) => "<li>" + x + "</li>").join("") + "</ul>" : '<div class="mut">없음</div>', tm = (t) => '<span class="tm">' + scrMS(t) + "</span> ";
+                const nm = (l) => l.map((x) => (x[2] ? esc(scrNm(x[2])) : "—")).join(" · "), dr = [];   // 드래프트: 같은 팀이 잇달아 고른 것끼리
+                const run = []; d.order.forEach((x) => { const l = run[run.length - 1]; if (l && l.k === x[0] && (x[0] === "b" || l.s === x[1])) l.a.push(x); else run.push({ k: x[0], s: x[1], a: [x] }); });
+                let pk = []; const flush = () => { if (pk.length) dr.push("픽 " + pk.join(" → ")); pk = []; };
+                run.forEach((g) => { if (g.k === "b") { flush(); dr.push("밴 " + [d.fp || "b", (d.fp || "b") === "b" ? "r" : "b"].map((s) => { const l = g.a.filter((x) => x[1] === s); return l.length ? tag(s) + " " + nm(l) : ""; }).filter(Boolean).join(" / ")); } else pk.push(tag(g.s) + " " + nm(g.a)); }); flush();
+                const early = [], k0 = d.kills[0]; if (k0) early.push(tm(k0[0]) + "첫 킬 — " + tag(k0[1]) + " · " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
+                [["dragon", "첫 용"], ["herald", "전령"], ["tower", "첫 포탑"]].forEach(([k, n]) => { const x = d.obj.find((y) => y[2] === k); if (x) early.push(tm(x[0]) + n + " — " + tag(x[1]) + (k === "herald" ? "" : " · " + ob(x))); });
+                const gr = d.obj.filter((x) => x[2] === "grub"); if (gr.length) early.push(tm(gr[0][0]) + "공허 유충 — " + ["b", "r"].map((s) => [s, gr.filter((x) => x[1] === s).length]).filter((x) => x[1]).map(([s, n]) => tag(s) + " " + n + "마리").join(" · "));
+                early.sort((a, b) => { const f = (x) => { const m = />(\d+):(\d+)</.exec(x); return +m[1] * 60 + +m[2]; }; return f(a) - f(b); });
+                const mv = []; for (let i = 1; i < D.length; i++) if (D[i] !== null && D[i - 1] !== null) mv.push([i, D[i] - D[i - 1]]);
+                const big = mv.slice().sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3).sort((a, b) => a[0] - b[0]).map(([m, v]) => {
+                    const a = (m - 1) * 60, z = m * 60, ks = d.kills.filter((k) => k[0] >= a && k[0] < z), os = d.obj.filter((x) => x[0] >= a && x[0] < z), s = v > 0 ? o : o === "b" ? "r" : "b";
+                    return '<span class="tm">' + scrMS(a) + "~" + scrMS(z) + "</span> " + tag(s) + " <b>+" + scrNum(Math.abs(v)) + "</b> 골드 — " + ([ks.length ? "킬 우리 " + ks.filter((k) => k[1] === o).length + " : " + ks.filter((k) => k[1] !== o).length : ""].concat(os.map((x) => esc(who(x[1])) + " " + ob(x))).filter(Boolean).join(" · ") || "킬 · 오브젝트 없음");
+                });
+                /* 숫자에서 바로 나온 것만 */
+                const F = [], fact = (k, t) => F.push('<span class="kt">' + k + "</span> " + t), old = SCR.rows.filter((x) => x.id !== r.id && (x.played_on < r.played_on || (x.played_on === r.played_on && x.opp === r.opp && (x.set_no || 0) < (r.set_no || 0))));
+                const fo = d.order.find((x) => x[0] === "p" && x[1] === o); if (fo && fo[2]) { const h = old.filter((x) => (x.our_picks || []).includes(fo[2])), w = h.filter((x) => x.result === "W").length; fact("드래프트", "우리 첫 픽 " + esc(scrNm(fo[2])) + " — " + (h.length ? "지난 스크림 " + h.length + "세트 " + w + "승 " + (h.length - w) + "패" : "스크림 기록에서 처음")); }
+                const so = old.filter((x) => x.opp === r.opp), rep = (r.opp_picks || []).filter((c) => c && so.some((x) => (x.opp_picks || []).includes(c))); if (rep.length) fact("드래프트", esc(r.opp) + " 픽 중 지난 스크림에서도 나온 카드 — " + rep.map((c) => esc(scrNm(c))).join(" · "));
+                const M = d.at[15] || d.at[10], mm = d.at[15] ? 15 : 10; if (M) { const l = [0, 1, 2, 3, 4].map((i) => [i, M.g[C.off + i] - M.g[C.oth + i]]).sort((a, b) => b[1] - a[1]), t = ([i, v]) => SCR_LK[i] + " " + scrDG(v) + " (" + esc(scrNm(d.players[C.off + i].c)) + " vs " + esc(scrNm(d.players[C.oth + i].c)) + ")"; if (l[0][1] > 0) fact("라인전", mm + "분 가장 앞선 라인 — " + t(l[0])); if (l[4][1] < 0) fact("라인전", mm + "분 가장 밀린 라인 — " + t(l[4])); }
+                fact("오브젝트", [["용", "dragon"], ["유충", "grub"], ["전령", "herald"], ["바론", "baron"], ["포탑", "tower"]].map(([n, k]) => n + " " + C.A[k] + " : " + C.B[k]).join(" · "));
+                const vv = D.map((v, i) => [i, v]).filter((x) => x[1] !== null); if (vv.length) { const hi = vv.reduce((a, b) => (b[1] > a[1] ? b : a)), lo = vv.reduce((a, b) => (b[1] < a[1] ? b : a)); fact("흐름", [hi[1] > 0 ? "최대 앞섬 " + hi[0] + "분 " + scrDG(hi[1]) : "", lo[1] < 0 ? "최대 밀림 " + lo[0] + "분 " + scrDG(lo[1]) : ""].filter(Boolean).join(" · ")); }
+                if (C.fights.length) fact("한타", "3킬 이상 교전 " + C.fights.length + "번 — 이김 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a > f.k.length - a; }).length + " · 짐 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a < f.k.length - a; }).length);
+                const mk = Object.keys(d.at).map((m) => m + "분 " + scrDG([0, 1, 2, 3, 4].reduce((s, i) => s + d.at[m].g[C.off + i] - d.at[m].g[C.oth + i], 0))).join(" · ");
+                let h = '<div class="v2">' + "<div><h5>드래프트 흐름</h5>" + li(dr) + "</div><div><h5>초반 <small>" + mk + "</small></h5>" + li(early) + "</div><div><h5>결정적 순간 <small>골드가 가장 크게 움직인 3분</small></h5>" + li(big) + "</div><div><h5>자동 정리 <small>기록에서 바로 나온 숫자만</small></h5>" + li(F) + "</div></div>";
+                if (so.length) h += '<h5 style="margin-top:14px">같은 상대 지난 스크림</h5><div class="olds">' + so.slice().sort((a, b) => b.played_on.localeCompare(a.played_on) || (b.set_no || 0) - (a.set_no || 0)).slice(0, 6).map((x) => '<button type="button" class="old" data-see="' + x.id + '"><span>' + esc(x.played_on.slice(5).replace("-", "/")) + (x.set_no ? " " + x.set_no + "세트" : "") + '</span><b class="' + (x.result === "W" ? "w" : "l") + '">' + (x.result === "W" ? "승" : "패") + '</b><span class="ics">' + (x.our_picks || []).map((c) => scrImg(c)).join("") + '</span><span class="mut">vs</span><span class="ics">' + (x.opp_picks || []).map((c) => scrImg(c)).join("") + "</span></button>").join("") + "</div>";
+                return h;
+            }
+            /* 요약: 팀 기록 · 핵심 순간 */
+            function scrV2(C) {
+                const { d, o, A, B, D, tag, ob } = C, bar = (k, a, b, f) => { const m = Math.max(a || 0, b || 0, 1); return '<div class="tb"><b class="' + (a > b ? "hi" : "") + '">' + (f || scrNum)(a || 0) + '</b><i class="a"><u style="width:' + 100 * (a || 0) / m + '%"></u></i><span>' + k + '</span><i><u style="width:' + 100 * (b || 0) / m + '%"></u></i><b class="' + (b > a ? "hi" : "") + '">' + (f || scrNum)(b || 0) + "</b></div>"; };
+                let h = '<div class="v2"><div><div class="tbh"><b class="us">우리</b><b>' + esc(C.them) + "</b></div>" + bar("킬", A.k, B.k) + bar("도움", A.a, B.a) + bar("골드", A.gold, B.gold, scrK) + bar("CS", A.cs, B.cs) + bar("경험치", A.xp, B.xp, scrK) + bar("포탑", A.tower, B.tower) + bar("포탑 방패", A.plate, B.plate) + bar("억제기", A.inh, B.inh) + bar("용", A.dragon, B.dragon) + bar("공허 유충", A.grub, B.grub) + bar("전령", A.herald, B.herald) + bar("바론", A.baron, B.baron) + bar("바위게", A.scut, B.scut) + bar("시야 점수", A.vs, B.vs) + bar("와드 제거", A.wd, B.wd) + bar("전체 피해", A.dmg, B.dmg, scrK) + bar("받은 피해", A.tk, B.tk, scrK);
+                const pp = [["우리", A.pp], [C.them, B.pp]].filter((x) => (x[1] || []).length); if (pp.length) h += '<div class="mut" style="margin-top:8px;font-size:12px">바론 버프 동안 번 골드 차 — ' + pp.map(([n, v]) => esc(n) + " " + v.map((x) => scrSg(x)).join(" · ")).join(" / ") + "</div>";
+                const km = [], add = (t, k, x) => km.push([t, k, x]), k0 = d.kills[0]; if (k0) add(k0[0], "첫 킬", tag(k0[1]) + " — " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
+                [["tower", "첫 포탑"], ["dragon", "첫 용"], ["grub", "첫 공허 유충"], ["herald", "전령"]].forEach(([k, n]) => { const x = d.obj.find((y) => y[2] === k); if (x) add(x[0], n, tag(x[1]) + (k === "tower" || k === "dragon" ? " · " + ob(x) : "")); });
+                d.obj.filter((x) => x[2] === "baron" || x[2] === "atakhan" || x[4] === "장로").forEach((x) => add(x[0], ob(x), tag(x[1]))); C.fights.forEach((f) => { const a = f.k.filter((k) => k[1] === o).length; add(f.s, "교전", "우리 " + a + " : " + (f.k.length - a) + " " + esc(C.them)); });
+                Object.keys(d.at).forEach((m) => add(m * 60, m + "분 골드 차", scrDG([0, 1, 2, 3, 4].reduce((s, i) => s + d.at[m].g[C.off + i] - d.at[m].g[C.oth + i], 0))));
+                for (let i = D.length - 1; i > 0; i--) if (D[i] !== null && D[i - 1] !== null && Math.sign(D[i]) !== Math.sign(D[i - 1]) && i >= 5) { add(i * 60, "마지막 골드 역전", tag(D[i] > 0 ? o : o === "b" ? "r" : "b") + " 앞서기 시작"); break; }
+                (d.pz || []).forEach((p) => add(p[0], "일시정지", p[1] + "초")); km.sort((a, b) => a[0] - b[0]);
+                return h + '</div><div><h5>핵심 순간</h5><div class="km">' + km.map((k) => '<div><span class="tm">' + scrMS(k[0]) + '</span><span class="mut">' + k[1] + "</span><span>" + k[2] + "</span></div>").join("") + "</div></div></div>";
+            }
+            /* 밴픽: 페이즈마다 왼쪽 = 선픽 팀 */
+            function scrV3(C) {
+                const { d, o } = C; if (!d.order.length) return '<div class="mut">파일에 밴픽 기록이 없습니다.</div>';
+                const a = d.fp || "b", b = a === "b" ? "r" : "b", ph = []; let nb = 0, np = 0;
+                d.order.forEach((x) => { const l = ph[ph.length - 1], y = [x[0] === "b" ? ++nb : ++np, x]; if (l && l.k === x[0]) l.a.push(y); else ph.push({ k: x[0], a: [y] }); });
+                const cell = ([n, x]) => { const i = x[0] === "p" ? d.players.findIndex((p) => p.s === x[1] && p.c === x[2]) : -1; return '<div class="dc ' + (x[0] === "b" ? "bn" : "pp") + (x[1] === o ? " us" : "") + '"><small>' + n + "</small>" + (x[2] ? scrImg(x[2]) : "") + "<span><b>" + (x[2] ? esc(scrNm(x[2])) : "밴 없음") + "</b>" + (i >= 0 ? "<em>" + SCR_LK[d.players[i].l] + " · " + esc(d.players[i].n) + "</em>" : "") + "</span></div>"; };
+                const hd = (s) => '<div class="dh"><b class="' + (s === o ? "us" : "") + '">' + esc(C.who(s)) + '</b> <span class="side ' + (s === "b" ? "blue" : "red") + '">' + (s === "b" ? "블루" : "레드") + '</span> <span class="mut">' + (s === a ? "선픽" : "후픽") + "</span></div>"; const cnt = { b: 0, p: 0 };
+                return '<div class="dr2">' + hd(a) + hd(b) + ph.map((p) => '<div class="dp">' + (p.k === "b" ? "밴 " : "픽 ") + ++cnt[p.k] + "페이즈</div><div>" + p.a.filter((x) => x[1][1] === a).map(cell).join("") + "</div><div>" + p.a.filter((x) => x[1][1] === b).map(cell).join("") + "</div>").join("") + '</div><div class="mut nt">숫자 = 파일에 적힌 차례 · 주황 테두리 = 우리</div>';
+            }
+            /* 선수 */
+            function scrV4(C) {
+                const { d, off, oth } = C, min = d.dur / 60, M = d.at[15], sum = (f, k) => d.players.slice(f, f + 5).reduce((s, p) => s + p[k], 0) || 1, ul = (i) => (C.L.ab || []).filter((x) => x[1] === i && x[2] === "R").length;
+                const plate = (p) => (p.ob || []).reduce((n, x) => n + (/^destroyTurretPlate/.test(x[0]) ? x[1] : 0), 0);
+                const tb = (f, s) => '<tr class="th2"><td colspan="15"><b class="' + (s === C.o ? "us" : "") + '">' + esc(C.who(s)) + '</b> <span class="side ' + (s === "b" ? "blue" : "red") + '">' + (s === "b" ? "블루" : "레드") + "</span></td></tr>" + d.players.slice(f, f + 5).map((q, j) => { const i = f + j, e = f === off ? oth + j : off + j, sub = (x) => '<br><span class="mut">' + x + "</span>"; return "<tr><td>" + SCR_LK[q.l] + '</td><td><span class="ch">' + scrImg(q.c) + "<span><b>" + esc(q.n) + "</b>" + sub(esc(scrNm(q.c))) + "</span></span></td>"
+                    + '<td class="n"><b>' + q.k + " / " + q.d + " / " + q.a + "</b>" + sub("KDA " + ((q.k + q.a) / Math.max(1, q.d)).toFixed(1)) + '</td><td class="n">' + Math.round(100 * (q.k + q.a) / sum(f, "k")) + "%</td>" + '<td class="n">' + q.cs + sub((q.cs / min).toFixed(1) + "/분") + '</td><td class="n">' + scrNum(q.mn) + sub("정글 " + q.jg) + '</td><td class="n">' + scrNum(q.g) + sub(Math.round(100 * q.g / sum(f, "g")) + "%") + '</td><td class="n">' + scrNum(q.xp) + '</td><td class="n">' + (M ? scrDG(M.g[i] - M.g[e]) : "—") + '</td><td class="n">' + scrNum(q.dmg) + sub(Math.round(100 * q.dmg / sum(f, "dmg")) + "%") + '</td><td class="n">' + scrNum(q.tk) + '</td><td class="n">' + q.vs + sub("제거 " + q.wd) + '</td><td class="n">' + plate(q) + '</td><td class="n">' + ul(i) + '</td><td><span class="ics its">' + q.it.map(scrItImg).join("") + "</span></td></tr>"; }).join("");
+                return '<div style="overflow-x:auto"><table class="gt"><thead><tr><th>라인</th><th>선수</th><th class="n">K / D / A</th><th class="n">킬 관여</th><th class="n">CS</th><th class="n">미니언</th><th class="n">골드</th><th class="n">경험치</th><th class="n">15분 골드 차</th><th class="n">전체 피해</th><th class="n">받은 피해</th><th class="n">시야</th><th class="n">방패</th><th class="n">궁극기</th><th>마지막 아이템</th></tr></thead><tbody>' + tb(off, C.o) + tb(oth, C.o === "b" ? "r" : "b") + '</tbody></table></div><div class="mut nt">전체 피해 = 미니언 · 정글 몹까지 더한 값(챔피언에게 준 피해가 아님) · 방패 = 포탑 방패 · 궁극기 = 쓴 횟수</div>';
+            }
+            /* 골드 흐름 */
+            function scrV5(C) {
+                const { d, o, off, oth, D } = C, min = d.dur / 60, ok = D.map((v, i) => [i, v]).filter((x) => x[1] !== null); let h = "";
+                if (ok.length > 2) {
+                    const W = Math.max(330, Math.min(1220, (C.w || 900) - 34)), H = W < 600 ? 190 : 230, L = 46, R = 12, T = 18, Bt = 26, mx = Math.max(1000, ...ok.map((x) => Math.abs(x[1]))) * 1.08, X = (m) => L + (W - L - R) * m / Math.max(1, min), Y = (v) => T + (H - T - Bt) * (1 - (v + mx) / (2 * mx)), z = Y(0), pt = ok.map(([m, v]) => X(m).toFixed(1) + "," + Y(v).toFixed(1)), st = mx > 9000 ? 4000 : mx > 4000 ? 2000 : 1000;
+                    const area = "M" + X(ok[0][0]).toFixed(1) + "," + z + "L" + pt.join("L") + "L" + X(ok[ok.length - 1][0]).toFixed(1) + "," + z + "Z"; let g = "";
+                    for (let v = -Math.floor(mx / st) * st; v <= mx; v += st) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,' + (v ? ".07" : ".32") + ')"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v > 0 ? "+" : v < 0 ? "−" : "") + (v ? Math.abs(v) / 1000 + "k" : "0") + "</text>";
+                    for (let m = 5; m < min; m += 5) g += '<text x="' + X(m) + '" y="' + (H - 8) + '" text-anchor="middle">' + m + "분</text>";
+                    h += '<svg class="gg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="분마다 우리 골드에서 상대 골드를 뺀 값"><defs><clipPath id="gu"><rect width="' + W + '" height="' + z + '"/></clipPath><clipPath id="gd"><rect y="' + z + '" width="' + W + '" height="' + H + '"/></clipPath></defs>' + g + '<path d="' + area + '" fill="rgba(243,115,33,.3)" clip-path="url(#gu)"/><path d="' + area + '" fill="rgba(140,150,165,.3)" clip-path="url(#gd)"/><polyline points="' + pt.join(" ") + '" fill="none" stroke="#f3f3f3" stroke-width="1.8"/>'
+                        + d.obj.filter((x) => ["dragon", "baron", "herald", "inhibitor", "atakhan"].includes(x[2])).map((x) => { const u = x[1] === o, y = u ? T : H - Bt - 2; return '<g><title>' + scrMS(x[0]) + " " + esc(C.who(x[1])) + " " + C.ob(x) + '</title><circle cx="' + X(x[0] / 60).toFixed(1) + '" cy="' + y + '" r="8" fill="#262624" stroke="' + (u ? "#f37321" : "#aab2bd") + '" stroke-width="2"/><text x="' + X(x[0] / 60).toFixed(1) + '" y="' + (y + 4) + '" text-anchor="middle" style="fill:#fff;font-weight:800">' + { dragon: "용", baron: "바", herald: "전", inhibitor: "억", atakhan: "아" }[x[2]] + "</text></g>"; }).join("") + '</svg><div class="mut nt">위 = 우리가 앞섬 · 아래 = 상대가 앞섬 · 원 = 용 · 전령 · 바론 · 억제기</div>';
+                }
+                const ms = Object.keys(d.at).map(Number).sort((a, b) => a - b), G = (m, i) => d.at[m].g[off + i] - d.at[m].g[oth + i], I5 = [0, 1, 2, 3, 4];
+                if (ms.length) h += '<h5>라인별 골드 차 <small>우리 − 상대</small></h5><div style="overflow-x:auto"><table class="gt"><thead><tr><th>라인</th><th>맞상대</th>' + ms.map((m) => '<th class="n">' + m + "분</th>").join("") + "</tr></thead><tbody>" + I5.map((i) => "<tr><td>" + SCR_LK[i] + "</td><td>" + C.pc(off + i) + ' <span class="mut">vs</span> ' + C.pc(oth + i) + "</td>" + ms.map((m) => '<td class="n">' + scrDG(G(m, i)) + "</td>").join("") + "</tr>").join("") + "<tr><td><b>팀</b></td><td></td>" + ms.map((m) => '<td class="n"><b>' + scrDG(I5.reduce((s, i) => s + G(m, i), 0)) + "</b></td>").join("") + "</tr></tbody></table></div>";
+                const sn = (d.snap || []).filter((s) => s[0] >= 120); if (sn.length) h += '<h5>중간 기록 <small>파일에 CS · 경험치가 적힌 시각마다 · 우리 − 상대</small></h5><div style="overflow-x:auto"><table class="gt"><thead><tr><th>라인</th>' + sn.map((s) => '<th class="n">' + scrMS(s[0]) + " CS</th><th class=\"n\">경험치</th>").join("") + "</tr></thead><tbody>" + I5.map((i) => "<tr><td>" + SCR_LK[i] + "</td>" + sn.map((s) => [1, 2].map((k) => '<td class="n">' + scrDG(s[1][off + i][k] - s[1][oth + i][k]) + "</td>").join("")).join("") + "</tr>").join("") + "</tbody></table></div>";
+                return h || '<div class="mut">골드 기록이 없습니다.</div>';
+            }
+            /* 타임라인 */
+            const SCR_TL = [["m", "주요"], ["all", "전체"], ["k", "킬"], ["o", "오브젝트"], ["t", "포탑 · 억제기"], ["p", "방패 · 바위게"], ["i", "아이템"], ["u", "궁극기"], ["e", "그 밖"]];
+            function scrV6(C) {
+                const { d, L, pc, tag, ob } = C, E = [], add = (t, c, s, k, x) => E.push([t, c, s, k, x]);
+                d.kills.forEach((k, i) => add(k[0], "k", k[1], i ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">도움 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
+                d.obj.forEach((x) => add(x[0], x[2] === "tower" || x[2] === "inhibitor" ? "t" : "o", x[1], x[2] === "grub" ? "유충" : SCR_OK[x[2]], "<b>" + ob(x) + "</b>" + (x[3] >= 0 ? " " + pc(x[3]) : "")));
+                const sd = (i) => (i < 5 ? "b" : "r"); (L.pl || []).forEach((x) => add(x[0], "p", x[1], "방패", x[3] + " 포탑 방패" + (x[2] >= 0 ? " " + pc(x[2]) : ""))); (L.sc || []).forEach((x) => add(x[0], "p", x[1], "바위게", x[3] + " 바위게" + (x[2] >= 0 ? " " + pc(x[2]) : "")));
+                (L.ab || []).forEach((x) => add(x[0], "u", sd(x[1]), "궁극기", pc(x[1]))); (L.mk || []).forEach((x) => add(x[0], "k", sd(x[1]), "연속", pc(x[1]) + " " + ({ 2: "더블 킬", 3: "트리플 킬", 4: "쿼드라 킬", 5: "펜타 킬" }[x[2]] || x[2] + "연속")));
+                scrBuys(L.it).forEach((g) => add(g.t, "i", sd(g.p), "아이템", pc(g.p) + ' <span class="ics its">' + g.a.map(scrBuyImg).join("") + "</span>"));
+                (L.lv || []).forEach((x) => add(x[0], "e", sd(x[1]), "레벨업", pc(x[1]))); const ef = {}; (L.ef || []).forEach((x) => { const k = x[0] + "|" + sd(x[1]) + "|" + x[2]; (ef[k] = ef[k] || []).push(x[1]); });
+                Object.keys(ef).forEach((k) => { const [t, s, n] = k.split("|"); add(+t, "e", s, "효과", esc({ "Hand of Baron": "바론 버프", "Aspect of the Dragon": "장로 용 버프" }[n] || n) + ' <span class="mut">' + ef[k].map(C.nm).join(" · ") + "</span>"); });
+                const sp = {}; (L.sp || []).forEach((x) => { const k = x[0] + "|" + scrNpc(x[1]); sp[k] = (sp[k] || 0) + 1; }); Object.keys(sp).forEach((k) => { const [t, n] = k.split("|"); add(+t, "e", "", "등장", esc(n) + (sp[k] > 1 ? " " + sp[k] + "마리" : "")); });
+                (L.rs || []).forEach((x) => { const m = /^(blue|red)-(turret|inhibitor)-(top|mid|bot|base)/.exec(x[1]) || []; add(x[0], "e", m[1] ? m[1][0] : "", "재생성", ({ top: "탑 ", mid: "미드 ", bot: "바텀 ", base: "쌍둥이 " }[m[3]] || "") + (m[2] === "inhibitor" ? "억제기" : "포탑")); }); (d.pz || []).forEach((x) => add(x[0], "e", "", "일시정지", x[1] + "초"));
+                E.sort((a, b) => a[0] - b[0]); const f = SCR.tlf || "m", on = (c, e) => c === "all" || e[1] === c || (c === "m" && "kot".includes(e[1])), n = (c) => E.filter((e) => on(c, e)).length; let fi = 0, x = "";
+                E.filter((e) => on(f, e)).forEach((e) => {
+                    if (f === "all" || f === "k" || f === "m") while (fi < C.fights.length && C.fights[fi].s <= e[0]) { const g = C.fights[fi++], a = g.k.filter((k) => k[1] === C.o).length, b = g.k.length - a; x += '<div class="fg2"><b>' + scrMS(g.s) + " – " + scrMS(g.e) + " 교전</b> 우리 " + a + " : " + b + " " + esc(C.them) + ' <span class="' + (a > b ? "w" : a < b ? "l" : "mut") + '">' + (a > b ? "이김" : a < b ? "짐" : "같음") + "</span></div>"; }
+                    x += '<div class="tl ' + (e[2] === C.o ? "us" : "op") + '"><span class="tm">' + scrMS(e[0]) + '</span><span class="ty">' + e[3] + '</span><span class="who">' + (e[2] ? esc(C.who(e[2])) : "") + '</span><span class="tx">' + e[4] + "</span></div>";
+                });
+                return '<div class="pills">' + SCR_TL.map(([k, t]) => '<button type="button" data-tlf="' + k + '" aria-pressed="' + (k === f) + '">' + t + " " + n(k) + "</button>").join("") + '</div><div class="tll">' + (x || '<div class="mut">없음</div>') + "</div>" + (f === "e" ? '<div class="mut nt">레벨업은 파일에 적힌 것만 나옵니다(빠진 것이 있음).</div>' : "");
+            }
+            /* 아이템: 한 번 집에 간 동안(20초 안) 산 것끼리 */
+            function scrBuys(it) {
+                const out = [], last = {}; (it || []).forEach(([t, p, k, v]) => { if (k === "l" || v === "") return; let g = last[p]; if (!g || t - g.e > 20) { g = last[p] = { t, e: t, p, a: [] }; out.push(g); } g.e = t; if (k === "u") { const i = g.a.map((x) => x[0] === "+" && x[1] === v).lastIndexOf(true); if (i >= 0) { g.a.splice(i, 1); return; } } g.a.push([k, v]); });
+                return out.filter((g) => g.a.length);
+            }
+            const scrBuyImg = ([k, v]) => (k === "-" ? '<span class="sold" title="판매">' + scrItImg(v) + "</span>" : k === "u" ? '<span class="sold" title="구매 취소">' + scrItImg(v) + "</span>" : scrItImg(v));
+            function scrV7(C) {
+                const B = scrBuys(C.L.it); if (!B.length) return '<div class="mut">아이템 기록이 없습니다.</div>';
+                return [C.off, C.oth].map((f) => '<h5><span class="' + (f === C.off ? "us" : "") + '">' + esc(f === C.off ? "우리" : C.them) + "</span></h5>" + [0, 1, 2, 3, 4].map((j) => '<div class="bl"><div class="bn2">' + C.pc(f + j) + '</div><div class="bs">' + B.filter((g) => g.p === f + j).map((g) => '<span class="b1"><small>' + scrMS(g.t) + '</small><span class="ics its">' + g.a.map(scrBuyImg).join("") + "</span></span>").join("") + "</div></div>").join("")).join("") + '<div class="mut nt">흐린 것 = 판 아이템</div>';
+            }
+            /* 위치: 킬이 난 자리 · 분마다 선수 자리 */
+            function scrV8(C) {
+                const { d, o } = C, pm = d.pos || [], m = SCR.mapm, S = 300, X = (x) => (100 * x / S).toFixed(2), Y = (y) => (100 - 100 * y / S).toFixed(2), has = d.kills.some((k) => k[5] !== null && k[5] !== undefined);
+                if (!has && !pm.length) return '<div class="mut">위치 기록이 없습니다.</div>';
+                const mode = m === undefined || m === null || !pm[m] ? -1 : m; let x = "";
+                if (mode < 0) d.kills.forEach((k) => { if (k[5] === null || k[5] === undefined) return; const u = k[1] === o; x += '<span class="kd ' + (u ? "us" : "op") + '" style="left:' + X(k[5]) + "%;top:" + Y(k[6]) + '%" title="' + scrMS(k[0]) + " " + (C.nm(k[2]) || "처형") + " → " + C.nm(k[3]) + '">' + scrMS(k[0]) + "</span>"; });
+                else pm[mode].forEach((p, i) => { if (p) x += '<span class="pd ' + (d.players[i].s === o ? "us" : "op") + '" style="left:' + X(p[0]) + "%;top:" + Y(p[1]) + '%" title="' + C.nm(i) + '">' + C.ic(i) + "</span>"; });
+                return '<div class="mapw"><div class="map"><img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + '/img/map/map11.png" alt="소환사의 협곡">' + x + '</div><div class="mapc"><div class="pills"><button type="button" data-map="-1" aria-pressed="' + (mode < 0) + '">킬이 난 자리</button><button type="button" data-map="' + (mode < 0 ? Math.min(3, pm.length - 1) : mode) + '" aria-pressed="' + (mode >= 0) + '"' + (pm.length ? "" : " disabled") + '>분마다 선수 자리</button></div>'
+                    + (mode < 0 ? '<div class="mut nt">시각 = 킬이 난 때 · 주황 = 우리 킬 · 회색 = 상대 킬 · 자리 = 쓰러진 선수</div>' : '<label class="f" style="margin-top:12px"><span style="font-size:15px;color:#fff">' + mode + '분</span><input type="range" data-a="mapm" min="0" max="' + (pm.length - 1) + '" value="' + mode + '" aria-label="분"></label><div class="mut nt">그 분까지 파일에 마지막으로 적힌 자리(몇 초 앞일 수 있음) · 주황 테두리 = 우리</div>') + "</div></div>";
+            }
+            /* 복기 쓰기 */
+            function scrRv(r) {
+                const rv = (r.detail && r.detail.rv) || {}, me = scrMine(r), dft = (SCR.rvd || {})[r.id], V = dft || rv;
+                if (!me) { const l = SCR_RF.filter(([k]) => rv[k]); return l.length || (rv.tags || []).length ? '<div style="margin-bottom:8px">' + (rv.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + (rv.score ? ' <span class="mut">준비 적중 ' + esc(rv.score) + "/5</span>" : "") + "</div>" + l.map(([k, n]) => "<h5>" + n + '</h5><div style="white-space:pre-wrap">' + esc(rv[k]) + "</div>").join("") : '<div class="mut">아직 적은 복기가 없습니다.</div>'; }
+                return '<div class="rv">' + SCR_RF.map(([k, n]) => '<label class="f">' + n + '<textarea data-rv="' + k + '" maxlength="1500"' + (k === "scene" ? ' placeholder="예: 14:30 전령 앞 교전 — 시야 없이 진입"' : "") + ">" + esc(V[k] || "") + "</textarea></label>").join("") + '</div><div class="rvt">' + SCR_RT.map((t) => '<label><input type="checkbox" data-rt="' + t + '"' + ((V.tags || []).includes(t) ? " checked" : "") + "> " + t + "</label>").join("") + '</div><div class="row" style="margin-top:12px"><label class="row" style="gap:8px"><span class="mut">준비 적중</span><select data-rv="score" style="width:80px">' + ["", 1, 2, 3, 4, 5].map((n) => "<option" + (String(V.score || "") === String(n) ? " selected" : "") + ' value="' + n + '">' + (n || "—") + '</option>').join("") + '</select></label><button type="button" class="btn pri" data-a="rvsave">복기 저장</button><span class="mut" data-a="rvmsg" role="status">' + (dft ? "아직 저장하지 않은 글입니다" : rv.t ? "저장 " + esc(new Date(rv.t).toLocaleString("ko-KR")) : "") + "</span></div>";
+            }
+            function scrRvBind(bd, r) {
+                const rd = () => { const v = { tags: [...bd.querySelectorAll("[data-rt]:checked")].map((x) => x.dataset.rt) }; bd.querySelectorAll("[data-rv]").forEach((x) => { v[x.dataset.rv] = x.value.trim(); }); return v; }, msg = bd.querySelector("[data-a=rvmsg]"), sv = bd.querySelector("[data-a=rvsave]"); if (!sv) return;
+                const ch = () => { (SCR.rvd = SCR.rvd || {})[r.id] = rd(); msg.className = "mut"; msg.textContent = "아직 저장하지 않은 글입니다"; }; bd.querySelectorAll("[data-rv],[data-rt]").forEach((x) => { x.addEventListener("input", ch); x.addEventListener("change", ch); });
+                sv.addEventListener("click", async () => {
+                    sv.disabled = true; msg.className = "mut"; msg.textContent = "저장하는 중…";
+                    try {
+                        const v = rd(), f = await rest("scrim1_games?select=detail&id=eq." + r.id); if (!f || !f[0]) throw new Error("기록을 찾지 못했습니다");
+                        const d = Object.assign({}, f[0].detail || { v: 3, src: "hand" }), has = SCR_RF.some(([k]) => v[k]) || v.tags.length || v.score; if (has) d.rv = Object.assign(v, { t: Date.now() }); else delete d.rv;
+                        if (scrBytes(d) > SCR_MAX) throw new Error("글이 너무 깁니다 — " + Math.ceil((scrBytes(d) - SCR_MAX) / 3) + "자쯤 줄여 주세요");
+                        const res = await rest("scrim1_games?id=eq." + r.id, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ detail: d }) }); if (!res || !res[0]) throw new Error("저장 권한이 없습니다");
+                        r.detail = d; r.rvt = d.rv ? d.rv.t : null; delete SCR.rvd[r.id]; msg.className = "ok"; msg.textContent = "저장했습니다"; logEvent("스크림 복기", r.played_on + " " + r.opp + (r.set_no ? " " + r.set_no : ""));
+                    } catch (e) { msg.className = "err"; msg.textContent = "저장하지 못했습니다: " + (e.message || e); }
+                    sv.disabled = false;
+                });
+            }
+            const SCR_SEC = [["one", "1쪽 요약", scrV1], ["sum", "요약", scrV2], ["draft", "밴픽", scrV3], ["pl", "선수", scrV4], ["gold", "골드 흐름", scrV5], ["tl", "타임라인", scrV6], ["item", "아이템", scrV7], ["map", "위치", scrV8]];
+            const scrSec = (k, n, body) => '<details class="card sec" data-sec="' + k + '"' + ((SCR.shut || {})[k] ? "" : " open") + "><summary>" + n + '</summary><div class="secb" data-body="' + k + '">' + body + "</div></details>";
+            const scrNav = (rows) => '<div class="snav pills">' + rows.map(([k, n]) => '<button type="button" data-go="' + k + '">' + n + "</button>").join("") + '<button type="button" data-a="fold">' + (rows.every(([k]) => (SCR.shut || {})[k]) ? "모두 펼치기" : "모두 접기") + "</button></div>";
+            function scrSecBind(bd, C, r) {
+                const all = () => [...bd.querySelectorAll("details.sec")], fb = bd.querySelector("[data-a=fold]"), lab = () => { fb.textContent = all().every((x) => !x.open) ? "모두 펼치기" : "모두 접기"; };
+                all().forEach((x) => x.addEventListener("toggle", () => { (SCR.shut = SCR.shut || {})[x.dataset.sec] = !x.open; lab(); }));
+                fb.addEventListener("click", () => { const o = all().every((x) => !x.open); all().forEach((x) => { x.open = o; }); });
+                bd.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { const x = bd.querySelector('[data-sec="' + b.dataset.go + '"]'); x.open = true; const nav = bd.querySelector(".snav"); bd.scrollTop += x.getBoundingClientRect().top - bd.getBoundingClientRect().top - nav.offsetHeight - 10; }));
+                bd.querySelectorAll("[data-see]").forEach((b) => b.addEventListener("click", () => { SCR.view = +b.dataset.see; SCR.mapm = null; scrDetail(bd, SCR.view); bd.scrollTop = 0; }));
+                scrRvBind(bd, r); if (!C) return;
+                const re = (k, f) => { const b = bd.querySelector('[data-body="' + k + '"]'); b.innerHTML = f(C); scrImgs(b); wire(b); };
+                const wire = (b) => {
+                    b.querySelectorAll("[data-tlf]").forEach((x) => x.addEventListener("click", () => { SCR.tlf = x.dataset.tlf; re("tl", scrV6); bd.querySelector('[data-tlf="' + SCR.tlf + '"]').focus({ preventScroll: true }); }));
+                    b.querySelectorAll("[data-map]").forEach((x) => x.addEventListener("click", () => { SCR.mapm = +x.dataset.map < 0 ? null : +x.dataset.map; re("map", scrV8); }));
+                    const rg = b.querySelector("[data-a=mapm]"); if (rg) rg.addEventListener("input", () => {   // 끄는 동안 막대는 그대로 두고 지도만 바꾼다
+                        SCR.mapm = +rg.value; const t = document.createElement("div"); t.innerHTML = scrV8(C); const m = b.querySelector(".map"); m.querySelectorAll(".pd").forEach((x) => x.remove()); t.querySelectorAll(".map .pd").forEach((x) => m.appendChild(x)); scrImgs(m); rg.previousElementSibling.textContent = rg.value + "분";
+                    });
+                };
+                wire(bd);
+            }
+            function scrImgs(b) { scrFixImgs(b); b.querySelectorAll("img[data-it]").forEach((im) => im.addEventListener("error", () => { const t = document.createElement("span"); t.className = "itx"; t.title = t.textContent = im.alt; im.replaceWith(t); }, { once: true })); }
             const SCR_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", SCR_JUNG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅗㅏ", "ㅗㅐ", "ㅗㅣ", "ㅛ", "ㅜ", "ㅜㅓ", "ㅜㅔ", "ㅜㅣ", "ㅠ", "ㅡ", "ㅡㅣ", "ㅣ"];
             const SCR_JONG = ["", "ㄱ", "ㄲ", "ㄱㅅ", "ㄴ", "ㄴㅈ", "ㄴㅎ", "ㄷ", "ㄹ", "ㄹㄱ", "ㄹㅁ", "ㄹㅂ", "ㄹㅅ", "ㄹㅌ", "ㄹㅍ", "ㄹㅎ", "ㅁ", "ㅂ", "ㅂㅅ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
             const SCR_LONE = { "ㄳ": "ㄱㅅ", "ㄵ": "ㄴㅈ", "ㄶ": "ㄴㅎ", "ㄺ": "ㄹㄱ", "ㄻ": "ㄹㅁ", "ㄼ": "ㄹㅂ", "ㄽ": "ㄹㅅ", "ㄾ": "ㄹㅌ", "ㄿ": "ㄹㅍ", "ㅀ": "ㄹㅎ", "ㅄ": "ㅂㅅ", "ㅘ": "ㅗㅏ", "ㅙ": "ㅗㅐ", "ㅚ": "ㅗㅣ", "ㅝ": "ㅜㅓ", "ㅞ": "ㅜㅔ", "ㅟ": "ㅜㅣ", "ㅢ": "ㅡㅣ" };
@@ -2074,28 +2248,17 @@
                 if (F.patch && !/^\d{1,2}\.\d{1,2}$/.test(F.patch.trim())) need.push("패치 형식(예: 26.24)");
                 if (need.length) { msg.className = "err"; msg.textContent = need.join(" · ") + "을(를) 확인하세요"; return; }
                 btn.disabled = true; msg.className = "mut"; msg.textContent = "저장하는 중…";
-                const up = [];
                 try {
-                    for (const a of F.add) {
-                        const ext = a.file.type === "image/png" ? "png" : a.file.type === "image/jpeg" ? "jpg" : "webp";
-                        const p = F.played_on + "/" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)) + "." + ext;
-                        msg.textContent = "스크린샷 올리는 중… " + (up.length + 1) + "/" + F.add.length;
-                        const r = await api("/storage/v1/object/" + SCR_BUCKET + "/" + p, { method: "POST", headers: { "Content-Type": a.file.type, "cache-control": "max-age=3600" }, body: a.file });
-                        if (!r.ok) throw new Error("스크린샷 올리기 실패(" + r.status + ")");
-                        up.push(p);
-                    }
                     const tidy = (a) => a.map((c) => c || null).reduceRight((acc, c) => (acc.length || c ? [c || "", ...acc] : acc), []);
                     const body = { played_on: F.played_on, opp: F.opp.trim(), set_no: F.set_no ? +F.set_no : null, patch: F.patch.trim() || null, side: F.side || null, result: F.result, dur_min: F.dur_min ? +F.dur_min : null,
                         our_picks: tidy(F.our_picks), opp_picks: tidy(F.opp_picks), our_bans: tidy(F.our_bans), opp_bans: tidy(F.opp_bans),
-                        tags: F.tags.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), note: F.note.trim() || null, shots: F.shots.concat(up), detail: F.detail || null };
+                        tags: F.tags.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12), note: F.note.trim() || null, shots: F.shots, detail: F.detail || null };
                     msg.textContent = "저장하는 중…";
                     const res = F.id
                         ? await rest("scrim1_games?id=eq." + F.id, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(body) })
                         : await rest("scrim1_games", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(body) });
                     const row = res && res[0]; if (!row) throw new Error("저장 권한이 없습니다");
-                    if (F.drop.length) api("/storage/v1/object/" + SCR_BUCKET, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: F.drop }) }).catch(() => {});
                     logEvent(F.id ? "스크림 기록 수정" : "스크림 기록", row.played_on + " " + row.opp + (row.set_no ? " " + row.set_no : "") + " " + row.result);
-                    F.add.forEach((a) => URL.revokeObjectURL(a.url));
                     SCR.rows = null; await scrLoad(true);
                     window.dispatchEvent(new CustomEvent("hle-scrim-change"));
                     const wasEdit = !!F.id;
@@ -2105,7 +2268,6 @@
                     else { scrWrite(bd); scrFixImgs(bd); const m2 = bd.querySelector("[data-a=msg]"); m2.className = "mut"; m2.innerHTML = '저장했습니다 — 같은 상대 다음 세트를 이어서 적을 수 있습니다. <button type="button" class="btn" data-a="see" style="padding:4px 10px">방금 기록 보기</button>'; m2.querySelector("[data-a=see]").onclick = () => { SCR.form = null; SCR.view = row.id; scrTab("list", true); }; }
                     scrToast("저장했습니다");
                 } catch (e) {
-                    if (up.length) api("/storage/v1/object/" + SCR_BUCKET, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: up }) }).catch(() => {});
                     btn.disabled = false; msg.className = "err"; msg.textContent = "저장하지 못했습니다: " + (e.message || e);
                 }
             }
