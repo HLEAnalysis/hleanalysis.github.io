@@ -219,9 +219,10 @@ ${S}>
     }
 
     function openDoc(id){
-        if (loaded[id] || !PARTS[id]) { if (shellShow) shellShow(id); return; }
+        var rid = real(id);
+        if (loaded[rid] || !PARTS[rid]) { if (shellShow) shellShow(id); return; }
         note("문서 여는 중…");
-        fetchPart(id, function(p){ note("문서 여는 중… " + p + "%"); }).then(function(){
+        fetchPart(rid, function(p){ note("문서 여는 중… " + p + "%"); }).then(function(){
             if (shellShow) shellShow(id);
         }).catch(function(){
             note("문서를 불러오지 못했습니다. 새로고침 해주세요.");
@@ -240,22 +241,26 @@ ${S}>
         LAST[g] = GROUPS[g][0];
     });
     Object.keys(loaded).forEach(function(id){ if (OWNER[id]) LAST[OWNER[id]] = id; });
+    /* 425차~: 셸의 VS(다른 문서 안에 있지만 따로 칩으로 두는 화면 — 자료실의 복기 노트 · 게임 데이터 등). 조각은 그 문서(db) 것을 받는다 */
+    var ALIAS = OPT.alias || {};
+    function real(id){ return ALIAS[id] || id; }
 
     var tabs = document.getElementById("tabs");
-    if (tabs) tabs.addEventListener("click", function(e){
+    /* 425차~: 문서 칩 줄(#docbar .subnav)은 #tabs 밖에 있다 — 문서 전체에서 잡는다 */
+    if (tabs) document.addEventListener("click", function(e){
         var t = e.target;
         if (!t || !t.closest) return;
         var s = t.closest(".subnav button");
         var id = s ? s.dataset.doc : null;
         if (!id) {
             var b = t.closest("button.tab");
-            if (!b) return;
+            if (!b || !tabs.contains(b)) return;
             /* 129차~ 셸: 상단 탭은 언제나 그 그룹의 첫 문서. 그 전 셸: 마지막으로 보던 문서 */
             id = OPT.firstDoc ? (GROUPS[b.dataset.tab] || [])[0] : LAST[b.dataset.tab];
             if (!id) return;
         }
         if (OWNER[id]) LAST[OWNER[id]] = id;       // 셸과 같은 상태를 유지한다
-        if (loaded[id] || !PARTS[id]) return;      // 이미 있으면 셸에 그대로 넘긴다
+        if (loaded[real(id)] || !PARTS[real(id)]) return;      // 이미 있으면 셸에 그대로 넘긴다
         e.stopPropagation();
         e.preventDefault();
         openDoc(id);
@@ -270,6 +275,7 @@ ${S}>
         if (recovering) return;
         var id = null;
         try { id = localStorage.getItem("hle-hub-tab"); } catch(e) {}
+        if (id) id = real(id);
         if (!id || loaded[id] || !PARTS[id]) return;
         recovering = true;
         note("문서 여는 중…");
@@ -301,7 +307,7 @@ ${S}>
     /* LOG 드로어 등에서 쓰는 전역 진입점에도 같은 보호를 씌운다 */
     var shellShow = window.hubShow;
     window.hubShow = function(id){
-        if (!loaded[id] && PARTS[id]) { openDoc(id); return; }
+        if (!loaded[real(id)] && PARTS[real(id)]) { openDoc(id); return; }
         if (shellShow) shellShow(id);
     };
 
@@ -387,7 +393,13 @@ async function buildLang(srcPath, shellOut, lang, otherLang, label, title, base 
     }
     console.log("  탭 규칙: " + (firstDoc ? "그룹 첫 문서" : "마지막 문서") + (keep.length ? " · 보관 문서 " + keep.join(",") : "")
         + (groups ? " · 탭 " + Object.entries(groups).map(([g, d]) => g + "[" + d.join(",") + "]").join(" ") : " · 탭 목록 감지 못 함(고정값)"));
-    const runtime = hubRuntime(manifest, otherLang, label, title, { firstDoc, keep, groups });
+    // 425차~: var VS = {review:1, …} — 데이터 문서 안의 화면을 자료실 칩으로 둔 것. 조각이 없는 이름이라 db 로 이어 준다
+    let alias = null;
+    const vM = shell.match(/var VS = \{([^}]*)\}/);
+    if (vM && manifest.parts.db) { alias = {}; [...vM[1].matchAll(/([a-z0-9-]+)\s*:/g)].forEach(x => { if (!manifest.parts[x[1]]) alias[x[1]] = "db"; }); if (!Object.keys(alias).length) alias = null; }
+    if (alias) console.log("  문서 안 화면(칩만 따로): " + Object.keys(alias).join(",") + " → db");
+    if (groups) Object.values(groups).flat().forEach(d => { if (!manifest.parts[d] && !(alias && alias[d])) console.log("  ⚠ 탭 목록의 " + d + " 는 조각도 없고 이어 줄 문서도 모릅니다 — 셸 확인"); });
+    const runtime = hubRuntime(manifest, otherLang, label, title, { firstDoc, keep, groups, alias });
     // 132차 보정: 로그인 화면에서 이어받은 오프닝(.pre)은 `#hubIntro.pre.in .bg` 규칙이 더 강해서
     // `#hubIntro.out .bg` 소거가 안 먹고 주황 빛이 열린 뒤에도 남는다 → 원본이 .pre 열림을 직접 다룰 때까지 덧붙인다
     let shellIn = shell;
