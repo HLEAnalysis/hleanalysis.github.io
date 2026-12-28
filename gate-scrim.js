@@ -83,9 +83,9 @@
                 + ".ov .tll{margin-top:10px}.ov .tl{display:grid;grid-template-columns:44px 58px 60px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px;border-left:3px solid #59616c;border-bottom:1px solid rgba(255,255,255,.04)}.ov .tl.us{border-left-color:#f37321}.ov .tl .ty{font-size:12px;font-weight:700;color:#bdb9ae}.ov .tl .who{font-weight:700;color:#bdb9ae;overflow-wrap:anywhere}.ov .tl.us .who{color:#f5a06b}.ov .tl .tx{overflow-wrap:anywhere}.ov .fg2{margin:8px 0 4px;padding:6px 10px;border-radius:9px;background:rgba(243,115,33,.09)}.ov .its .sold{opacity:.4;display:inline-flex}"
                 + ".ov .bl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .bs{display:flex;flex-wrap:wrap;gap:6px 10px}.ov .b1 small{display:block;color:#9a968c;font-size:11.5px}.ov .b1 .its{flex-wrap:wrap}"
                 + ".ov .mapw{display:grid;grid-template-columns:minmax(0,440px) minmax(200px,1fr);gap:18px}.ov .map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d0d0d}.ov .map>img{width:100%;height:100%;display:block;opacity:.75}.ov .kd,.ov .pd{position:absolute;transform:translate(-50%,-50%)}.ov .kd{padding:0 5px;border-radius:8px;font-size:11.5px;font-weight:800;color:#160c05;background:#f58a45;box-shadow:0 0 0 1px rgba(0,0,0,.5)}.ov .kd.op{background:#c3c8d0}.ov .kd:hover{z-index:2}.ov .pd img{display:block;width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #aab2bd}.ov .pd.us img{border-color:#f37321}.ov input[type=range]{accent-color:#f37321;padding:0;border:0;background:none}"
-                + ".ov .rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ov .rvt{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.ov .rvt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}.ov .tag.rvd{background:rgba(243,115,33,.18);color:#f5a06b}"
+                + ".ov .rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ov .rvt{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.ov .rvt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}.ov .db{display:grid;grid-template-columns:112px minmax(0,1fr) 104px;gap:10px;align-items:center;padding:4px 0}.ov .dbn{min-width:0}.ov .dbb{display:flex;height:14px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}.ov .dbb i{display:block;height:100%}.ov .d0{background:#e8793a}.ov .d1{background:#6f8ff5}.ov .d2{background:#e6e3da}.ov .dbv{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.ov .lg{display:flex;gap:14px;margin-top:8px;font-size:12px;color:#9a968c}.ov .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ov .allst{margin-top:14px}.ov .allst .br{border-left:1px solid rgba(255,255,255,.14)}.ov .allst th img{width:22px;height:22px;border-radius:6px}.ov .rul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}.ov .ruo{display:grid;grid-template-columns:112px auto minmax(0,1fr);gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}.ov .rur{flex-wrap:wrap}.ov .ics img.ru{background:#0f0f0f;border-radius:50%}.ov .rp{align-items:center}.ov .tag.rvd{background:rgba(243,115,33,.18);color:#f5a06b}"
                 + "@media (max-width:760px){.ov .pn{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}.ov .hd{flex-wrap:wrap;gap:8px;padding:10px 12px}.ov .tabs{order:3;width:100%;margin:0}.ov .bd{padding:14px 12px 24px}"
-                + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .rv,.ov .mapw{grid-template-columns:minmax(0,1fr)}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
+                + ".ov .teams{grid-template-columns:1fr}.ov .grid{grid-template-columns:1fr}.ov .hide-s{display:none}.ov .v2,.ov .rv,.ov .mapw,.ov .rul{grid-template-columns:minmax(0,1fr)}.ov .db{grid-template-columns:104px minmax(0,1fr) 92px;gap:7px}.ov .ruo{grid-template-columns:104px auto minmax(0,1fr);gap:7px}.ov .snav{top:-14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov .snav button{flex:none}.ov .gh .vs{font-size:20px}.ov .tl{grid-template-columns:40px 48px minmax(0,1fr);gap:6px}.ov .tl .who{display:none}.ov .bl{grid-template-columns:minmax(0,1fr);gap:5px}.ov .tb{grid-template-columns:52px 1fr 66px 1fr 52px;gap:6px}.ov .dc{padding:5px 6px;gap:6px}.ov .km>div{grid-template-columns:40px 84px 1fr}.ov input,.ov select,.ov textarea{font-size:16px}}";
 
             function scrimInit() {
                 if (!(ST && (ST.tier === "team1" || ST.tier === "both" || ST.tier === "admin"))) return;
@@ -100,7 +100,7 @@
                     const vs = await (await fetch("https://ddragon.leagueoflegends.com/api/versions.json")).json();
                     SCR.ddv = vs[0];
                     const d = (await (await fetch("https://ddragon.leagueoflegends.com/cdn/" + SCR.ddv + "/data/ko_KR/champion.json")).json()).data;
-                    SCR.champs = Object.values(d).map((c) => ({ id: c.id, nm: c.name })).sort((a, b) => a.nm.localeCompare(b.nm, "ko"));
+                    SCR.champs = Object.values(d).map((c) => ({ id: c.id, nm: c.name, key: c.key })).sort((a, b) => a.nm.localeCompare(b.nm, "ko"));
                 } catch (e) { SCR.champs = []; }
                 SCR.champs.forEach((c) => { SCR.byId[c.id] = c; });
                 return SCR.champs;
@@ -236,7 +236,8 @@
                 const vs = scrGroup(rows, (r) => (r.opp_picks || []).filter(Boolean)).map((g) => Object.assign(g, { lab: '<span class="ch">' + scrImg(g.k) + esc(scrNm(g.k)) + "</span>" }));
                 const cnt = (key) => { const m = {}; rows.forEach((r) => (r[key] || []).forEach((c) => { if (c) m[c] = (m[c] || 0) + 1; })); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 12); };
                 const banCard = (title, list) => '<div class="card"><h4>' + title + "</h4>" + (list.length ? '<div class="row">' + list.map(([c, k]) => '<span class="ch" style="min-width:120px">' + scrImg(c) + esc(scrNm(c)) + ' <span class="mut">' + k + "</span></span>").join("") + "</div>" : '<div class="mut">없음</div>') + "</div>";
-                h += '<div class="grid">' + gLane + tbl("우리 챔피언", ours, "챔피언", 20) + tbl("상대별", byOpp, "상대") + tbl("패치별", byPatch, "패치") + tbl("상대가 고른 챔피언", vs, "챔피언", 15)
+                const dsR = rows.filter((r) => r.sum && r.sum.ds), dLane = dsR.length ? '<div class="card"><h4>챔피언 피해 비중 <span class="mut">' + dsR.length + '세트 평균 · 우리 팀 안에서</span></h4><table><tbody>' + [0, 1, 2, 3, 4].map((i) => "<tr><td>" + SCR_LK[i] + '</td><td class="n">' + (dsR.reduce((s, r) => s + r.sum.ds[i], 0) / dsR.length).toFixed(1) + "%</td></tr>").join("") + "</tbody></table></div>" : "";
+                h += '<div class="grid">' + gLane + dLane + tbl("우리 챔피언", ours, "챔피언", 20) + tbl("상대별", byOpp, "상대") + tbl("패치별", byPatch, "패치") + tbl("상대가 고른 챔피언", vs, "챔피언", 15)
                     + banCard("상대가 우리에게 건 밴", cnt("opp_bans")) + banCard("우리가 건 밴", cnt("our_bans")) + "</div>";
                 bd.innerHTML = h; scrSumBind(bd);
             }
@@ -281,7 +282,7 @@
                 const r = SCR.rows.find((x) => x.id === id); if (!r) { SCR.view = null; scrList(bd); return; }
                 let g = null, bad = "";
                 bd.innerHTML = '<div class="empty">불러오는 중…</div>';
-                try { await Promise.all([scrFull(r), scrItems()]); if (r.detail && r.detail.src === "grid" && r.detail.z) g = await scrUnz(r.detail.z); }
+                try { await Promise.all([scrFull(r), scrItems(), scrRunes()]); if (r.detail && r.detail.src === "grid" && r.detail.z) g = await scrUnz(r.detail.z); }
                 catch (e) { if (r.detail === undefined) { bd.innerHTML = '<div class="empty"><b class="err">자세한 기록을 불러오지 못했습니다.</b>' + esc(e.message || e) + '<br><br><button class="btn" data-a="back">← 목록</button></div>'; bd.querySelector("[data-a=back]").onclick = () => { SCR.view = null; scrList(bd); scrFixImgs(bd); }; return; } bad = "자세한 기록을 펼치지 못했습니다(" + (e.message || e) + ")"; }
                 if (SCR.view !== id || SCR.tab !== "list") return;
                 const sm = (r.detail && r.detail.sum) || {}, C = g ? Object.assign(scrCtx(g, r), { w: bd.clientWidth - 40 }) : null;
@@ -289,7 +290,7 @@
                     + '<div class="slots">' + SCR_POS.map((p, i) => '<div class="slot' + (picks[i] ? " on" : "") + '">' + (picks[i] ? scrImg(picks[i]) + esc(scrNm(picks[i])) : "") + '<span class="mut">' + p + "</span></div>").join("") + "</div>"
                     + '<div style="margin-top:10px" class="mut">밴 <span class="ics">' + (bans || []).map((c) => scrImg(c)).join("") + "</span>" + ((bans || []).length ? "" : " 없음") + "</div></div>";
                 const other = r.side === "blue" ? "red" : r.side === "red" ? "blue" : "", ser = SCR.rows.filter((x) => x.played_on === r.played_on && x.opp === r.opp).sort((a, b) => (a.set_no || 99) - (b.set_no || 99) || a.id - b.id);
-                const chip = [r.side ? '<span class="side ' + r.side + '">우리 ' + (r.side === "blue" ? "블루" : "레드") + "</span>" : "", sm.fp === true ? "선픽" : sm.fp === false ? "후픽" : "", g ? (g.est ? "약 " : "") + scrMS(g.dur) : r.dur_min ? r.dur_min + "분" : "", r.patch ? "패치 " + esc(r.patch) : "", sm.t ? sm.t + " 시작" : ""].filter(Boolean).map((x) => (x[0] === "<" ? x : '<span class="tag">' + x + "</span>")).join("");
+                const chip = [r.side ? '<span class="side ' + r.side + '">우리 ' + (r.side === "blue" ? "블루" : "레드") + "</span>" : "", sm.fp === true ? "선픽" : sm.fp === false ? "후픽" : "", g ? scrMS(g.wd || g.dur) : r.dur_min ? r.dur_min + "분" : "", r.patch ? "패치 " + esc(r.patch) : "", sm.t ? sm.t + " 시작" : ""].filter(Boolean).map((x) => (x[0] === "<" ? x : '<span class="tag">' + x + "</span>")).join("");
                 let h = '<div class="row" style="margin-bottom:10px"><button class="btn" data-a="back">← 목록</button>' + (scrMine(r) ? '<span style="margin-left:auto" class="row"><button class="btn" data-a="edit">수정</button><button class="btn del" data-a="del">삭제</button></span>' : "") + "</div>"
                     + '<div class="mut">' + esc(r.played_on) + (r.set_no ? " · " + r.set_no + "세트" : "") + '</div><div class="gh"><b class="vs">한화생명 <small>vs</small> ' + esc(r.opp) + '</b><span class="res ' + (r.result === "W" ? "w" : "l") + '">' + (r.result === "W" ? "승리" : "패배") + "</span>" + (g ? '<span class="mut">킬 ' + C.A.k + " : " + C.B.k + " · 골드 " + scrK(C.A.gold) + " : " + scrK(C.B.gold) + "</span>" : "") + '</div><div class="row" style="gap:6px">' + chip + "</div>";
                 if (ser.length > 1) h += '<div class="row serb"><span class="mut">같은 날 ' + ser.filter((x) => x.result === "W").length + " : " + ser.filter((x) => x.result !== "W").length + "</span>" + ser.map((x, i) => '<button type="button" class="sg ' + (x.result === "W" ? "W" : "L") + '" data-see="' + x.id + '"' + (x.id === r.id ? ' aria-current="true"' : "") + ">" + (x.set_no || i + 1) + "</button>").join("") + "</div>";
@@ -339,7 +340,7 @@
                 const tagsAll = [...new Set((SCR.rows || []).flatMap((r) => r.tags || []))].slice(0, 30);
                 const seg = (k, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button type="button" class="' + v + '" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (F[k] === v) + '">' + t + "</button>").join("") + "</div>";
                 const slots = (k, ban) => '<div class="slots' + (ban ? " ban" : "") + '">' + F[k].map((c, i) => '<button type="button" class="slot' + (c ? " on" : "") + '" data-k="' + k + '" data-i="' + i + '" aria-label="' + (ban ? "밴 " + (i + 1) : SCR_POS[i]) + (c ? " — " + esc(scrNm(c)) : " — 비어 있음") + '">' + (c ? scrImg(c) + esc(scrNm(c)) : "") + '<span class="mut">' + (ban ? "밴 " + (i + 1) : SCR_POS[i]) + "</span></button>").join("") + "</div>";
-                const gridCard = F.id ? "" : '<div class="card" style="margin-bottom:14px"><h4>GRID 파일로 기록</h4><div class="drop" tabindex="0" data-a="drop"><b>events_번호_grid.jsonl.zip</b> 파일을 여기에 끌어 놓으세요 · 여러 경기를 한꺼번에 넣어도 됩니다<div style="margin-top:10px"><button type="button" class="btn pri" data-a="file">파일 고르기</button></div><input type="file" accept=".zip,.jsonl,.json" multiple hidden data-a="fi"></div><div data-a="gridbox"></div></div>';
+                const gridCard = F.id ? "" : '<div class="card" style="margin-bottom:14px"><h4>GRID 파일로 기록</h4><div class="drop" tabindex="0" data-a="drop">경기마다 <b>events_…_grid.jsonl.zip</b> 과 <b>end_state_summary_riot_….json</b> 두 파일을 여기에 끌어 놓으세요 · 여러 경기를 한꺼번에 넣어도 됩니다<div style="margin-top:10px"><button type="button" class="btn pri" data-a="file">파일 고르기</button></div><input type="file" accept=".zip,.jsonl,.json" multiple hidden data-a="fi"></div><div data-a="gridbox"></div></div>';
                 let h = gridCard + (F.id ? "" : '<details class="card gman"' + (SCR.man ? " open" : "") + '><summary>파일이 없는 경기 직접 적기</summary><div style="margin-top:14px">') + (F.id ? '<div class="row" style="margin-bottom:12px"><b style="color:#f5c7a6">기록 수정 중</b><span class="mut">' + esc(F.played_on) + " · " + esc(F.opp) + "</span></div>" : "")
                     + '<div class="fg"><label class="f">날짜<input type="date" data-k="played_on" value="' + esc(F.played_on) + '" required></label>'
                     + '<label class="f">상대<input data-k="opp" list="hle-scrim-opps" value="' + esc(F.opp) + '" maxlength="40" placeholder="팀 이름" required></label>'
@@ -411,15 +412,16 @@
                 return out;
             }
             /* 글(jsonl) → { games: [...] } · champ(영문 이름) → 챔피언 id · item(영문 이름) → 아이템 번호 또는 이름 */
-            function scrGridParse(text, champ, item) {
+            function scrGridParse(text, champ, item, fix) {   // fix[경기 번호] = 끊긴 시계를 몇 초 당길지
                 const T = (s) => Date.parse(s) / 1000, ev = [];
                 text.split("\n").forEach((l) => { l = l.trim(); if (!l) return; let m; try { m = JSON.parse(l); } catch (e) { throw new Error("GRID 사건 파일(events_…_grid)이 아닙니다"); } (m.events || []).forEach((x) => ev.push({ t: T(m.occurredAt), sid: m.seriesId, type: x.type, a: x.actor || {}, g: x.target || {}, st: x.seriesState, d: x.seriesStateDelta })); });
                 if (!ev.length || !ev.some((x) => x.st)) throw new Error("GRID 사건 파일(events_…_grid)이 아닙니다");
                 const by = new Map();
                 ev.forEach((x) => { const gs = x.st && x.st.games; if (!gs || !gs.length) return; const g = gs[gs.length - 1]; if (!by.has(g.id)) by.set(g.id, []); by.get(g.id).push(Object.assign(x, { G: g })); });
-                return [...by.values()].map((L) => scrGridGame(L, champ, item)).filter(Boolean);
+                return [...by.values()].map((L) => scrGridGame(L, champ, item, fix || {})).filter(Boolean);
             }
-            function scrGridGame(L, champ, item) {
+            function scrGridGame(L, champ, item, fix) {
+                const gid = ((L[0].st && L[0].st.id) || L[0].sid) + "-" + (L[0].G.sequenceNumber || 1);
                 const isFull = (g) => g.teams && g.teams.length === 2 && g.teams.every((t) => (t.players || []).length === 5 && t.players.every((p) => p.unitKills && p.character));
                 const full = L.filter((x) => isFull(x.G)); if (!full.length) return null;
                 const last = full[full.length - 1], G = last.G, warn = [];
@@ -437,8 +439,8 @@
                     full.forEach((x) => (x.G.nonPlayerCharacters || []).forEach((n) => { if (n.respawnClock && !(n.id in clk)) clk[n.id] = n.respawnClock.id; }));
                     const seen = {}; L.forEach((x) => { if (!/^game-respawned-ATierNPC$/.test(x.type) || x.t < op) return; const c = clk[x.g.id]; if (!c || !init[c] || seen[c] || !/Drake|voidGrub/i.test(x.g.id)) return; seen[c] = 1; an.push(x.t - start - init[c] - closed); });
                     an.sort((a, b) => a - b); const u = an.length ? an[an.length >> 1] : null;
-                    if (u !== null && u >= 0 && u < end - op) { ps.push([op, op + u]); est = true; warn.push("일시정지 하나의 재개 시각이 파일에 없어, 경기 시간은 첫 용 · 유충이 나온 때로 되짚은 값입니다(몇 초 차이 날 수 있음)"); }
-                    else { est = true; warn.push("일시정지 하나의 재개 시각이 파일에 없어, 경기 시간에 멈춘 시간이 섞였을 수 있습니다"); }
+                    if (u !== null && u >= 0 && u < end - op) { ps.push([op, op + Math.max(0, u + (fix[gid] || 0))]); est = true; }
+                    else est = true;
                 }
                 const gt = (t) => { let s = t - start; ps.forEach(([a, b]) => { if (t > a) s -= Math.min(t, b) - a; }); return Math.max(0, s); };
                 const dur = Math.round(gt(end));
@@ -470,10 +472,11 @@
                     });
                 });
                 /* 밴픽 순서 */
-                const order = (G.draftActions || []).slice().sort((a, b) => a.sequenceNumber - b.sequenceNumber).map((d) => [d.type === "ban" ? "b" : "p", sideOf[d.drafter.id] === "blue" ? "b" : "r", cid(d.draftable.name)]);
-                ["b", "r"].forEach((s) => { const n = order.filter((o) => o[0] === "b" && o[1] === s).length; if (n && n < 5) warn.push((s === "b" ? "블루" : "레드") + " 팀 밴이 " + n + "개만 적혀 있습니다(건너뛴 밴이거나 파일에 빠짐)"); });
+                let order = (G.draftActions || []).slice().sort((a, b) => a.sequenceNumber - b.sequenceNumber).map((d) => [d.type === "ban" ? "b" : "p", sideOf[d.drafter.id] === "blue" ? "b" : "r", cid(d.draftable.name)]);
                 const dp = order.filter((o) => o[0] === "p").map((o) => o[1] + o[2]).sort().join(), pp = players.map((p) => p.s + p.c).sort().join();
                 if (order.length && dp !== pp) warn.push("밴픽 기록의 픽과 실제 경기 챔피언이 다릅니다 — 다시 만든 방일 수 있습니다");
+                const fp0 = (order.find((o) => o[0] === "p") || [])[1] || ""; order = scrOrder(order, fp0);
+                const wm = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?$/.exec(G.duration || ""), wd = wm ? Math.floor((+wm[1] || 0) * 3600 + (+wm[2] || 0) * 60 + (+wm[3] || 0)) : 0;   // 파일에 적힌 경기 시간
                 /* 시간대별: 골드는 앞뒤 사건 사이를 곧은 선으로 잇는다 */
                 const ser = (list, get) => list.map((x) => { const r = Array(10).fill(null); (x.G.teams || []).forEach((t) => (t.players || []).forEach((p) => { const v = get(p); if (p.id in idx && v !== undefined && v !== null) r[idx[p.id]] = v; })); return [gt(x.t), r]; }).filter(([t, r]) => r.every((v) => v !== null));
                 const on = L.filter((x) => x.t >= start), gS = ser(on, (p) => p.totalMoneyEarned);
@@ -517,7 +520,75 @@
                     pos1.push(lp.map((v) => (v ? v.slice() : null)));
                 }
                 const snap = []; full.forEach((x) => { if (x.t < start || x.t > end + 1) return; const t = Math.round(gt(x.t)), r = Array(10); x.G.teams.forEach((tm) => tm.players.forEach((p) => { r[idx[p.id]] = [p.totalMoneyEarned, cs(p), p.experiencePoints || 0, p.kills, p.deaths, p.killAssistsGiven, p.damageDealt, p.damageTaken, Math.round(p.visionScore || 0)]; })); if (r.filter(Boolean).length < 10) return; const o = snap[snap.length - 1]; if (o && t - o[0] < 20) o[1] = r; else snap.push([t, r]); });
-                return { id: sid + "-" + (G.sequenceNumber || 1), start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pos: pos1, snap, warn: [...new Set(warn)] };
+                return { id: gid, start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, wd, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pos: pos1, snap, warn: [...new Set(warn)] };
+            }
+            /* ── Riot 경기 끝 요약(end_state_summary_riot_….json) 합치기(12/28 · 사용자가 GRID 에서 함께 받음) ──
+               GRID 사건 파일은 중간에 사건이 빠질 때가 있어(킬 수가 실제보다 적음) 마지막 수치 · 밴 · 경기 시간은 이 파일 값을 쓴다. 계정 번호(puuid · summonerId)는 담지 않는다. */
+            const SCR_RX = /^(puuid|summoner(Id|Level|Name)|profileIcon|participantId|teamId|championId|championName|item\d|roleBoundItem|spell[12]Id|summoner[12]Id|win|placement|eligible|gameEnded|riotId|playerAugment|PlayerScore|playerSubteam|subteam|team(Early|IGNB)|was|causedGame|positionAssigned|selectedRole|perks|timePlayed)/;
+            function scrRiotIn(o, champ) {
+                if (!o || !Array.isArray(o.participants) || o.participants.length !== 10 || !Array.isArray(o.teams) || !o.gameDuration) return null;
+                const P = o.participants.map((p) => ({ s: p.teamId === 100 ? "b" : "r", c: champ(p.championName), p })), byKey = {}; (SCR.champs || []).forEach((c) => { byKey[c.key] = c.id; });
+                const bans = []; o.teams.forEach((t) => (t.bans || []).forEach((b) => bans.push([b.pickTurn, t.teamId === 100 ? "b" : "r", b.championId > 0 ? byKey[b.championId] || "" : ""]))); bans.sort((a, b) => a[0] - b[0]);
+                return { t: o.gameStartTimestamp || o.gameCreation, dur: Math.floor(o.gameDuration), P, bans, teams: o.teams, set: P.map((x) => x.s + x.c).sort().join() };
+            }
+            const scrRiotFit = (g, R) => g.players.map((p) => p.s + p.c).sort().join() === R.set && Math.abs(Date.parse(g.start) - R.t) < 18e5;
+            /* 사건 파일의 시계가 끊긴 경기: Riot 이 적은 첫 용 · 첫 포탑 · 첫 바론 시각과 견줘 몇 초 어긋났는지 */
+            function scrRiotOff(g, R) {
+                const v = (k) => [...new Set(R.P.map((x) => Math.round(((x.p.challenges || {})[k] || 0) * 10) / 10).filter(Boolean))], of = (k) => g.obj.filter((x) => x[2] === k).map((x) => x[0]), d = [];
+                [["earliestDragonTakedown", "dragon", 0], ["firstTurretKilledTime", "tower", 1], ["earliestBaron", "baron", 1]].forEach(([k, n, one]) => { const l = one ? of(n).slice(0, 1) : of(n); v(k).forEach((t) => { const c = l.map((x) => x - t).sort((a, b) => Math.abs(a) - Math.abs(b))[0]; if (c !== undefined && Math.abs(c) < 90) d.push(c); }); });
+                d.sort((a, b) => a - b); return d.length ? d[d.length >> 1] : g.dur - R.dur;
+            }
+            function scrRiotMerge(g, R) {
+                const at = g.players.map((p) => R.P.find((x) => x.s === p.s && x.c === p.c).p), N = (v) => (typeof v === "boolean" ? +v : v), keep = (v) => v.every((x) => typeof N(x) === "number") && v.some((x) => N(x)), st = {}, ch = {};
+                Object.keys(at[0]).forEach((k) => { if (SCR_RX.test(k)) return; const v = at.map((p) => p[k]); if (keep(v)) st[k] = v.map(N); });
+                const ck = new Set(); at.forEach((p) => Object.keys(p.challenges || {}).forEach((k) => ck.add(k))); ck.forEach((k) => { if (/^SWARM/.test(k)) return; const v = at.map((p) => (p.challenges || {})[k] || 0); if (keep(v)) ch[k] = v.map((x) => Math.round(N(x) * 100) / 100); });
+                const ru = at.map((p) => { const y = ((p.perks || {}).styles) || []; return { s: y.map((x) => x.style), r: y.flatMap((x) => (x.selections || []).map((z) => z.perk)), t: Object.values((p.perks || {}).statPerks || {}) }; });
+                g.rt = { st, ch, ru, sp: at.map((p) => [p.summoner1Id || p.spell1Id, p.summoner1Casts || 0, p.summoner2Id || p.spell2Id, p.summoner2Casts || 0]), fb: at.findIndex((p) => p.firstBloodKill), fa: at.map((p, i) => (p.firstBloodAssist ? i : -1)).filter((i) => i >= 0), ft: at.findIndex((p) => p.firstTowerKill) };
+                g.players.forEach((q, i) => { const p = at[i]; Object.assign(q, { k: p.kills, d: p.deaths, a: p.assists, g: p.goldEarned, cs: p.totalMinionsKilled + p.neutralMinionsKilled, mn: p.totalMinionsKilled, jg: p.neutralMinionsKilled, xp: p.champExperience, dmg: p.totalDamageDealt, tk: p.totalDamageTaken, vs: Math.round(p.visionScore || 0), wd: p.wardsKilled, lv: p.champLevel, cd: p.totalDamageDealtToChampions, it: [0, 1, 2, 3, 4, 5, 6].map((n) => p["item" + n]).concat(p.roleBoundItem || 0).filter(Boolean) }); });
+                R.teams.forEach((t) => {
+                    const T = g.teams[t.teamId === 100 ? "blue" : "red"], O = t.objectives || {}, n = (k) => (O[k] ? O[k].kills : 0), l = g.players.filter((p) => p.s === (t.teamId === 100 ? "b" : "r")), S = (k) => l.reduce((s, p) => s + p[k], 0);
+                    Object.assign(T, { k: S("k"), d: S("d"), a: S("a"), gold: S("g"), cs: S("cs"), xp: S("xp"), dmg: S("dmg"), tk: S("tk"), vs: S("vs"), wd: S("wd"), cd: S("cd"), tower: n("tower"), inh: n("inhibitor"), dragon: n("dragon"), grub: n("horde"), herald: n("riftHerald"), baron: n("baron") });
+                });
+                if (R.bans.length === 10) g.order = scrOrder(g.order, g.fp, R.bans); g.dur = R.dur; g.est = false; delete g.wd;
+                const kt = g.teams.blue.d + g.teams.red.d, kn = g.kills.length; g.miss = Math.max(0, kt - kn);
+                const om = [["용", "dragon"], ["공허 유충", "grub"], ["전령", "herald"], ["바론", "baron"], ["포탑", "tower"]].map(([n, k]) => [n, g.teams.blue[k] + g.teams.red[k] - g.obj.filter((x) => x[2] === k).length]).filter((x) => x[1] > 0);
+                g.warn = g.warn.filter((w) => !/타임라인에|팀 밴이 \d|일시정지 하나/.test(w)); if (g.miss || om.length) g.warn.push("GRID 파일에 사건이 빠져 있어 타임라인에 " + [g.miss ? "킬 " + g.miss + "개(전체 " + kt + "개)" : ""].concat(om.map(([n, c]) => n + " " + c + "개")).filter(Boolean).join(" · ") + "이(가) 없습니다. 마지막 기록(킬 · 골드 · 피해 등)은 Riot 값이라 맞습니다.");
+                return g;
+            }
+            /* 밴 10칸을 채운다: 적히지 않은 밴 = 노밴(사용자 확인 12/28). bans = Riot 이 적은 [차례, 진영, 챔피언] */
+            function scrOrder(order, fp, bans) {
+                const pk = order.filter((x) => x[0] === "p"); if (pk.length !== 10) return order;
+                const a = fp || pk[0][1], b = a === "b" ? "r" : "b"; let B = bans;
+                if (!B) {
+                    const i = order.findIndex((x) => x[0] === "p"), one = order.slice(0, i), two = order.slice(i).filter((x) => x[0] === "b"), ps = (l, s, n) => { const v = l.filter((x) => x[1] === s).map((x) => x[2]); while (v.length < n) v.push(""); return v; };
+                    const a1 = ps(one, a, 3), b1 = ps(one, b, 3), a2 = ps(two, a, 2), b2 = ps(two, b, 2); if (a1.length > 3 || b1.length > 3 || a2.length > 2 || b2.length > 2) return order;
+                    B = [[1, a, a1[0]], [2, b, b1[0]], [3, a, a1[1]], [4, b, b1[1]], [5, a, a1[2]], [6, b, b1[2]], [7, b, b2[0]], [8, a, a2[0]], [9, b, b2[1]], [10, a, a2[1]]];
+                }
+                const f = (x) => ["b", x[1], x[2]]; return B.filter((x) => x[0] <= 6).map(f).concat(pk.slice(0, 6), B.filter((x) => x[0] > 6).map(f), pk.slice(6));
+            }
+            /* 룬 · 주문 이름과 그림(ddragon) — 아직 목록에 없는 새 룬은 이름만 */
+            const SCR_RU0 = { 8359: "도벽" };
+            async function scrRunes() {
+                if (SCR.runes) return SCR.runes; const R = {}, S = {};
+                try { const u = (f) => "https://ddragon.leagueoflegends.com/cdn/" + SCR.ddv + "/data/ko_KR/" + f + ".json", [r, s] = await Promise.all(["runesReforged", "summoner"].map(async (f) => (await fetch(u(f))).json())); r.forEach((y) => { R[y.id] = [y.name, y.icon]; y.slots.forEach((z) => z.runes.forEach((x) => { R[x.id] = [x.name, x.icon]; })); }); Object.values(s.data).forEach((x) => { S[x.key] = [x.name, x.image.full]; }); } catch (e) {}
+                return (SCR.runes = { R, S });
+            }
+            const scrRuNm = (id) => ((SCR.runes && SCR.runes.R[id]) || [])[0] || SCR_RU0[id] || "룬 " + id;
+            const scrRuImg = (id, t) => { const x = SCR.runes && SCR.runes.R[id]; t = esc(t || scrRuNm(id)); return x ? '<img class="ru" src="https://ddragon.leagueoflegends.com/cdn/img/' + x[1] + '" data-it="1" alt="' + t + '" title="' + t + '" loading="lazy">' : '<span class="itx" title="' + t + '">' + esc(scrRuNm(id)) + "</span>"; };
+            const scrSpImg = (id, n) => { const x = SCR.runes && SCR.runes.S[id]; return x ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/spell/" + x[1] + '" data-it="1" alt="' + esc(x[0]) + '" title="' + esc(x[0]) + " · " + n + '번 씀" loading="lazy">' : ""; };
+            /* 피해 */
+            const SCR_ST = [["st", "champLevel", "레벨"], ["st", "largestKillingSpree", "최다 연속 킬"], ["st", "largestMultiKill", "최다 다중 킬"], ["ch", "soloKills", "솔로 킬"], ["st", "totalDamageDealtToChampions", "챔피언 피해"], ["st", "physicalDamageDealtToChampions", "챔피언 피해 · 물리"], ["st", "magicDamageDealtToChampions", "챔피언 피해 · 마법"], ["st", "trueDamageDealtToChampions", "챔피언 피해 · 고정"], ["st", "totalDamageDealt", "전체 피해(미니언 · 몹 포함)"], ["st", "damageDealtToTurrets", "포탑 피해"], ["st", "damageDealtToEpicMonsters", "용 · 바론 등 피해"], ["st", "damageDealtToObjectives", "오브젝트 피해"], ["st", "totalDamageTaken", "받은 피해"], ["st", "physicalDamageTaken", "받은 피해 · 물리"], ["st", "magicDamageTaken", "받은 피해 · 마법"], ["st", "trueDamageTaken", "받은 피해 · 고정"], ["st", "damageSelfMitigated", "줄인 피해"], ["st", "totalHeal", "회복"], ["st", "totalHealsOnTeammates", "아군 회복"], ["st", "totalDamageShieldedOnTeammates", "아군 보호막"], ["st", "timeCCingOthers", "군중 제어(초)"], ["st", "totalTimeSpentDead", "죽어 있던 시간(초)"], ["st", "longestTimeSpentLiving", "가장 오래 산 시간(초)"], ["st", "goldEarned", "번 골드"], ["st", "goldSpent", "쓴 골드"], ["ch", "bountyGold", "현상금 골드"], ["st", "totalMinionsKilled", "미니언"], ["st", "neutralMinionsKilled", "정글 몹"], ["ch", "laneMinionsFirst10Minutes", "10분 라인 CS"], ["ch", "jungleCsBefore10Minutes", "10분 정글 CS"], ["ch", "maxCsAdvantageOnLaneOpponent", "맞라인 최대 CS 앞섬"], ["ch", "maxLevelLeadLaneOpponent", "맞라인 최대 레벨 앞섬"], ["st", "totalAllyJungleMinionsKilled", "자기 정글 몹"], ["st", "totalEnemyJungleMinionsKilled", "뺏은 정글 몹"], ["ch", "scuttleCrabKills", "바위게"], ["ch", "turretPlatesTaken", "포탑 방패"], ["st", "turretTakedowns", "포탑 관여"], ["ch", "dragonTakedowns", "용 관여"], ["ch", "baronTakedowns", "바론 관여"], ["st", "visionScore", "시야 점수"], ["st", "wardsPlaced", "와드 설치"], ["st", "wardsKilled", "와드 제거"], ["st", "visionWardsBoughtInGame", "제어 와드 구매"], ["ch", "controlWardTimeCoverageInRiverOrEnemyHalf", "제어 와드 유지율(강 · 상대 쪽)"], ["ch", "skillshotsHit", "논타깃 적중"], ["ch", "skillshotsDodged", "논타깃 회피"], ["st", "spell1Casts", "Q 사용"], ["st", "spell2Casts", "W 사용"], ["st", "spell3Casts", "E 사용"], ["st", "spell4Casts", "R 사용"], ["ch", "pickKillWithAlly", "아군과 끊어 낸 킬"], ["ch", "outnumberedKills", "수적으로 밀릴 때 킬"], ["ch", "teleportTakedowns", "순간이동 뒤 킬 관여"]];
+            const scrRt = (d, k) => (d.rt && (d.rt.st[k] || d.rt.ch[k])) || Array(10).fill(0);
+            function scrVD(C) {
+                const { d, off, oth } = C; if (!d.rt) return '<div class="mut">Riot 요약 파일(end_state_summary_riot_….json)을 함께 넣으면 챔피언 피해량 · 룬이 나옵니다.</div>';
+                const T = scrRt(d, "totalDamageDealtToChampions"), K = ["physicalDamageDealtToChampions", "magicDamageDealtToChampions", "trueDamageDealtToChampions"].map((k) => scrRt(d, k)), mx = Math.max(...T, 1), sm = (f) => T.slice(f, f + 5).reduce((a, b) => a + b, 0), G = (i) => d.players[i].g, min = d.dur / 60;
+                const col = (f) => '<div><h5><span class="' + (f === off ? "us" : "") + '">' + esc(f === off ? "우리" : C.them) + '</span> <small>합 ' + scrNum(sm(f)) + "</small></h5>" + [0, 1, 2, 3, 4].map((j) => { const i = f + j; return '<div class="db"><div class="dbn">' + C.pc(i) + '</div><div class="dbb" title="물리 ' + scrNum(K[0][i]) + " · 마법 " + scrNum(K[1][i]) + " · 고정 " + scrNum(K[2][i]) + '">' + K.map((k, n) => '<i class="d' + n + '" style="width:' + (100 * k[i] / mx).toFixed(2) + '%"></i>').join("") + '</div><div class="dbv"><b>' + scrNum(T[i]) + "</b> <span class=\"mut\">" + Math.round(100 * T[i] / (sm(f) || 1)) + "%</span></div></div>"; }).join("") + "</div>";
+                const rows = [["챔피언 피해 차", (i, e) => scrDG(T[i] - T[e])], ["분당 피해", (i, e) => Math.round(T[i] / min) + ' <span class="mut">vs ' + Math.round(T[e] / min) + "</span>"], ["골드당 피해", (i, e) => (T[i] / (G(i) || 1)).toFixed(2) + ' <span class="mut">vs ' + (T[e] / (G(e) || 1)).toFixed(2) + "</span>"], ["피해 비중", (i, e) => Math.round(100 * T[i] / (sm(off) || 1)) + '% <span class="mut">vs ' + Math.round(100 * T[e] / (sm(oth) || 1)) + "%</span>"]].concat([["포탑 피해", "damageDealtToTurrets"], ["받은 피해", "totalDamageTaken"], ["줄인 피해", "damageSelfMitigated"], ["군중 제어(초)", "timeCCingOthers"]].map(([n, k]) => { const v = scrRt(d, k); return [n, (i, e) => scrNum(v[i]) + ' <span class="mut">vs ' + scrNum(v[e]) + "</span>"]; }));
+                let h = '<div class="v2">' + col(off) + col(oth) + '</div><div class="lg"><span><i class="d0"></i>물리</span><span><i class="d1"></i>마법</span><span><i class="d2"></i>고정</span></div><h5>맞라인 비교 <small>우리 vs 상대</small></h5><div style="overflow-x:auto"><table class="gt"><thead><tr><th>라인</th><th>맞상대</th>' + rows.map((r) => '<th class="n">' + r[0] + "</th>").join("") + "</tr></thead><tbody>" + [0, 1, 2, 3, 4].map((j) => "<tr><td>" + SCR_LK[j] + "</td><td>" + '<span class="ics">' + C.ic(off + j) + '</span> <span class="mut">vs</span> <span class="ics">' + C.ic(oth + j) + "</span>" + "</td>" + rows.map((r) => '<td class="n">' + r[1](off + j, oth + j) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+                const I = [0, 1, 2, 3, 4].map((j) => off + j).concat([0, 1, 2, 3, 4].map((j) => oth + j)), L = SCR_ST.filter(([a, k]) => d.rt[a] && d.rt[a][k]), fm = (v) => (Number.isInteger(v) ? scrNum(v) : v.toFixed(2));
+                h += '<details class="allst"><summary>경기 끝 기록 모두 보기 <span class="mut">' + L.length + '가지</span></summary><div style="overflow-x:auto"><table class="gt"><thead><tr><th>기록</th>' + I.map((i, n) => '<th class="n' + (n === 5 ? " br" : "") + '">' + C.ic(i) + "<br>" + C.nm(i) + "</th>").join("") + "</tr></thead><tbody>" + L.map(([a, k, n]) => { const v = d.rt[a][k], m = Math.max(...v); return "<tr><td>" + n + "</td>" + I.map((i, x) => '<td class="n' + (x === 5 ? " br" : "") + '">' + (v[i] === m && m > 0 ? "<b>" + fm(v[i]) + "</b>" : fm(v[i])) + "</td>").join("") + "</tr>"; }).join("") + '</tbody></table></div><div class="mut nt">굵은 글씨 = 열 명 중 가장 높음</div></details>';
+                h += '<h5>룬 · 주문</h5><div class="rul">' + [0, 1, 2, 3, 4].flatMap((j) => [off + j, oth + j]).map((i) => { const r = d.rt.ru[i], s = d.rt.sp[i]; return '<div class="ruo"><div>' + C.pc(i) + '</div><span class="ics">' + scrSpImg(s[0], s[1]) + scrSpImg(s[2], s[3]) + '</span><span class="ics its rur">' + r.r.map((x) => scrRuImg(x)).join("") + "</span></div>"; }).join("") + "</div>";
+                return h;
             }
             /* ── GRID 기록 화면 ── */
             const SCR_LK = ["탑", "정글", "미드", "원딜", "서폿"], SCR_OK = { tower: "포탑", inhibitor: "억제기", dragon: "용", grub: "유충", herald: "전령", baron: "바론", atakhan: "아타칸" };
@@ -533,6 +604,7 @@
                 return (SCR.items = { by, ko });
             }
             const SCR_IT0 = { "Eye of the Herald": "전령의 눈" };
+            const scrItQ = (v) => typeof v === "number" && /퀘스트 보상/.test((SCR.items && SCR.items.ko[v]) || "");   // 라인 임무 보상 칸은 아이템 줄에서 뺀다
             const scrItImg = (v) => typeof v === "number" ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + SCR.ddv + "/img/item/" + v + '.png" data-it="1" alt="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" title="' + esc((SCR.items && SCR.items.ko[v]) || v) + '" loading="lazy">' : '<span class="itx" title="' + esc(SCR_IT0[v] || v) + '">' + esc(SCR_IT0[v] || v) + "</span>";
             /* 읽은 경기 → 표 한 줄 */
             function scrGridOur(g) {
@@ -543,42 +615,57 @@
                 const opp = our === "blue" ? "red" : "blue", o = our[0], pk = (s) => g.players.filter((p) => p.s === s[0]).map((p) => p.c), bn = (s) => g.order.filter((x) => x[0] === "b" && x[1] === s[0]).map((x) => x[2]).filter(Boolean);
                 const d = new Date(Date.parse(g.start) + 324e5).toISOString(), v = /^(\d+)\.(\d+)/.exec(g.ver || ""), off = o === "b" ? 0 : 5, lead = (m) => g.at[m] ? [0, 1, 2, 3, 4].map((i) => g.at[m].g[off + i] - g.at[m].g[5 - off + i]) : null;
                 const detail = { v: 3, src: "grid", grid: { id: g.id, start: g.start, ver: g.ver }, our,
-                    sum: { fp: g.fp ? g.fp === o : null, g10: lead(10), g15: lead(15), g20: lead(20), t: d.slice(11, 16), dur: g.dur, est: g.est ? 1 : 0 } };
-                return { played_on: d.slice(0, 10), opp: scrOppNm(g.teams[opp].name), set_no: null, patch: v ? (+v[1] < 20 ? +v[1] + 10 : +v[1]) + "." + (+v[2]) : null, side: our, result: g.win === our ? "W" : "L", dur_min: Math.max(5, Math.min(90, Math.round(g.dur / 60))),
+                    sum: { fp: g.fp ? g.fp === o : null, g10: lead(10), g15: lead(15), g20: lead(20), t: d.slice(11, 16), dur: g.wd || g.dur, rt: g.rt ? 1 : 0, ds: g.rt ? [0, 1, 2, 3, 4].map((i) => Math.round(1000 * g.players[off + i].cd / (g.teams[our].cd || 1)) / 10) : null } };
+                return { played_on: d.slice(0, 10), opp: scrOppNm(g.teams[opp].name), set_no: null, patch: v ? (+v[1] < 20 ? +v[1] + 10 : +v[1]) + "." + (+v[2]) : null, side: our, result: g.win === our ? "W" : "L", dur_min: Math.max(5, Math.min(90, Math.round((g.wd || g.dur) / 60))),
                     our_picks: pk(our), opp_picks: pk(opp), our_bans: bn(our), opp_bans: bn(opp), tags: [], note: null, shots: [], detail };
             }
             async function scrGridFiles(files) {
-                const G = SCR.grid || (SCR.grid = { list: [], errs: [] }); G.busy = true; G.errs = []; scrGridDraw();
+                const G = SCR.grid || (SCR.grid = { list: [], errs: [], riot: [] }); G.busy = true; G.errs = []; scrGridDraw();
                 await scrChamps(); const it = await scrItems(), ids = {}; SCR.champs.forEach((c) => { ids[scrNorm(c.id)] = c.id; });
                 const champ = (n) => { const k = scrNorm(n); return SCR_ALIAS[k] || ids[k] || (SCR.champs.length ? "" : String(n).replace(/[^A-Za-z]/g, "")); }, item = (n) => it.by[scrNorm(n)] || String(n).slice(0, 40);
                 for (const f of files) {
                     try {
                         const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, Math.min(4, buf.byteLength)), zip = h[0] === 0x50 && h[1] === 0x4b;
                         const parts = zip ? (await scrUnzip(buf)).filter(([n]) => /\.jsonl?$/i.test(n)) : [[f.name, new Uint8Array(buf)]];
-                        if (!parts.length) throw new Error("안에 읽을 파일(jsonl)이 없습니다");
+                        if (!parts.length) throw new Error("안에 읽을 파일이 없습니다");
                         for (const [, b] of parts) {
-                            const gs = scrGridParse(new TextDecoder().decode(b), champ, item);
+                            const txt = new TextDecoder().decode(b); let one = null; if (/^\s*\{/.test(txt) && /"participants"\s*:/.test(txt.slice(0, 4e5)) && !/"seriesState/.test(txt.slice(0, 4e5))) { try { one = scrRiotIn(JSON.parse(txt), champ); } catch (e) {} }
+                            if (one) { G.riot = G.riot.filter((x) => x.set !== one.set || x.t !== one.t).concat(Object.assign(one, { file: f.name })); continue; }
+                            const gs = scrGridParse(txt, champ, item);
                             if (!gs.length) throw new Error("경기 기록이 들어 있지 않습니다(시작하지 않은 방)");
-                            gs.forEach((g) => { const our = scrGridOur(g); G.list = G.list.filter((x) => x.g.id !== g.id); G.list.push({ g, our, on: g.done, file: f.name }); });
+                            gs.forEach((g) => { const our = scrGridOur(g); G.list = G.list.filter((x) => x.g.id !== g.id); G.list.push({ g, our, on: g.done, file: f.name, txt }); });
                         }
                     } catch (e) { G.errs.push([f.name, e.message || String(e)]); }
                 }
+                for (const R of G.riot.slice()) {   // 짝 맞추기: 같은 챔피언 열 명 · 시작 시각 30분 안
+                    let x = G.list.find((y) => scrRiotFit(y.g, R));
+                    if (!x) {   // 사건 파일은 이미 저장했고 요약만 나중에 넣은 때
+                        try { await scrLoad(); for (const r of SCR.rows.filter((r) => r.gid && r.side && [[r.side[0], r.our_picks], [r.side === "blue" ? "r" : "b", r.opp_picks]].flatMap(([s, l]) => (l || []).map((c) => s + c)).sort().join() === R.set)) { await scrFull(r); const g = await scrUnz(r.detail.z); if (scrRiotFit(g, R)) { x = { g, our: r.detail.our, on: true, file: R.file }; G.list.push(x); break; } } } catch (e) {}
+                        if (!x) continue;
+                    }
+                    try {
+                        if (x.g.est && x.txt) { const f = {}; f[x.g.id] = scrRiotOff(x.g, R); x.g = scrGridParse(x.txt, champ, item, f).find((g) => g.id === x.g.id) || x.g; }
+                        scrRiotMerge(x.g, R); G.riot = G.riot.filter((y) => y !== R);
+                    } catch (e) { G.errs.push([R.file, "합치지 못했습니다: " + (e.message || e)]); }
+                }
+                G.riot.forEach((R) => G.errs.push([R.file, "짝이 되는 GRID 파일(events_…_grid)을 함께 넣어 주세요"]));
                 G.list.sort((a, b) => a.g.start.localeCompare(b.g.start)); G.busy = false; scrGridDraw();
             }
             const scrGridSaved = (id) => (SCR.rows || []).find((r) => r.gid === id);
             function scrGridDraw() {
                 const R = scrR(), box = R && R.querySelector("[data-a=gridbox]"); if (!box) return;
-                const G = SCR.grid || { list: [], errs: [] };
+                const G = SCR.grid || { list: [], errs: [], riot: [] };
                 let h = G.busy ? '<div class="mut" role="status" style="margin-top:12px">읽는 중…</div>' : "";
                 G.errs.forEach(([n, m]) => { h += '<div class="err" style="margin-top:10px">' + esc(n) + " — " + esc(m) + "</div>"; });
                 G.list.forEach((x, i) => {
                     const g = x.g, bl = g.teams.blue, rd = g.teams.red, dup = scrGridSaved(g.id);
                     const row = x.our ? scrGridRow(g, x.our) : null;
                     h += '<div class="card gcard"><div class="row"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" data-on="' + i + '"' + (x.on && g.done && x.our ? " checked" : "") + (g.done && x.our ? "" : " disabled") + '><b style="font-size:15px;color:#fff">' + (row ? esc(row.played_on.slice(5).replace("-", "/")) + " " + row.detail.sum.t + " · " + esc(row.opp) : esc(bl.name) + " : " + esc(rd.name)) + "</b></label>"
-                        + (row && g.done ? '<span class="' + (row.result === "W" ? "w" : "l") + '">' + (row.result === "W" ? "승" : "패") + '</span><span class="side ' + x.our + '">' + (x.our === "blue" ? "블루" : "레드") + '</span><span class="mut">' + (g.est ? "약 " : "") + scrMS(g.dur) + " · 패치 " + esc(row.patch || "?") + " · 킬 " + g.teams[x.our].k + " : " + g.teams[x.our === "blue" ? "red" : "blue"].k + "</span>" : '<span class="err">' + (g.done ? "우리 팀을 고르세요" : "끝나지 않은 경기라 저장하지 않습니다") + "</span>")
+                        + (row && g.done ? '<span class="' + (row.result === "W" ? "w" : "l") + '">' + (row.result === "W" ? "승" : "패") + '</span><span class="side ' + x.our + '">' + (x.our === "blue" ? "블루" : "레드") + '</span><span class="mut">' + scrMS(g.wd || g.dur) + " · 패치 " + esc(row.patch || "?") + " · 킬 " + g.teams[x.our].k + " : " + g.teams[x.our === "blue" ? "red" : "blue"].k + "</span>" : '<span class="err">' + (g.done ? "우리 팀을 고르세요" : "끝나지 않은 경기라 저장하지 않습니다") + "</span>")
                         + '<button type="button" class="btn" data-rm="' + i + '" style="margin-left:auto;padding:4px 10px" aria-label="목록에서 빼기">빼기</button></div>';
                     if (!x.our && g.done) h += '<div class="seg" style="max-width:420px;margin-top:10px">' + ["blue", "red"].map((s) => '<button type="button" class="' + s + '" data-our="' + i + '" data-v="' + s + '">' + esc(g.teams[s].name) + "</button>").join("") + "</div>";
                     if (row) h += '<div class="gpk"><span class="mut">우리</span><span class="ics">' + row.our_picks.map((c) => scrImg(c)).join("") + '</span><span class="mut">상대</span><span class="ics">' + row.opp_picks.map((c) => scrImg(c)).join("") + "</span></div>";
+                    if (g.done && !g.rt) h += '<div class="warn">Riot 요약 파일(end_state_summary_riot_….json)이 없습니다 — 함께 넣으면 챔피언 피해량 · 룬이 들어가고, 킬 수도 정확해집니다(GRID 파일은 킬이 빠질 때가 있음).</div>';
                     g.warn.forEach((w) => { h += '<div class="warn">' + esc(w) + "</div>"; });
                     if (dup) h += '<div class="warn">이미 저장된 경기입니다 — 저장하면 숫자만 새로 바뀌고 복기 · 메모 · 태그는 남습니다.</div>';
                     h += "</div>";
@@ -599,7 +686,7 @@
                     for (const x of L) {
                         msg.className = "mut"; msg.textContent = "저장하는 중… " + (ok + 1) + "/" + L.length;
                         const b = scrGridRow(x.g, x.our), dup = scrGridSaved(x.g.id), hd = { "Content-Type": "application/json", Prefer: "return=representation" };
-                        if (dup) { const f = await rest("scrim1_games?select=detail&id=eq." + dup.id), od = f && f[0] && f[0].detail; if (od && od.rv) b.detail.rv = od.rv; }   // 적어 둔 복기는 그대로
+                        if (dup) { const f = await rest("scrim1_games?select=detail&id=eq." + dup.id), od = f && f[0] && f[0].detail; if (od && od.rv) b.detail.rv = od.rv; if (od && od.sum && od.sum.rt && !x.g.rt) { ok++; x.saved = true; lastId = dup.id; continue; } }   // 적어 둔 복기는 그대로
                         await scrPack(b.detail, x.g);
                         let res;
                         if (dup) { delete b.tags; delete b.note; delete b.shots; delete b.set_no; res = await rest("scrim1_games?id=eq." + dup.id, { method: "PATCH", headers: hd, body: JSON.stringify(b) }); }
@@ -624,7 +711,7 @@
             async function scrZip(o) { const u = await scrPipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream("gzip")); let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
             async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip")))); }
             async function scrPack(d, g) {   // 아주 긴 경기면 덜 중요한 것부터 뺀다(뺀 것은 화면에 적힌다)
-                const G = JSON.parse(JSON.stringify(g)), cut = [["분마다 위치", () => { G.pos = []; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }]];
+                const G = JSON.parse(JSON.stringify(g)), cut = [["분마다 위치", () => { G.pos = []; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }], ["화면에 안 쓰는 Riot 숫자", () => { if (G.rt) ["st", "ch"].forEach((a) => Object.keys(G.rt[a]).forEach((k) => { if (!SCR_ST.some((x) => x[0] === a && x[1] === k)) delete G.rt[a][k]; })); }], ["궁극기 · 레벨업 시각", () => { G.log.ab = []; G.log.lv = []; }], ["아이템 구매 순서", () => { G.log.it = []; }]];
                 const room = SCR_MAX - 6000;   // 복기 글 자리
                 for (;;) {
                     d.z = await scrZip(G); if (scrBytes(Object.assign({}, d, { rv: undefined })) <= room || !cut.length) break;
@@ -646,19 +733,22 @@
                 const tag = (s) => '<b class="' + (s === o ? "us" : "op") + '">' + esc(who(s)) + "</b>";
                 const ob = (x) => (x[2] === "tower" || x[2] === "inhibitor" ? (x[4] ? esc(x[4]) + " " : "") + SCR_OK[x[2]] : (x[4] ? esc(x[4]) + " " : "") + (x[2] === "grub" ? "공허 유충" : SCR_OK[x[2]]));
                 const fights = []; let c = null; d.kills.forEach((k) => { if (c && k[0] - c.e <= 20) { c.e = k[0]; c.k.push(k); } else { if (c && c.k.length >= 3) fights.push(c); c = { s: k[0], e: k[0], k: [k] }; } }); if (c && c.k.length >= 3) fights.push(c);
-                return { d, r, o, off, oth, us, them, A, B, D, who, nm, ic, pc, tag, ob, fights, L: d.log || {} };
+                const fb0 = !!d.kills[0] && (!d.rt || d.rt.fb < 0 || d.rt.fb === d.kills[0][2]);
+                return { d, r, o, off, oth, us, them, A, B, D, who, nm, ic, pc, tag, ob, fights, fb0, L: d.log || {} };
             }
+            /* 첫 킬: Riot 기록과 타임라인의 첫 킬이 다르면 시각 없이 이름만 */
+            const scrFb = (C) => { const { d } = C; if (!d.rt || d.rt.fb < 0) return ""; const i = d.rt.fb; return C.tag(d.players[i].s) + " · " + C.pc(i) + (d.rt.fa.length ? ' <span class="mut">도움 ' + d.rt.fa.map(C.nm).join(" · ") + "</span>" : "") + ' <span class="mut">(시각은 파일에 없음)</span>'; };
             /* 1쪽 요약 */
             function scrV1(C) {
                 const { d, r, o, D, tag, ob, who } = C, li = (a) => a.length ? "<ul>" + a.map((x) => "<li>" + x + "</li>").join("") + "</ul>" : '<div class="mut">없음</div>', tm = (t) => '<span class="tm">' + scrMS(t) + "</span> ";
-                const nm = (l) => l.map((x) => (x[2] ? esc(scrNm(x[2])) : "—")).join(" · "), dr = [];   // 드래프트: 같은 팀이 잇달아 고른 것끼리
+                const nm = (l) => l.map((x) => (x[2] ? esc(scrNm(x[2])) : "노밴")).join(" · "), dr = [];   // 드래프트: 같은 팀이 잇달아 고른 것끼리
                 const run = []; d.order.forEach((x) => { const l = run[run.length - 1]; if (l && l.k === x[0] && (x[0] === "b" || l.s === x[1])) l.a.push(x); else run.push({ k: x[0], s: x[1], a: [x] }); });
                 let pk = []; const flush = () => { if (pk.length) dr.push("픽 " + pk.join(" → ")); pk = []; };
                 run.forEach((g) => { if (g.k === "b") { flush(); dr.push("밴 " + [d.fp || "b", (d.fp || "b") === "b" ? "r" : "b"].map((s) => { const l = g.a.filter((x) => x[1] === s); return l.length ? tag(s) + " " + nm(l) : ""; }).filter(Boolean).join(" / ")); } else pk.push(tag(g.s) + " " + nm(g.a)); }); flush();
-                const early = [], k0 = d.kills[0]; if (k0) early.push(tm(k0[0]) + "첫 킬 — " + tag(k0[1]) + " · " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
+                const early = [], k0 = d.kills[0]; if (C.fb0) early.push(tm(k0[0]) + "첫 킬 — " + tag(k0[1]) + " · " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
                 [["dragon", "첫 용"], ["herald", "전령"], ["tower", "첫 포탑"]].forEach(([k, n]) => { const x = d.obj.find((y) => y[2] === k); if (x) early.push(tm(x[0]) + n + " — " + tag(x[1]) + (k === "herald" ? "" : " · " + ob(x))); });
                 const gr = d.obj.filter((x) => x[2] === "grub"); if (gr.length) early.push(tm(gr[0][0]) + "공허 유충 — " + ["b", "r"].map((s) => [s, gr.filter((x) => x[1] === s).length]).filter((x) => x[1]).map(([s, n]) => tag(s) + " " + n + "마리").join(" · "));
-                early.sort((a, b) => { const f = (x) => { const m = />(\d+):(\d+)</.exec(x); return +m[1] * 60 + +m[2]; }; return f(a) - f(b); });
+                early.sort((a, b) => { const f = (x) => { const m = />(\d+):(\d+)</.exec(x); return +m[1] * 60 + +m[2]; }; return f(a) - f(b); }); if (!C.fb0 && scrFb(C)) early.unshift("첫 킬 — " + scrFb(C));
                 const mv = []; for (let i = 1; i < D.length; i++) if (D[i] !== null && D[i - 1] !== null) mv.push([i, D[i] - D[i - 1]]);
                 const big = mv.slice().sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3).sort((a, b) => a[0] - b[0]).map(([m, v]) => {
                     const a = (m - 1) * 60, z = m * 60, ks = d.kills.filter((k) => k[0] >= a && k[0] < z), os = d.obj.filter((x) => x[0] >= a && x[0] < z), s = v > 0 ? o : o === "b" ? "r" : "b";
@@ -671,7 +761,8 @@
                 const M = d.at[15] || d.at[10], mm = d.at[15] ? 15 : 10; if (M) { const l = [0, 1, 2, 3, 4].map((i) => [i, M.g[C.off + i] - M.g[C.oth + i]]).sort((a, b) => b[1] - a[1]), t = ([i, v]) => SCR_LK[i] + " " + scrDG(v) + " (" + esc(scrNm(d.players[C.off + i].c)) + " vs " + esc(scrNm(d.players[C.oth + i].c)) + ")"; if (l[0][1] > 0) fact("라인전", mm + "분 가장 앞선 라인 — " + t(l[0])); if (l[4][1] < 0) fact("라인전", mm + "분 가장 밀린 라인 — " + t(l[4])); }
                 fact("오브젝트", [["용", "dragon"], ["유충", "grub"], ["전령", "herald"], ["바론", "baron"], ["포탑", "tower"]].map(([n, k]) => n + " " + C.A[k] + " : " + C.B[k]).join(" · "));
                 const vv = D.map((v, i) => [i, v]).filter((x) => x[1] !== null); if (vv.length) { const hi = vv.reduce((a, b) => (b[1] > a[1] ? b : a)), lo = vv.reduce((a, b) => (b[1] < a[1] ? b : a)); fact("흐름", [hi[1] > 0 ? "최대 앞섬 " + hi[0] + "분 " + scrDG(hi[1]) : "", lo[1] < 0 ? "최대 밀림 " + lo[0] + "분 " + scrDG(lo[1]) : ""].filter(Boolean).join(" · ")); }
-                if (C.fights.length) fact("한타", "3킬 이상 교전 " + C.fights.length + "번 — 이김 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a > f.k.length - a; }).length + " · 짐 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a < f.k.length - a; }).length);
+                if (C.fights.length) fact("한타", "3킬 이상 교전 " + C.fights.length + "번 — 이김 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a > f.k.length - a; }).length + " · 짐 " + C.fights.filter((f) => { const a = f.k.filter((k) => k[1] === o).length; return a < f.k.length - a; }).length + (d.miss ? ' <span class="mut">(타임라인에 적힌 킬만)</span>' : ""));
+                if (d.rt) { const T = scrRt(d, "totalDamageDealtToChampions"), S = (f) => T.slice(f, f + 5).reduce((a, b) => a + b, 0) || 1, top = (f) => { const i = [0, 1, 2, 3, 4].map((j) => f + j).sort((a, b) => T[b] - T[a])[0]; return C.nm(i) + " " + scrNum(T[i]) + "(" + Math.round(100 * T[i] / S(f)) + "%)"; }; fact("피해", "챔피언 피해 우리 " + scrNum(S(C.off)) + " : " + scrNum(S(C.oth)) + " · 가장 많이 준 선수 " + top(C.off) + " / " + top(C.oth)); }
                 const mk = Object.keys(d.at).map((m) => m + "분 " + scrDG([0, 1, 2, 3, 4].reduce((s, i) => s + d.at[m].g[C.off + i] - d.at[m].g[C.oth + i], 0))).join(" · ");
                 let h = '<div class="v2">' + "<div><h5>드래프트 흐름</h5>" + li(dr) + "</div><div><h5>초반 <small>" + mk + "</small></h5>" + li(early) + "</div><div><h5>결정적 순간 <small>골드가 가장 크게 움직인 3분</small></h5>" + li(big) + "</div><div><h5>자동 정리 <small>기록에서 바로 나온 숫자만</small></h5>" + li(F) + "</div></div>";
                 if (so.length) h += '<h5 style="margin-top:14px">같은 상대 지난 스크림</h5><div class="olds">' + so.slice().sort((a, b) => b.played_on.localeCompare(a.played_on) || (b.set_no || 0) - (a.set_no || 0)).slice(0, 6).map((x) => '<button type="button" class="old" data-see="' + x.id + '"><span>' + esc(x.played_on.slice(5).replace("-", "/")) + (x.set_no ? " " + x.set_no + "세트" : "") + '</span><b class="' + (x.result === "W" ? "w" : "l") + '">' + (x.result === "W" ? "승" : "패") + '</b><span class="ics">' + (x.our_picks || []).map((c) => scrImg(c)).join("") + '</span><span class="mut">vs</span><span class="ics">' + (x.opp_picks || []).map((c) => scrImg(c)).join("") + "</span></button>").join("") + "</div>";
@@ -680,32 +771,34 @@
             /* 요약: 팀 기록 · 핵심 순간 */
             function scrV2(C) {
                 const { d, o, A, B, D, tag, ob } = C, bar = (k, a, b, f) => { const m = Math.max(a || 0, b || 0, 1); return '<div class="tb"><b class="' + (a > b ? "hi" : "") + '">' + (f || scrNum)(a || 0) + '</b><i class="a"><u style="width:' + 100 * (a || 0) / m + '%"></u></i><span>' + k + '</span><i><u style="width:' + 100 * (b || 0) / m + '%"></u></i><b class="' + (b > a ? "hi" : "") + '">' + (f || scrNum)(b || 0) + "</b></div>"; };
-                let h = '<div class="v2"><div><div class="tbh"><b class="us">우리</b><b>' + esc(C.them) + "</b></div>" + bar("킬", A.k, B.k) + bar("도움", A.a, B.a) + bar("골드", A.gold, B.gold, scrK) + bar("CS", A.cs, B.cs) + bar("경험치", A.xp, B.xp, scrK) + bar("포탑", A.tower, B.tower) + bar("포탑 방패", A.plate, B.plate) + bar("억제기", A.inh, B.inh) + bar("용", A.dragon, B.dragon) + bar("공허 유충", A.grub, B.grub) + bar("전령", A.herald, B.herald) + bar("바론", A.baron, B.baron) + bar("바위게", A.scut, B.scut) + bar("시야 점수", A.vs, B.vs) + bar("와드 제거", A.wd, B.wd) + bar("전체 피해", A.dmg, B.dmg, scrK) + bar("받은 피해", A.tk, B.tk, scrK);
+                let h = '<div class="v2"><div><div class="tbh"><b class="us">우리</b><b>' + esc(C.them) + "</b></div>" + bar("킬", A.k, B.k) + bar("도움", A.a, B.a) + bar("골드", A.gold, B.gold, scrK) + bar("CS", A.cs, B.cs) + bar("경험치", A.xp, B.xp, scrK) + bar("포탑", A.tower, B.tower) + bar("포탑 방패", A.plate, B.plate) + bar("억제기", A.inh, B.inh) + bar("용", A.dragon, B.dragon) + bar("공허 유충", A.grub, B.grub) + bar("전령", A.herald, B.herald) + bar("바론", A.baron, B.baron) + bar("바위게", A.scut, B.scut) + bar("시야 점수", A.vs, B.vs) + bar("와드 제거", A.wd, B.wd) + (d.rt ? bar("챔피언 피해", A.cd, B.cd, scrK) : bar("전체 피해", A.dmg, B.dmg, scrK)) + bar("받은 피해", A.tk, B.tk, scrK);
                 const pp = [["우리", A.pp], [C.them, B.pp]].filter((x) => (x[1] || []).length); if (pp.length) h += '<div class="mut" style="margin-top:8px;font-size:12px">바론 버프 동안 번 골드 차 — ' + pp.map(([n, v]) => esc(n) + " " + v.map((x) => scrSg(x)).join(" · ")).join(" / ") + "</div>";
-                const km = [], add = (t, k, x) => km.push([t, k, x]), k0 = d.kills[0]; if (k0) add(k0[0], "첫 킬", tag(k0[1]) + " — " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
+                const km = [], add = (t, k, x) => km.push([t, k, x]), k0 = d.kills[0]; if (C.fb0) add(k0[0], "첫 킬", tag(k0[1]) + " — " + C.pc(k0[2]) + " → " + C.pc(k0[3]));
                 [["tower", "첫 포탑"], ["dragon", "첫 용"], ["grub", "첫 공허 유충"], ["herald", "전령"]].forEach(([k, n]) => { const x = d.obj.find((y) => y[2] === k); if (x) add(x[0], n, tag(x[1]) + (k === "tower" || k === "dragon" ? " · " + ob(x) : "")); });
                 d.obj.filter((x) => x[2] === "baron" || x[2] === "atakhan" || x[4] === "장로").forEach((x) => add(x[0], ob(x), tag(x[1]))); C.fights.forEach((f) => { const a = f.k.filter((k) => k[1] === o).length; add(f.s, "교전", "우리 " + a + " : " + (f.k.length - a) + " " + esc(C.them)); });
                 Object.keys(d.at).forEach((m) => add(m * 60, m + "분 골드 차", scrDG([0, 1, 2, 3, 4].reduce((s, i) => s + d.at[m].g[C.off + i] - d.at[m].g[C.oth + i], 0))));
                 for (let i = D.length - 1; i > 0; i--) if (D[i] !== null && D[i - 1] !== null && Math.sign(D[i]) !== Math.sign(D[i - 1]) && i >= 5) { add(i * 60, "마지막 골드 역전", tag(D[i] > 0 ? o : o === "b" ? "r" : "b") + " 앞서기 시작"); break; }
-                (d.pz || []).forEach((p) => add(p[0], "일시정지", p[1] + "초")); km.sort((a, b) => a[0] - b[0]);
-                return h + '</div><div><h5>핵심 순간</h5><div class="km">' + km.map((k) => '<div><span class="tm">' + scrMS(k[0]) + '</span><span class="mut">' + k[1] + "</span><span>" + k[2] + "</span></div>").join("") + "</div></div></div>";
+                (d.pz || []).forEach((p) => add(p[0], "일시정지", p[1] + "초")); km.sort((a, b) => a[0] - b[0]); if (!C.fb0 && scrFb(C)) km.unshift([null, "첫 킬", scrFb(C)]);
+                return h + '</div><div><h5>핵심 순간</h5><div class="km">' + km.map((k) => '<div><span class="tm">' + (k[0] === null ? "—" : scrMS(k[0])) + '</span><span class="mut">' + k[1] + "</span><span>" + k[2] + "</span></div>").join("") + "</div></div></div>";
             }
             /* 밴픽: 페이즈마다 왼쪽 = 선픽 팀 */
             function scrV3(C) {
                 const { d, o } = C; if (!d.order.length) return '<div class="mut">파일에 밴픽 기록이 없습니다.</div>';
                 const a = d.fp || "b", b = a === "b" ? "r" : "b", ph = []; let nb = 0, np = 0;
                 d.order.forEach((x) => { const l = ph[ph.length - 1], y = [x[0] === "b" ? ++nb : ++np, x]; if (l && l.k === x[0]) l.a.push(y); else ph.push({ k: x[0], a: [y] }); });
-                const cell = ([n, x]) => { const i = x[0] === "p" ? d.players.findIndex((p) => p.s === x[1] && p.c === x[2]) : -1; return '<div class="dc ' + (x[0] === "b" ? "bn" : "pp") + (x[1] === o ? " us" : "") + '"><small>' + n + "</small>" + (x[2] ? scrImg(x[2]) : "") + "<span><b>" + (x[2] ? esc(scrNm(x[2])) : "밴 없음") + "</b>" + (i >= 0 ? "<em>" + SCR_LK[d.players[i].l] + " · " + esc(d.players[i].n) + "</em>" : "") + "</span></div>"; };
+                const cell = ([n, x]) => { const i = x[0] === "p" ? d.players.findIndex((p) => p.s === x[1] && p.c === x[2]) : -1; return '<div class="dc ' + (x[0] === "b" ? "bn" : "pp") + (x[1] === o ? " us" : "") + '"><small>' + n + "</small>" + (x[2] ? scrImg(x[2]) : "") + "<span><b>" + (x[2] ? esc(scrNm(x[2])) : "노밴") + "</b>" + (i >= 0 ? "<em>" + SCR_LK[d.players[i].l] + " · " + esc(d.players[i].n) + "</em>" : "") + "</span></div>"; };
                 const hd = (s) => '<div class="dh"><b class="' + (s === o ? "us" : "") + '">' + esc(C.who(s)) + '</b> <span class="side ' + (s === "b" ? "blue" : "red") + '">' + (s === "b" ? "블루" : "레드") + '</span> <span class="mut">' + (s === a ? "선픽" : "후픽") + "</span></div>"; const cnt = { b: 0, p: 0 };
-                return '<div class="dr2">' + hd(a) + hd(b) + ph.map((p) => '<div class="dp">' + (p.k === "b" ? "밴 " : "픽 ") + ++cnt[p.k] + "페이즈</div><div>" + p.a.filter((x) => x[1][1] === a).map(cell).join("") + "</div><div>" + p.a.filter((x) => x[1][1] === b).map(cell).join("") + "</div>").join("") + '</div><div class="mut nt">숫자 = 파일에 적힌 차례 · 주황 테두리 = 우리</div>';
+                return '<div class="dr2">' + hd(a) + hd(b) + ph.map((p) => '<div class="dp">' + (p.k === "b" ? "밴 " : "픽 ") + ++cnt[p.k] + "페이즈</div><div>" + p.a.filter((x) => x[1][1] === a).map(cell).join("") + "</div><div>" + p.a.filter((x) => x[1][1] === b).map(cell).join("") + "</div>").join("") + '</div><div class="mut nt">숫자 = 차례 · 주황 테두리 = 우리</div>';
             }
             /* 선수 */
             function scrV4(C) {
                 const { d, off, oth } = C, min = d.dur / 60, M = d.at[15], sum = (f, k) => d.players.slice(f, f + 5).reduce((s, p) => s + p[k], 0) || 1, ul = (i) => (C.L.ab || []).filter((x) => x[1] === i && x[2] === "R").length;
                 const plate = (p) => (p.ob || []).reduce((n, x) => n + (/^destroyTurretPlate/.test(x[0]) ? x[1] : 0), 0);
-                const tb = (f, s) => '<tr class="th2"><td colspan="15"><b class="' + (s === C.o ? "us" : "") + '">' + esc(C.who(s)) + '</b> <span class="side ' + (s === "b" ? "blue" : "red") + '">' + (s === "b" ? "블루" : "레드") + "</span></td></tr>" + d.players.slice(f, f + 5).map((q, j) => { const i = f + j, e = f === off ? oth + j : off + j, sub = (x) => '<br><span class="mut">' + x + "</span>"; return "<tr><td>" + SCR_LK[q.l] + '</td><td><span class="ch">' + scrImg(q.c) + "<span><b>" + esc(q.n) + "</b>" + sub(esc(scrNm(q.c))) + "</span></span></td>"
-                    + '<td class="n"><b>' + q.k + " / " + q.d + " / " + q.a + "</b>" + sub("KDA " + ((q.k + q.a) / Math.max(1, q.d)).toFixed(1)) + '</td><td class="n">' + Math.round(100 * (q.k + q.a) / sum(f, "k")) + "%</td>" + '<td class="n">' + q.cs + sub((q.cs / min).toFixed(1) + "/분") + '</td><td class="n">' + scrNum(q.mn) + sub("정글 " + q.jg) + '</td><td class="n">' + scrNum(q.g) + sub(Math.round(100 * q.g / sum(f, "g")) + "%") + '</td><td class="n">' + scrNum(q.xp) + '</td><td class="n">' + (M ? scrDG(M.g[i] - M.g[e]) : "—") + '</td><td class="n">' + scrNum(q.dmg) + sub(Math.round(100 * q.dmg / sum(f, "dmg")) + "%") + '</td><td class="n">' + scrNum(q.tk) + '</td><td class="n">' + q.vs + sub("제거 " + q.wd) + '</td><td class="n">' + plate(q) + '</td><td class="n">' + ul(i) + '</td><td><span class="ics its">' + q.it.map(scrItImg).join("") + "</span></td></tr>"; }).join("");
-                return '<div style="overflow-x:auto"><table class="gt"><thead><tr><th>라인</th><th>선수</th><th class="n">K / D / A</th><th class="n">킬 관여</th><th class="n">CS</th><th class="n">미니언</th><th class="n">골드</th><th class="n">경험치</th><th class="n">15분 골드 차</th><th class="n">전체 피해</th><th class="n">받은 피해</th><th class="n">시야</th><th class="n">방패</th><th class="n">궁극기</th><th>마지막 아이템</th></tr></thead><tbody>' + tb(off, C.o) + tb(oth, C.o === "b" ? "r" : "b") + '</tbody></table></div><div class="mut nt">전체 피해 = 미니언 · 정글 몹까지 더한 값(챔피언에게 준 피해가 아님) · 방패 = 포탑 방패 · 궁극기 = 쓴 횟수</div>';
+                const rt = d.rt, W = scrRt(d, "wardsPlaced"), sub = (x) => '<br><span class="mut">' + x + "</span>", TH = (l) => l.map((x) => "<th" + (/^(라인|선수|룬|마지막)/.test(x) ? "" : ' class="n"') + ">" + x + "</th>").join("");
+                const td = (i, e, f, q) => [].concat(["<b>" + q.k + " / " + q.d + " / " + q.a + "</b>" + sub("KDA " + ((q.k + q.a) / Math.max(1, q.d)).toFixed(1)), Math.round(100 * (q.k + q.a) / sum(f, "k")) + "%", q.cs + sub((q.cs / min).toFixed(1) + "/분"), ], rt ? [] : [scrNum(q.mn) + sub("정글 " + q.jg)], [scrNum(q.g) + sub(Math.round(100 * q.g / sum(f, "g")) + "%"), scrNum(q.xp), M ? scrDG(M.g[i] - M.g[e]) : "—", rt ? "<b>" + scrNum(q.cd) + "</b>" + sub(Math.round(100 * q.cd / sum(f, "cd")) + "%") : scrNum(q.dmg) + sub(Math.round(100 * q.dmg / sum(f, "dmg")) + "%"), scrNum(q.tk), q.vs + sub(rt ? "설치 " + W[i] + " · 제거 " + q.wd : "제거 " + q.wd)], rt ? [] : [plate(q), ul(i)]).map((x) => '<td class="n">' + x + "</td>").join("");
+                const tb = (f, s) => '<tr class="th2"><td colspan="15"><b class="' + (s === C.o ? "us" : "") + '">' + esc(C.who(s)) + '</b> <span class="side ' + (s === "b" ? "blue" : "red") + '">' + (s === "b" ? "블루" : "레드") + "</span></td></tr>" + d.players.slice(f, f + 5).map((q, j) => { const i = f + j, e = f === off ? oth + j : off + j;
+                    return "<tr><td>" + SCR_LK[q.l] + '</td><td><span class="ch">' + scrImg(q.c) + "<span><b>" + esc(q.n) + "</b>" + sub((q.lv ? q.lv + "레벨 · " : "") + esc(scrNm(q.c))) + "</span></span></td>" + td(i, e, f, q) + (rt ? '<td><span class="ics rp">' + scrRuImg(rt.ru[i].r[0], "룬: " + rt.ru[i].r.map(scrRuNm).join(" · ")) + scrSpImg(rt.sp[i][0], rt.sp[i][1]) + scrSpImg(rt.sp[i][2], rt.sp[i][3]) + "</span></td>" : "") + '<td><span class="ics its">' + q.it.filter((v) => !scrItQ(v)).map(scrItImg).join("") + "</span></td></tr>"; }).join("");
+                return '<div style="overflow-x:auto"><table class="gt"><thead><tr>' + TH(["라인", "선수", "K / D / A", "킬 관여", "CS"].concat(rt ? [] : ["미니언"], ["골드", "경험치", "15분 골드 차", rt ? "챔피언 피해" : "전체 피해", "받은 피해", "시야"]).concat(rt ? ["룬 · 주문"] : ["방패", "궁극기"], ["마지막 아이템"])) + "</tr></thead><tbody>" + tb(off, C.o) + tb(oth, C.o === "b" ? "r" : "b") + "</tbody></table></div>" + (rt ? "" : '<div class="mut nt">전체 피해 = 미니언 · 정글 몹까지 더한 값(챔피언에게 준 피해가 아님) · 방패 = 포탑 방패 · 궁극기 = 쓴 횟수</div>');
             }
             /* 골드 흐름 */
             function scrV5(C) {
@@ -727,7 +820,7 @@
             const SCR_TL = [["m", "주요"], ["all", "전체"], ["k", "킬"], ["o", "오브젝트"], ["t", "포탑 · 억제기"], ["p", "방패 · 바위게"], ["i", "아이템"], ["u", "궁극기"], ["e", "그 밖"]];
             function scrV6(C) {
                 const { d, L, pc, tag, ob } = C, E = [], add = (t, c, s, k, x) => E.push([t, c, s, k, x]);
-                d.kills.forEach((k, i) => add(k[0], "k", k[1], i ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">도움 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
+                d.kills.forEach((k, i) => add(k[0], "k", k[1], i || !C.fb0 ? "킬" : "첫 킬", pc(k[2]) + ' <span class="mut">→</span> ' + pc(k[3]) + (k[4].length ? ' <span class="mut">도움 ' + k[4].map(C.nm).join(" · ") + "</span>" : "") + (k[9] ? ' <span class="mut">· 부활 ' + k[9] + "초</span>" : "")));
                 d.obj.forEach((x) => add(x[0], x[2] === "tower" || x[2] === "inhibitor" ? "t" : "o", x[1], x[2] === "grub" ? "유충" : SCR_OK[x[2]], "<b>" + ob(x) + "</b>" + (x[3] >= 0 ? " " + pc(x[3]) : "")));
                 const sd = (i) => (i < 5 ? "b" : "r"); (L.pl || []).forEach((x) => add(x[0], "p", x[1], "방패", x[3] + " 포탑 방패" + (x[2] >= 0 ? " " + pc(x[2]) : ""))); (L.sc || []).forEach((x) => add(x[0], "p", x[1], "바위게", x[3] + " 바위게" + (x[2] >= 0 ? " " + pc(x[2]) : "")));
                 (L.ab || []).forEach((x) => add(x[0], "u", sd(x[1]), "궁극기", pc(x[1]))); (L.mk || []).forEach((x) => add(x[0], "k", sd(x[1]), "연속", pc(x[1]) + " " + ({ 2: "더블 킬", 3: "트리플 킬", 4: "쿼드라 킬", 5: "펜타 킬" }[x[2]] || x[2] + "연속")));
@@ -784,7 +877,7 @@
                     sv.disabled = false;
                 });
             }
-            const SCR_SEC = [["one", "1쪽 요약", scrV1], ["sum", "요약", scrV2], ["draft", "밴픽", scrV3], ["pl", "선수", scrV4], ["gold", "골드 흐름", scrV5], ["tl", "타임라인", scrV6], ["item", "아이템", scrV7], ["map", "위치", scrV8]];
+            const SCR_SEC = [["one", "1쪽 요약", scrV1], ["sum", "요약", scrV2], ["draft", "밴픽", scrV3], ["pl", "선수", scrV4], ["dmg", "피해", scrVD], ["gold", "골드 흐름", scrV5], ["tl", "타임라인", scrV6], ["item", "아이템", scrV7], ["map", "위치", scrV8]];
             const scrSec = (k, n, body) => '<details class="card sec" data-sec="' + k + '"' + ((SCR.shut || {})[k] ? "" : " open") + "><summary>" + n + '</summary><div class="secb" data-body="' + k + '">' + body + "</div></details>";
             const scrNav = (rows) => '<div class="snav pills">' + rows.map(([k, n]) => '<button type="button" data-go="' + k + '">' + n + "</button>").join("") + '<button type="button" data-a="fold">' + (rows.every(([k]) => (SCR.shut || {})[k]) ? "모두 펼치기" : "모두 접기") + "</button></div>";
             function scrSecBind(bd, C, r) {
