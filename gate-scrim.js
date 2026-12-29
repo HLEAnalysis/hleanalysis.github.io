@@ -353,6 +353,52 @@
                         + '<div style="overflow-x:auto"><table><thead><tr><th>챔피언</th><th>선수</th><th class="n">K / D / A</th><th class="n">CS</th><th class="n">골드</th></tr></thead><tbody>' + (t.players || []).map(row).join("") + "</tbody></table></div></div>";
                 }).join("");
             }
+            /* ── 라인 정하기(15호 · 12/29 사용자 「플레이어 포지션이 이상하게 나와」) ──
+               전에는 초반 자리만 보고 정해서, 바텀 둘이 탑으로 가는 판(라인 바꾸기)에서 탑과 원딜이 뒤집혔다.
+               ① Riot 요약에 적힌 배정 라인 → ② HLE 선수 이름 → ③ 라인 임무 보상 → ④ 초반 자리 + 서포터와 붙어 다닌 사람 */
+            const SCR_HL = { kiin: 0, canyon: 1, zeka: 2, gumayusi: 3, career: 4 }, SCR_RL = { TOP: 0, JUNGLE: 1, MIDDLE: 2, BOTTOM: 3, UTILITY: 4 }, SCR_QL = { 1200: 0, 1220: 0, 1221: 0, 1222: 0, 1204: 1, 1205: 1, 1209: 1, 1210: 1, 1211: 1, 1201: 2, 1206: 2, 1202: 3, 1207: 3, 1203: 4, 1208: 4 };
+            const scrPerm = (v) => v.length === 5 && v.slice().sort().join("") === "01234";
+            function scrLaneOf(g, off) {   // 한 팀 다섯 명의 라인
+                const P = g.players.slice(off, off + 5), nm = P.map((p) => SCR_HL[String(p.n || "").trim().split(/\s+/).pop().toLowerCase()]), ln = scrPerm(nm) ? nm : P.map((p) => p.l);
+                if (ln !== nm) {   // 탑으로 놓인 사람이 원딜로 놓인 사람보다 서포터와 훨씬 자주 붙어 있었으면 둘을 바꾼다(진짜 탑은 0~5% · 원딜은 16% 이상이었다)
+                    const at = (l) => ln.indexOf(l), near = (i) => { let n = 0, k = 0; (g.pt || []).forEach((t, j) => { if (t < 100 || t > 420) return; const r = g.pos[j], a = r && r[off + i], b = r && r[off + at(4)]; if (!a || !b) return; n++; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 50) k++; }); return n > 15 ? k / n : 0; };
+                    const nt = near(at(0)), nb = near(at(3)); if (nt - nb > 0.1 && nt > nb * 3) { const t = at(0), b = at(3); ln[t] = 3; ln[b] = 0; }
+                }
+                const qs = P.map((p) => { const m = /^(?:.*\()?(Top|Mid|Bot|Jungle|Support)\w*(?: Lane)? Quest Reward/.exec(p.q || ""); if (m) return { Top: 0, Jungle: 1, Mid: 2, Bot: 3, Support: 4 }[m[1]]; return (p.it || []).map((v) => SCR_QL[v]).find((v) => v !== undefined); }), got = qs.filter((v) => v !== undefined);
+                if (new Set(got).size === got.length) qs.forEach((l, i) => { if (l === undefined || ln[i] === l) return; ln[ln.indexOf(l)] = ln[i]; ln[i] = l; });
+                return ln;
+            }
+            function scrRelane(g, ln) {   // 선수 열 명의 라인을 바꾸고, 선수 차례에 매인 모든 칸을 함께 옮긴다
+                if (!scrPerm(ln.slice(0, 5)) || !scrPerm(ln.slice(5))) return false; const to = ln.map((l, i) => (i < 5 ? 0 : 5) + l); g.players.forEach((p, i) => { p.l = ln[i]; }); if (to.every((v, i) => v === i)) return false;
+                const A = (v) => { if (!Array.isArray(v) || v.length !== 10) return v; const r = Array(10); v.forEach((x, i) => { r[to[i]] = x; }); return r; }, I = (v) => (typeof v === "number" && v >= 0 && v < 10 ? to[v] : v), C = (L, ...k) => (L || []).forEach((x) => k.forEach((i) => { x[i] = I(x[i]); }));
+                g.players = A(g.players); Object.values(g.at || {}).forEach((x) => { x.g = A(x.g); }); ["pg", "pos"].forEach((k) => { if (g[k]) g[k] = g[k].map(A); }); (g.snap || []).forEach((x) => { x[1] = A(x[1]); });
+                C(g.obj, 3); C(g.kills, 2, 3); (g.kills || []).forEach((x) => { x[4] = (x[4] || []).map(I); }); const l = g.log || {}; C(l.it, 1); C(l.lv, 1); C(l.ab, 1); C(l.mk, 1); C(l.ef, 1); C(l.pl, 2); C(l.sc, 2);
+                if (g.rt) { ["st", "ch"].forEach((a) => Object.keys(g.rt[a] || {}).forEach((k) => { g.rt[a][k] = A(g.rt[a][k]); })); g.rt.ru = A(g.rt.ru); g.rt.sp = A(g.rt.sp); g.rt.fb = I(g.rt.fb); g.rt.ft = I(g.rt.ft); g.rt.fa = (g.rt.fa || []).map(I); }
+                return true;
+            }
+            function scrLaneFix(g) {   // 파일을 읽은 뒤 · 저장된 기록을 펼친 뒤: 라인이 어긋났으면 바로잡고 true
+                if (!g || g.lr || !g.players || g.players.length !== 10) return false; const o = g.players.map((p) => p.s + p.c).join(), w = (g.warn || []).length; if (w) g.warn = g.warn.filter((x) => !/선수의 라인이 확실하지/.test(x));
+                try { scrRelane(g, scrLaneOf(g, 0).concat(scrLaneOf(g, 5))); } catch (e) {} return g.players.map((p) => p.s + p.c).join() !== o;
+            }
+            /* 이미 저장된 경기: 기록을 고칠 수 있는 계정이 열면 한 번씩 펼쳐 보고, 라인이 어긋난 것만 바로잡아 다시 저장(선수 지표도 함께) */
+            const SCR_LH = { on: false, seen: new Set() };
+            async function scrLaneHeal() {
+                if (SCR_LH.on || !SCR.rows || SCR.saving) return; const L = SCR.rows.filter((r) => r.gid && !(r.sum && r.sum.ln) && scrMine(r) && !SCR_LH.seen.has(r.id)); if (!L.length) return; SCR_LH.on = true; let n = 0;
+                try {
+                    await scrItems();
+                    for (const r0 of L) {
+                        if (SCR.saving || SCR.tab === "write") break; SCR_LH.seen.add(r0.id);
+                        try {
+                            const x = await rest("scrim1_games?select=*&id=eq." + r0.id), r = x && x[0], d = r && r.detail; if (!d || d.src !== "grid" || !d.z) continue; const g = await scrUnz(d.z); if (!g.lfix) continue; delete g.lfix;
+                            const b = scrGridRow(g, d.our), nd = Object.assign({}, d, { sum: Object.assign({}, d.sum, b.detail.sum) }), body = { detail: nd }, same = (p, q) => (p || []).slice().sort().join() === q.slice().sort().join(); delete nd.z; await scrPack(nd, g);
+                            if (same(r.our_picks, b.our_picks)) body.our_picks = b.our_picks; if (same(r.opp_picks, b.opp_picks)) body.opp_picks = b.opp_picks;   // 손으로 고친 픽은 그대로 둔다
+                            const res = await rest("scrim1_games?id=eq." + r.id + "&updated_at=eq." + encodeURIComponent(r.updated_at), { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(body) });   // 그 사이 누가 고쳤으면 건드리지 않는다
+                            if (!res || !res[0]) continue; n++; try { await scrPsave(res[0], g); } catch (e) {}
+                        } catch (e) { if (e.status === 401 || e.status === 403) break; }
+                    }
+                    if (n) { const had = SCR.ps; await scrLoad(true); if (had) await scrPload(true); if (SCR.view && SCR.tab === "list") await scrTab("list", true); else { SCR_LV.late = true; scrLiveDraw(); } scrToast("라인이 바뀌어 있던 " + n + "경기를 바로잡았습니다"); }
+                } finally { SCR_LH.on = false; }
+            }
             /* ── GRID 파일 읽기(12/28 · Cowork · 사용자 「스크림은 내가 GRID 에서 받은 파일로 기록」) ──
                events_<번호>_grid.jsonl(.zip) 하나로 한 경기(또는 여러 세트)를 읽는다. 화면 안에서만 · 서버로 원본을 보내지 않음.
                골드는 거의 모든 사건에 실리지만 CS · 경험치는 용 · 바론을 잡은 때와 끝에만 실린다(시간대별 비교는 골드만). 레벨업 사건은 빠진 것이 있어 쓰지 않는다. 라인 칸(roles)은 비어 있어 정글 몹 · 미니언 수와 초반 위치로 가른다.
@@ -418,8 +464,6 @@
                     const P = t.players.slice(), jg = P.slice().sort((a, b) => uk(b, "neutralMinion") - uk(a, "neutralMinion"))[0], R = P.filter((p) => p !== jg), sp = R.slice().sort((a, b) => uk(a, "minion") - uk(b, "minion"))[0], M = R.filter((p) => p !== sp);
                     const v = (p) => (pos[p.id] && pos[p.id][1] ? pos[p.id][0] / pos[p.id][1] : 0); M.sort((a, b) => v(b) - v(a));
                     lane[jg.id] = 1; lane[sp.id] = 4; M.forEach((p, i) => { lane[p.id] = [0, 2, 3][i]; });
-                    const it = (p) => ((p.inventory || {}).items || []).map((x) => x.name).join("|");   // 라인 임무 보상으로 한 번 더 본다
-                    P.forEach((p) => { const m = /(Top|Mid|Bot(?:tom)?) Lane Quest Reward|(Jungle) Quest Reward/.exec(it(p)); if (!m) return; const w = m[2] ? 1 : { T: 0, M: 2, B: 3 }[m[1][0]]; if (w !== lane[p.id]) warn.push(p.name + " 선수의 라인이 확실하지 않습니다 — 저장한 뒤 확인하세요"); });
                 });
                 const cid = (n) => { const id = champ(n); if (!id) warn.push("모르는 챔피언 이름: " + n); return id || ""; };
                 const sideOf = {}; G.teams.forEach((t) => { sideOf[t.id] = t.side; });
@@ -484,7 +528,7 @@
                 /* 선수 자리: 파일에 자리가 적힌 순간마다(보통 2~3초에 한 번 · 1초보다 잘게는 적히지 않는다) */
                 const pt = [], pos1 = []; let pl = null; L.forEach((x) => { if (x.t < start) return; const Q = (x.G.teams || []).flatMap((t) => t.players || []); if (Q.length < 10 || !Q.every((p) => p.position)) return; const t = Math.round(gt(x.t)), r = Array(10).fill(null); if (pt.length && t < pt[pt.length - 1]) return; Q.forEach((p) => { if (p.id in idx) r[idx[p.id]] = [Math.round(p.position.x / 50), Math.round(p.position.y / 50)]; }); const k = r.join(); if (t === pt[pt.length - 1]) { pos1[pos1.length - 1] = r; pl = k; return; } if (k === pl) return; pl = k; pt.push(t); pos1.push(r); });
                 const snap = []; full.forEach((x) => { if (x.t < start || x.t > end + 1) return; const t = Math.round(gt(x.t)), r = Array(10); x.G.teams.forEach((tm) => tm.players.forEach((p) => { r[idx[p.id]] = [p.totalMoneyEarned, cs(p), p.experiencePoints || 0, p.kills, p.deaths, p.killAssistsGiven, p.damageDealt, p.damageTaken, Math.round(p.visionScore || 0)]; })); if (r.filter(Boolean).length < 10) return; const o = snap[snap.length - 1]; if (o && t - o[0] < 20) o[1] = r; else snap.push([t, r]); });
-                return { id: gid, start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, wd, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pt, pos: pos1, snap, warn: [...new Set(warn)] };
+                const out = { id: gid, start: new Date(start * 1000).toISOString(), ver: (G.titleVersion || {}).name || "", done: !!won, win: won ? won.side : "", dur, wd, est, valid: G.valid !== false, order, fp: (order.find((o) => o[0] === "p") || [])[1] || "", teams, players, gold, at: marks, obj, kills, log, pz, pg, pt, pos: pos1, snap, warn: [...new Set(warn)] }; scrLaneFix(out); return out;
             }
             /* ── 빠진 구매 되짚기(12/28 · 사용자 「아이템 구매가 이상한 것도 있고 비어 있는 것도 많네」) ──
                GRID 파일은 구매 사건이 군데군데 빠진다. 그러나 사건마다 선수별 「번 골드 − 가진 골드 = 쓴 골드」가 정확히 적히고, 중간중간 가진 아이템 목록(10명)이 통째로 적힌다.
@@ -573,6 +617,7 @@
                 d.sort((a, b) => a - b); return d.length ? d[d.length >> 1] : g.dur - R.dur;
             }
             function scrRiotMerge(g, R) {
+                { const w = g.players.map((p) => SCR_RL[(R.P.find((x) => x.s === p.s && x.c === p.c) || { p: {} }).p.positionAssignedByMatchmaking]); if (scrPerm(w.slice(0, 5)) && scrPerm(w.slice(5))) { scrRelane(g, w); g.lr = 1; } }   // 15호: Riot 이 적은 배정 라인
                 const at = g.players.map((p) => R.P.find((x) => x.s === p.s && x.c === p.c).p), N = (v) => (typeof v === "boolean" ? +v : v), keep = (v) => v.every((x) => typeof N(x) === "number") && v.some((x) => N(x)), st = {}, ch = {};
                 Object.keys(at[0]).forEach((k) => { if (SCR_RX.test(k)) return; const v = at.map((p) => p[k]); if (keep(v)) st[k] = v.map(N); });
                 const ck = new Set(); at.forEach((p) => Object.keys(p.challenges || {}).forEach((k) => ck.add(k))); ck.forEach((k) => { if (/^SWARM/.test(k)) return; const v = at.map((p) => (p.challenges || {})[k] || 0); if (keep(v)) ch[k] = v.map((x) => Math.round(N(x) * 100) / 100); });
@@ -653,7 +698,7 @@
                 const opp = our === "blue" ? "red" : "blue", o = our[0], pk = (s) => g.players.filter((p) => p.s === s[0]).map((p) => p.c), bn = (s) => g.order.filter((x) => x[0] === "b" && x[1] === s[0]).map((x) => x[2]).filter(Boolean);
                 const d = new Date(Date.parse(g.start) + 324e5).toISOString(), v = /^(\d+)\.(\d+)/.exec(g.ver || ""), off = o === "b" ? 0 : 5, lead = (m) => g.at[m] ? [0, 1, 2, 3, 4].map((i) => g.at[m].g[off + i] - g.at[m].g[5 - off + i]) : null;
                 const detail = { v: 3, src: "grid", grid: { id: g.id, start: g.start, ver: g.ver }, our,
-                    sum: { fp: g.fp ? g.fp === o : null, g10: lead(10), g15: lead(15), g20: lead(20), t: d.slice(11, 16), dur: g.wd || g.dur, rt: g.rt ? 1 : 0, ds: g.rt ? [0, 1, 2, 3, 4].map((i) => Math.round(1000 * g.players[off + i].cd / (g.teams[our].cd || 1)) / 10) : null } };
+                    sum: { fp: g.fp ? g.fp === o : null, g10: lead(10), g15: lead(15), g20: lead(20), t: d.slice(11, 16), dur: g.wd || g.dur, rt: g.rt ? 1 : 0, ln: 1, ds: g.rt ? [0, 1, 2, 3, 4].map((i) => Math.round(1000 * g.players[off + i].cd / (g.teams[our].cd || 1)) / 10) : null } };
                 return { played_on: d.slice(0, 10), opp: scrOppNm(g.teams[opp].name), set_no: null, patch: v ? (+v[1] < 20 ? +v[1] + 10 : +v[1]) + "." + (+v[2]) : null, side: our, result: g.win === our ? "W" : "L", dur_min: Math.max(5, Math.min(90, Math.round((g.wd || g.dur) / 60))),
                     our_picks: pk(our), opp_picks: pk(opp), our_bans: bn(our), opp_bans: bn(opp), tags: [], note: null, shots: [], detail };
             }
@@ -762,9 +807,9 @@
                 const p = g.pp; if (!p) return g; const n = p.t.length; let c = 0; g.pt = p.t.map((d) => (c += d)); g.pos = p.t.map(() => Array.from({ length: 10 }, () => [0, 0]));
                 for (let i = 0, k = 0; i < 10; i++) for (let a = 0; a < 2; a++) { let s = 0; for (let j = 0; j < n; j++) g.pos[j][i][a] = s += p.v[k++]; } delete g.pp; return g;
             }
-            async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return scrPosOut(JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip"))))); }
+            async function scrUnz(z) { const b = atob(z), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const g = scrPosOut(JSON.parse(new TextDecoder().decode(await scrPipe(u, new DecompressionStream("gzip"))))); if (scrLaneFix(g)) g.lfix = 1; return g; }
             async function scrPack(d, g) {   // 아주 긴 경기면 덜 중요한 것부터 뺀다(뺀 것은 화면에 적힌다)
-                const G = JSON.parse(JSON.stringify(g)), fine = !!(g.pt && g.pt.length && g.pt.length === (g.pos || []).length), gaps = [2, 3, 5, 10, 20], cut = [["선수 자리", () => { G.pos = []; G.pt = []; delete G.pp; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }], ["화면에 안 쓰는 Riot 숫자", () => { if (G.rt) ["st", "ch"].forEach((a) => Object.keys(G.rt[a]).forEach((k) => { if (!SCR_ST.some((x) => x[0] === a && x[1] === k)) delete G.rt[a][k]; })); }], ["궁극기 · 레벨업 시각", () => { G.log.ab = []; G.log.lv = []; }], ["아이템 구매 순서", () => { G.log.it = []; }]];
+                const G = JSON.parse(JSON.stringify(g)); delete G.lfix; const fine = !!(g.pt && g.pt.length && g.pt.length === (g.pos || []).length), gaps = [2, 3, 5, 10, 20], cut = [["선수 자리", () => { G.pos = []; G.pt = []; delete G.pp; }], ["없어진 아이템", () => { G.log.it = G.log.it.filter((x) => x[2] !== "l"); }], ["몬스터 나온 때", () => { G.log.sp = []; }], ["분마다 선수별 골드", () => { G.pg = []; }], ["화면에 안 쓰는 Riot 숫자", () => { if (G.rt) ["st", "ch"].forEach((a) => Object.keys(G.rt[a]).forEach((k) => { if (!SCR_ST.some((x) => x[0] === a && x[1] === k)) delete G.rt[a][k]; })); }], ["궁극기 · 레벨업 시각", () => { G.log.ab = []; G.log.lv = []; }], ["아이템 구매 순서", () => { G.log.it = []; }]];
                 if (fine) { G.pp = scrPosIn(g, 1); G.pos = []; G.pt = []; }   // 넘치면 자리 간격부터 2 · 3 · 5 · 10 · 20초로 늘린다
                 for (;;) {
                     d.z = await scrZip(G); if (scrBytes(d) <= SCR_MAX - 300 || !cut.length) break;
@@ -1143,7 +1188,7 @@
                     const full = SCR_LV.n++ % 6 === 5, A = (await rest("scrim1_games?select=id,updated_at&order=updated_at.desc" + (full ? "&limit=3000" : "&limit=1"))) || [], P = SCR.ps ? (await rest("scrim1_pstats?select=game_id,src_at&order=src_at.desc&limit=1")) || [] : null, R = SCR.rows; if (!R || SCR.saving) return;
                     const g = (A[0] ? scrTs(A[0].updated_at) : 0) !== scrMx(R, "updated_at") || (A[0] && !R.some((r) => r.id === A[0].id)) || (full && (A.length !== R.length || A.some((a) => !R.some((r) => r.id === a.id)))), p = P && SCR.ps && (P[0] ? scrTs(P[0].src_at) : 0) !== scrMx(SCR.ps, "src_at");
                     if (g || p) { const had = SCR.ps, was = R.length; if (g) await scrLoad(true); if (had || p) await scrPload(true); SCR_LV.late = true; if (g && SCR.rows.length > was) scrToast("새 경기 " + (SCR.rows.length - was) + "개를 반영했습니다"); }
-                    if (SCR_LV.late) scrLiveDraw(); scrHeal();
+                    if (SCR_LV.late) scrLiveDraw(); scrHeal(); scrLaneHeal();
                 } catch (e) { /* 잠깐 끊김 — 다음 차례에 다시 */ } finally { SCR_LV.busy = false; }
             }
             /* 보던 탭을 그 자리에서 다시 그림. 글자를 치거나 목록을 펴 놓은 중이면 미룬다 · 기록하기와 경기 하나를 보는 화면은 건드리지 않음 */
