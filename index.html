@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=c8a805d5b8", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-f1d38df8c0.bin","scout":"p/ko-scout-7dcb582fc8.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-8a01cff295.bin","planner":"p/ko-planner-f3723c874b.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-e5a4ceed6a.bin","stove":"p/ko-stove-c243c6b9a4.bin","lck":"p/ko-lck-5acf5e62ce.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=dfd492e363", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-79360e4160.bin","scout":"p/ko-scout-7dcb582fc8.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-db3aa4168d.bin","planner":"p/ko-planner-f3723c874b.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-e5a4ceed6a.bin","stove":"p/ko-stove-b436ca86e5.bin","lck":"p/ko-lck-1695e83434.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
