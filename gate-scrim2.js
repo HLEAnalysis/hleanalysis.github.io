@@ -571,6 +571,8 @@
                     Object.assign(T, { k: S("k"), d: S("d"), a: S("a"), gold: S("g"), cs: S("cs"), xp: S("xp"), dmg: S("dmg"), tk: S("tk"), vs: S("vs"), wd: S("wd"), cd: S("cd"), tower: n("tower"), inh: n("inhibitor"), dragon: n("dragon"), grub: n("horde"), herald: n("riftHerald"), baron: n("baron") });
                 });
                 if (R.bans.length === 10) g.order = scrOrder(g.order, g.fp, R.bans); g.dur = R.dur; g.est = false; delete g.wd;
+                /* 14호: GRID 파일에 「경기 끝」 사건이 빠져도 Riot 요약에 승패가 있으면 끝난 경기로 받는다 */
+                const wn = R.teams.filter((t) => t.win === true || t.win === "Win"); if (wn.length === 1) { g.win = wn[0].teamId === 100 ? "blue" : "red"; g.done = true; }
                 const kt = g.teams.blue.d + g.teams.red.d, kn = g.kills.length; g.miss = Math.max(0, kt - kn);
                 const om = [["용", "dragon"], ["공허 유충", "grub"], ["전령", "herald"], ["바론", "baron"], ["포탑", "tower"]].map(([n, k]) => [n, g.teams.blue[k] + g.teams.red[k] - g.obj.filter((x) => x[2] === k).length]).filter((x) => x[1] > 0);
                 g.warn = g.warn.filter((w) => !/타임라인에|팀 밴이 \d|일시정지 하나/.test(w)); if (g.miss || om.length) g.warn.push("GRID 파일에 사건이 빠져 있어 타임라인에 " + [g.miss ? "킬 " + g.miss + "개(전체 " + kt + "개)" : ""].concat(om.map(([n, c]) => n + " " + c + "개")).filter(Boolean).join(" · ") + "이(가) 없습니다. 마지막 기록(킬 · 골드 · 피해 등)은 Riot 값이라 맞습니다.");
@@ -668,7 +670,7 @@
                     }
                     try {
                         if (x.g.est && x.txt) { const f = {}; f[x.g.id] = scrRiotOff(x.g, R); x.g = scrGridParse(x.txt, champ, item, f).find((g) => g.id === x.g.id) || x.g; }
-                        scrRiotMerge(x.g, R); G.riot = G.riot.filter((y) => y !== R);
+                        const wasDone = x.g.done; scrRiotMerge(x.g, R); if (!wasDone && x.g.done) x.on = true; G.riot = G.riot.filter((y) => y !== R);
                     } catch (e) { G.errs.push([R.file, "합치지 못했습니다: " + (e.message || e)]); }
                 }
                 G.riot.forEach((R) => G.errs.push([R.file, "짝이 되는 GRID 파일(events_…_grid)을 함께 넣어 주세요"]));
@@ -684,11 +686,13 @@
                     const g = x.g, bl = g.teams.blue, rd = g.teams.red, dup = scrGridSaved(g.id);
                     const row = x.our ? scrGridRow(g, x.our) : null;
                     h += '<div class="card gcard"><div class="row"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" data-on="' + i + '"' + (x.on && g.done && x.our ? " checked" : "") + (g.done && x.our ? "" : " disabled") + '><b style="font-size:15px;color:#fff">' + (row ? esc(row.played_on.slice(5).replace("-", "/")) + " " + row.detail.sum.t + " · " + esc(row.opp) : esc(bl.name) + " : " + esc(rd.name)) + "</b></label>"
-                        + (row && g.done ? '<span class="' + (row.result === "W" ? "w" : "l") + '">' + (row.result === "W" ? "승" : "패") + '</span><span class="side ' + x.our + '">' + (x.our === "blue" ? "블루" : "레드") + '</span><span class="mut">' + scrMS(g.wd || g.dur) + " · 패치 " + esc(row.patch || "?") + " · 킬 " + g.teams[x.our].k + " : " + g.teams[x.our === "blue" ? "red" : "blue"].k + "</span>" : '<span class="err">' + (g.done ? "HLE가 어느 팀인지 고르세요" : "끝나지 않은 경기라 저장하지 않습니다") + "</span>")
+                        + (row && g.done ? '<span class="' + (row.result === "W" ? "w" : "l") + '">' + (row.result === "W" ? "승" : "패") + '</span><span class="side ' + x.our + '">' + (x.our === "blue" ? "블루" : "레드") + '</span><span class="mut">' + scrMS(g.wd || g.dur) + " · 패치 " + esc(row.patch || "?") + " · 킬 " + g.teams[x.our].k + " : " + g.teams[x.our === "blue" ? "red" : "blue"].k + "</span>" : '<span class="err">' + (g.done ? "HLE가 어느 팀인지 고르세요" : "파일에 경기 끝이 없습니다 — 결과를 고르면 저장할 수 있습니다") + "</span>")
                         + '<button type="button" class="btn" data-rm="' + i + '" style="margin-left:auto;padding:4px 10px" aria-label="목록에서 빼기">빼기</button></div>';
                     if (!x.our && g.done) h += '<div class="seg" style="max-width:420px;margin-top:10px">' + ["blue", "red"].map((s) => '<button type="button" class="' + s + '" data-our="' + i + '" data-v="' + s + '">' + esc(g.teams[s].name) + "</button>").join("") + "</div>";
+                    if (x.our && !g.done) h += '<div class="seg" style="max-width:260px;margin-top:10px" role="group" aria-label="결과">' + [["W", "승"], ["L", "패"]].map(([v, t]) => '<button type="button" data-res="' + i + '" data-v="' + v + '">HLE ' + t + "</button>").join("") + "</div>";
                     if (row) h += '<div class="gpk"><span class="mut">HLE</span><span class="ics">' + row.our_picks.map((c) => scrImg(c)).join("") + '</span><span class="mut">상대</span><span class="ics">' + row.opp_picks.map((c) => scrImg(c)).join("") + "</span></div>";
-                    if (g.done && !g.rt) h += '<div class="warn">Riot 요약 파일(end_state_summary_riot_….json)이 없습니다 — 함께 넣으면 챔피언 피해량 · 룬이 들어가고, 킬 수도 정확해집니다(GRID 파일은 킬이 빠질 때가 있음).</div>';
+                    if (!g.rt) h += '<div class="warn">Riot 요약 파일(end_state_summary_riot_….json)이 없습니다 — 함께 넣으면 챔피언 피해량 · 룬이 들어가고, 킬 수도 정확해집니다(GRID 파일은 킬이 빠질 때가 있음).</div>';
+                    if (x.pick) h += '<div class="warn">결과는 직접 고른 값입니다 <button type="button" class="btn" data-unres="' + i + '" style="padding:3px 10px;margin-left:6px">다시 고르기</button></div>';
                     g.warn.forEach((w) => { h += '<div class="warn">' + esc(w) + "</div>"; });
                     if (dup) h += '<div class="warn">이미 저장된 경기입니다 — 저장하면 숫자만 새로 바뀌고 메모 · 태그는 남습니다.</div>';
                     h += "</div>";
@@ -699,6 +703,8 @@
                 box.querySelectorAll("[data-on]").forEach((c) => c.addEventListener("change", () => { G.list[+c.dataset.on].on = c.checked; scrGridDraw(); }));
                 box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { G.list.splice(+b.dataset.rm, 1); scrGridDraw(); }));
                 box.querySelectorAll("[data-our]").forEach((b) => b.addEventListener("click", () => { const x = G.list[+b.dataset.our]; x.our = b.dataset.v; x.on = true; scrGridDraw(); }));
+                box.querySelectorAll("[data-unres]").forEach((b) => b.addEventListener("click", () => { const x = G.list[+b.dataset.unres]; x.g.done = x.pick = false; x.g.win = ""; scrGridDraw(); }));
+                box.querySelectorAll("[data-res]").forEach((b) => b.addEventListener("click", () => { const x = G.list[+b.dataset.res]; x.g.win = b.dataset.v === "W" ? x.our : x.our === "blue" ? "red" : "blue"; x.g.done = x.pick = x.on = true; scrGridDraw(); }));
                 const sv = box.querySelector("[data-a=gsave]"); if (sv) sv.addEventListener("click", scrGridSave);
             }
             async function scrGridSave() {
