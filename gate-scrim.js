@@ -130,9 +130,9 @@
             async function scrLoad(force) {
                 if (SCR.rows && !force) return SCR.rows; SCR.ps = null;
                 const ord = "&order=played_on.desc,set_no.desc.nullslast,id.desc&limit=3000";   // 12/28: 자세한 기록(detail)은 상세 화면에서만 받는다
-                try { SCR.rows = (await rest("scrim1_games?select=" + encodeURIComponent("id,played_on,opp,set_no,patch,side,result,dur_min,our_picks,opp_picks,our_bans,opp_bans,tags,shots,note,entered_by,updated_at,gid:detail->grid->>id,sum:detail->sum") + ord)) || []; }
-                catch (e) { SCR.rows = (await rest("scrim1_games?select=*" + ord)) || []; SCR.rows.forEach((r) => { const d = r.detail || {}; r.gid = d.grid && d.grid.id; r.sum = d.sum; }); }
-                return SCR.rows;
+                try { SCR.rows = (await rest("scrim1_games?select=" + encodeURIComponent("id,played_on,opp,set_no,patch,side,result,dur_min,our_picks,opp_picks,our_bans,opp_bans,tags,shots,note,entered_by,updated_at,gid:detail->grid->>id,st:detail->grid->>start,sum:detail->sum") + ord)) || []; }
+                catch (e) { SCR.rows = (await rest("scrim1_games?select=*" + ord)) || []; SCR.rows.forEach((r) => { const d = r.detail || {}; r.gid = d.grid && d.grid.id; r.st = d.grid && d.grid.start; r.sum = d.sum; }); }
+                return scrSetSort(SCR.rows);
             }
             function scrToast(t) {
                 const ov = scrR(); if (!ov) return; let el = ov.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); ov.querySelector(".pn").appendChild(el); }
@@ -352,6 +352,26 @@
                         + '<span class="mut">' + [t.kills, t.deaths, t.assists].map((x) => (x >= 0 ? x : "?")).join(" / ") + (t.gold >= 0 ? " · 골드 " + t.gold.toLocaleString("ko-KR") : "") + (ob ? " · " + ob : "") + "</span></div>"
                         + '<div style="overflow-x:auto"><table><thead><tr><th>챔피언</th><th>선수</th><th class="n">K / D / A</th><th class="n">CS</th><th class="n">골드</th></tr></thead><tbody>' + (t.players || []).map(row).join("") + "</tbody></table></div></div>";
                 }).join("");
+            }
+            /* ── 세트 번호 = 시작 시각 순서(16호 · 12/30 사용자 「업로드 순서가 아니라 시작 시간 순서로 — 세트 기록이 한 번씩 늦게 올라올 때가 있음」) ──
+               같은 날 · 같은 상대의 파일 경기를 시작 시각으로 세우고, 그 경기들이 가진 번호를 작은 것부터 다시 나눈다(손으로 2 · 3 으로 적어 둔 날은 2 · 3 그대로).
+               시각을 모르는 손 기록은 적힌 번호를 지킨다. */
+            function scrSetSort(rows) {
+                const M = {}; rows.forEach((r) => { if (r.set0 === undefined) r.set0 = r.set_no; const k = r.played_on + "|" + r.opp; (M[k] = M[k] || []).push(r); });
+                Object.values(M).forEach((G) => {
+                    const T = G.filter((r) => r.st && Date.parse(r.st)).sort((a, b) => Date.parse(a.st) - Date.parse(b.st) || a.id - b.id); if (!T.length) return;
+                    const own = new Set(G.filter((r) => !T.includes(r)).map((r) => r.set_no).filter(Boolean)), N = T.map((r) => r.set_no).filter(Boolean).sort((a, b) => a - b); let p = 0;
+                    T.forEach((r, i) => { let n = Math.max(N[i] || 0, p + 1); while (own.has(n)) n++; p = n; r.set_no = n <= 9 ? n : null; });
+                });
+                return rows.sort((a, b) => (b.played_on || "").localeCompare(a.played_on || "") || (b.set_no || 0) - (a.set_no || 0) || b.id - a.id);
+            }
+            /* 서버에 적힌 번호도 맞춤: 기록을 고칠 수 있는 계정이 열었을 때, 번호가 달라진 경기만 · 그 사이 누가 고쳤으면 건드리지 않음 */
+            const SCR_SH = { on: false, seen: new Set() };
+            async function scrSetHeal() {
+                if (SCR_SH.on || !SCR.rows || SCR.saving || SCR_LH.on) return; const L = SCR.rows.filter((r) => r.set_no !== r.set0 && r.set0 !== undefined && scrMine(r) && !SCR_SH.seen.has(r.id + ":" + r.set_no + ":" + r.updated_at)); if (!L.length) return; SCR_SH.on = true;
+                try { for (const r of L) { if (SCR.saving) break; SCR_SH.seen.add(r.id + ":" + r.set_no + ":" + r.updated_at);
+                    try { const x = await rest("scrim1_games?id=eq." + r.id + "&updated_at=eq." + encodeURIComponent(r.updated_at), { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ set_no: r.set_no }) }); if (x && x[0]) { r.set0 = x[0].set_no; r.updated_at = x[0].updated_at; } } catch (e) { if (e.status === 401 || e.status === 403) break; } } }
+                finally { SCR_SH.on = false; }
             }
             /* ── 라인 정하기(15호 · 12/29 사용자 「플레이어 포지션이 이상하게 나와」) ──
                전에는 초반 자리만 보고 정해서, 바텀 둘이 탑으로 가는 판(라인 바꾸기)에서 탑과 원딜이 뒤집혔다.
@@ -783,7 +803,7 @@
                         }
                         const row = res && res[0]; if (!row) throw new Error("저장 권한이 없습니다");
                         try { await scrPsave(Object.assign({}, row, { detail: b.detail }), x.g); } catch (e) { SCR.pfail = (SCR.pfail || 0) + 1; }   // 선수 지표(못 넣어도 경기는 저장됨 — PC 수집 스크립트가 다시 채운다)
-                        row.gid = x.g.id; row.sum = b.detail.sum; SCR.rows = SCR.rows.filter((r) => r.id !== row.id).concat(row); lastId = row.id; ok++; x.saved = true;
+                        row.gid = x.g.id; row.st = x.g.start; row.sum = b.detail.sum; SCR.rows = scrSetSort(SCR.rows.filter((r) => r.id !== row.id).concat(row)); lastId = row.id; ok++; x.saved = true;
                         logEvent("스크림 기록", row.played_on + " " + row.opp + (row.set_no ? " " + row.set_no : "") + " " + row.result + " · GRID");
                     }
                     SCR.grid = null; SCR.rows = null; window.dispatchEvent(new CustomEvent("hle-scrim-change"));
@@ -1188,7 +1208,7 @@
                     const full = SCR_LV.n++ % 6 === 5, A = (await rest("scrim1_games?select=id,updated_at&order=updated_at.desc" + (full ? "&limit=3000" : "&limit=1"))) || [], P = SCR.ps ? (await rest("scrim1_pstats?select=game_id,src_at&order=src_at.desc&limit=1")) || [] : null, R = SCR.rows; if (!R || SCR.saving) return;
                     const g = (A[0] ? scrTs(A[0].updated_at) : 0) !== scrMx(R, "updated_at") || (A[0] && !R.some((r) => r.id === A[0].id)) || (full && (A.length !== R.length || A.some((a) => !R.some((r) => r.id === a.id)))), p = P && SCR.ps && (P[0] ? scrTs(P[0].src_at) : 0) !== scrMx(SCR.ps, "src_at");
                     if (g || p) { const had = SCR.ps, was = R.length; if (g) await scrLoad(true); if (had || p) await scrPload(true); SCR_LV.late = true; if (g && SCR.rows.length > was) scrToast("새 경기 " + (SCR.rows.length - was) + "개를 반영했습니다"); }
-                    if (SCR_LV.late) scrLiveDraw(); scrHeal(); scrLaneHeal();
+                    if (SCR_LV.late) scrLiveDraw(); scrHeal(); scrLaneHeal(); scrSetHeal();
                 } catch (e) { /* 잠깐 끊김 — 다음 차례에 다시 */ } finally { SCR_LV.busy = false; }
             }
             /* 보던 탭을 그 자리에서 다시 그림. 글자를 치거나 목록을 펴 놓은 중이면 미룬다 · 기록하기와 경기 하나를 보는 화면은 건드리지 않음 */
