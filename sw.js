@@ -1,8 +1,30 @@
 // HLE 허브 앱(PWA) 서비스 워커
-// 허브 내용은 저장하지 않는다 — 출입문 · 암호화 조각 · 서버 응답은 늘 네트워크에서 새로 받는다(최신화 즉시 반영).
+// 허브 내용은 저장하지 않는다(게임 그림만 예외 · 아래 PICS) — 출입문 · 암호화 조각 · 서버 응답은 늘 네트워크에서 새로 받는다(최신화 즉시 반영).
 // 하는 일: 앱 설치 조건 충족 + 네트워크가 끊겼을 때 안내 화면만 보여 준다.
 const VER = "hle-app-1";
 const KEEP = ["/icons/icon-192.png"];
+// 게임 그림만 기기에 둔다(챔피언 · 아이템 · 룬 · 로고 — 저장소에 공개로 놓인 파일). 허브 본문 · 출입문 · 서버 응답 · 선수 사진 · 스크림 사진은 절대 두지 않는다.
+const PIC = "hle-pic-1", PICS = /^\/img\/(cs|item|x|ld|tl|misc)\/[^/]+\.(png|webp|jpg|jpeg|svg|avif)$/i, MAX = 900, DAY = 864e5;
+// 넘친 그림 정리는 몰아서 한 번만 — 한 장 넣을 때마다 목록을 다 읽으면 처음 여는 화면이 몇 배 느려진다(686장 시험 16.7초)
+let trimming = null;
+const trim = (c) => trimming || (trimming = new Promise((r) => setTimeout(r, 2000)).then(() => c.keys())
+  .then((ks) => ks.length > MAX && Promise.all(ks.slice(0, ks.length - MAX).map((k) => c.delete(k)))).catch(() => {}).then(() => { trimming = null; }));
+async function pic(e) {
+  const c = await caches.open(PIC), u = new URL(e.request.url), hit = await c.match(e.request);
+  const get = async () => {
+    const res = await fetch(e.request);
+    if (res.ok && res.status === 200 && res.type === "basic" && /^image\//.test(res.headers.get("content-type") || "")) {
+      // 저장은 뒤에서 — 화면에는 받는 대로 바로 준다. 저장이 안 되면(용량 등) 그냥 지나간다
+      const cp = res.clone();
+      e.waitUntil(c.put(e.request, cp).then(() => trim(c)).catch(() => {}));
+    }
+    return res;
+  };
+  if (!hit) return get();
+  // ?v= 가 붙은 것은 내용이 바뀌면 주소도 바뀌므로 그대로 · 아니면 하루 지난 것만 뒤에서 새로 받아 둔다
+  if (!u.searchParams.has("v") && !(Date.now() - Date.parse(hit.headers.get("date") || 0) < DAY)) e.waitUntil(get().catch(() => {}));
+  return hit;
+}
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VER).then((c) => c.addAll(KEEP)).then(() => self.skipWaiting()));
@@ -10,7 +32,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VER).map((k) => caches.delete(k))))
+    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VER && k !== PIC).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -40,5 +62,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(r).catch(() => new Response(OFFLINE, { headers: { "Content-Type": "text/html; charset=utf-8" } })));
     return;
   }
-  if (new URL(r.url).pathname === KEEP[0]) e.respondWith(fetch(r).catch(() => caches.match(r)));
+  const u = new URL(r.url);
+  if (u.origin === self.location.origin && PICS.test(u.pathname) && !r.headers.has("range")) { e.respondWith(pic(e).catch(() => fetch(r))); return; }
+  if (u.pathname === KEEP[0]) e.respondWith(fetch(r).catch(() => caches.match(r)));
 });
