@@ -644,8 +644,8 @@
             const SK = "hle-gate-session";   // 로그인 유지 = localStorage · 아니면 sessionStorage(이 탭만)
 
             // 1군 허브 조각(빌드 때 채움)
-            const PAYLOAD_KO = "payload.bin?v=69da38721c", PAYLOAD_EN = "";
-            const PARTS_KO = {"home":"p/ko-home-5f06ed2a10.bin","scout":"p/ko-scout-cff872b83a.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-2ff18ef9a6.bin","planner":"p/ko-planner-f3723c874b.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-ec93e436dd.bin","stove":"p/ko-stove-24ded3b2fd.bin","lck":"p/ko-lck-d2ddca9f74.bin"}, PARTS_EN = {};
+            const PAYLOAD_KO = "payload.bin?v=030679dbd9", PAYLOAD_EN = "";
+            const PARTS_KO = {"home":"p/ko-home-535accfdaf.bin","scout":"p/ko-scout-cff872b83a.bin","blg":"p/ko-blg-85a3d165ef.bin","g2":"p/ko-g2-b894ba7a03.bin","db":"p/ko-db-ccbe78f5e7.bin","planner":"p/ko-planner-f3723c874b.bin","lab":"p/ko-lab-11c0ac6782.bin","wscout":"p/ko-wscout-a905ee9d01.bin","wz":"p/ko-wz-f2dae1372d.bin","old":"p/ko-old-ec93e436dd.bin","stove":"p/ko-stove-6f729b6fdb.bin","lck":"p/ko-lck-0507f48c05.bin"}, PARTS_EN = {};
             let LANG = "ko";
             try { if (PAYLOAD_EN && localStorage.getItem("hlehub_lang") === "en") LANG = "en"; } catch (e) {}
             const PAYLOAD_URL = LANG === "en" ? PAYLOAD_EN : PAYLOAD_KO;
@@ -1499,6 +1499,7 @@
                 const pick = (d) => ({ parent: d.parent || null, ord: +d.ord || 0, data: d.data, deleted: !!d.deleted });
                 return Object.freeze({ me: me || "",
                     list: async (since) => { const out = [], q = since ? "&updated_at=gte." + encodeURIComponent(since) : ""; for (let o = 0; o < 20000; o += 500) { const r = (await rest(T + "?select=*&order=updated_at.asc,id.asc&limit=500&offset=" + o + q)) || []; out.push(...r); if (r.length < 500) break; } return out; },
+                    names: () => rest("rpc/plan1_names", { method: "POST", headers: J, body: "{}" }),   // 22호: 밴픽을 고친 사람의 명단 이름 [{email, name}] — 서버 창구가 없으면 오류(화면은 아이디 그대로)
                     get: async (id) => { if (!ok(id)) return null; const r = await rest(T + "?select=*&id=eq." + id); return (r && r[0]) || null; },
                     save: async (d, rev) => {
                         if (!d || !ok(d.id)) throw new Error("이름표가 맞지 않습니다");
