@@ -1230,7 +1230,7 @@
             const scrWards = (d) => { const o = []; let t = 0; for (let i = 0; i + 6 < (d.vw || []).length; i += 7) { const [a, s, y, x, z, l, u] = d.vw.slice(i, i + 7); t += a; o.push({ t, i: s, y, x, z, e: l ? t + Math.abs(l) : 1e9, k: l < 0, u }); } return o; };
             /* 화면(19호 · 12/30 사용자 「시간 바 조작감이 툭툭 끊김 · 와드 조금 더 크게 · 박혔다는 게 직관적으로」):
                시간은 이어진 초로 움직이고 선수 자리는 앞뒤 기록 사이를 이어 그린다 · 와드는 꽂힌 말뚝 모양, 박히는 순간 떨어지며 물결 */
-            const scrWS = (C) => { const k = C.d.id; if (!SCR.vws || SCR.vws.k !== k) SCR.vws = { k, t: Math.min(180, C.d.dur), all: true, who: "" }; return SCR.vws; };
+            const scrWS = (C) => { const k = C.d.id; if (!SCR.vws || SCR.vws.k !== k) SCR.vws = { k, t: 0, all: true, who: "" }; return SCR.vws; };
             const scrMapPills = (C, on) => { const pm = C.d.pos || [], w = !!(C.d.vw || []).length; return '<div class="pills"><button type="button" data-map="-1" aria-pressed="' + (on === "k") + '">킬이 난 자리</button><button type="button" data-map="1" aria-pressed="' + (on === "p") + '"' + (pm.length ? "" : " disabled") + '>선수 자리</button><button type="button" data-mw="1" aria-pressed="' + (on === "w") + '"' + (w ? "" : ' disabled title="와드 파일(end_state_details_riot_….json)을 올리면 보입니다"') + ">와드</button></div>"; };
             const SCR_WSV = '<svg viewBox="0 0 14 18" aria-hidden="true"><path class="so" d="M7 12V17"/><path class="st" d="M7 12V17"/><path class="ho" d="M7 1.2l5.4 5.4L7 12 1.6 6.6z"/><path class="hd" d="M7 1.2l5.4 5.4L7 12 1.6 6.6z"/></svg>';
             const scrWOn = (w, t) => t === null || (w.t <= t && t < w.e);
